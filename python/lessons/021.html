@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第21回 リスト内包表記 ～必要な値を集めて新しいリストを作る～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第21回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第21回：リスト内包表記 ～必要な値を集めて新しいリストを作る～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li><code>for</code> と <code>append()</code> で値を集める処理を、リスト内包表記で書けるようになる。</li><li>辞書のリストから、題名やページ数など、必要な値を取り出せるようになる。</li><li><code>if</code> を使って、条件に合うものだけを新しいリストに入れられるようになる。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>第20回では、辞書のリストを点数順に並べ替えました。今回は、同じように複数の項目を持つデータから、必要な項目だけを集めてみましょう。</p>
+<p>たとえば、本の題名だけを別の配列に集めるとします。BASICなら、<code>FOR...NEXT</code> で元の配列をたどり、取り出した題名を別の配列へ順に入れる書き方が考えられます。</p>
+<p>Pythonでは、空のリストに <code>append()</code> で値を足していく方法に加えて、<code>[ ]</code> の中に「何を入れるか」と「どこから取り出すか」をまとめて書く方法があります。これを<strong>リスト内包表記</strong>と呼びます。</p>
+<table><tr><th>やりたいこと</th><th>BASICでの考え方</th><th>Pythonのリスト内包表記</th></tr><tr><td>題名を集める</td><td><code>FOR...NEXT</code> でたどり、別の配列へ順に入れる</td><td><code>[book["title"] for book in books]</code></td></tr><tr><td>条件に合う本に絞る</td><td><code>IF</code> で調べ、条件に合うときだけ入れる</td><td><code>for book in books</code> の後ろに <code>if</code> と条件を書く</td></tr></table>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python">books = [
+    {"title": "星の地図", "pages": 120},
+    {"title": "猫の散歩", "pages": 80},
+    {"title": "花の図鑑", "pages": 150},
+]
+
+print("1. forとappendで本の題名を集める")
+titles = []
+for book in books:
+    titles.append(book["title"])
+print(titles)
+
+print("2. リスト内包表記で本の題名を集める")
+# 本を1冊ずつ取り出し、その題名を新しいリストに入れる
+titles = [book["title"] for book in books]
+print(titles)
+
+print("3. 100ページ以上の本の題名を集める")
+# 条件を満たす本の題名だけを入れる
+long_titles = [book["title"] for book in books if book["pages"] &gt;= 100]
+print(long_titles)</code></pre>
+<a class="run" href="../run.html?py=lessons/021.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/021.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/021.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. forとappendで本の題名を集める
+['星の地図', '猫の散歩', '花の図鑑']
+2. リスト内包表記で本の題名を集める
+['星の地図', '猫の散歩', '花の図鑑']
+3. 100ページ以上の本の題名を集める
+['星の地図', '花の図鑑']</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li>**まず <code>for</code> の部分から読んでみましょう。** <code>for book in books</code> で、<code>books</code> から本のデータを1冊ずつ取り出します。先頭の <code>book["title"]</code> が、新しいリストに入れる値です。</li><li><strong>取り出す項目は先頭で決まります。</strong> 1と2は、どちらも <code>book["title"]</code> を集めるので、同じ結果になります。先頭を <code>book["pages"]</code> に変えると、ページ数を集められます。</li><li>**絞り込む条件は <code>for</code> の後ろに書きます。** 3では、各本のページ数が <code>100</code> 以上かを調べ、条件に合う本の題名を入れます。100ページちょうどの本も対象です。</li><li><strong>結果には、元の順番が引き継がれます。</strong> 3では120ページの本、150ページの本の順に題名が入ります。</li></ul>
+<p><strong>ミニ課題</strong></p>
+<ol><li>本編と同じ <code>books</code> を使い、すべての本のページ数をリストにして表示してください。</li></ol>
+<p>   ヒントは、<code>[ ]</code> の中の先頭に <code>book["pages"]</code> を書くことです。</p>
+<ol><li>100ページ未満の本の題名だけをリストにして表示してください。</li></ol>
+<p>   ヒントは、本編の3をもとに、<code>if</code> の条件を <code>&lt; 100</code> に変えることです。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python">books = [
+    {"title": "星の地図", "pages": 120},
+    {"title": "猫の散歩", "pages": 80},
+    {"title": "花の図鑑", "pages": 150},
+]
+
+page_counts = [book["pages"] for book in books]
+print(page_counts)
+
+short_titles = [book["title"] for book in books if book["pages"] &lt; 100]
+print(short_titles)</code></pre>
+<a class="run" href="../run.html#py=Ym9va3MgPSBbCiAgICB7InRpdGxlIjogIuaYn-OBruWcsOWbsyIsICJwYWdlcyI6IDEyMH0sCiAgICB7InRpdGxlIjogIueMq-OBruaVo-atqSIsICJwYWdlcyI6IDgwfSwKICAgIHsidGl0bGUiOiAi6Iqx44Gu5Zuz6ZGRIiwgInBhZ2VzIjogMTUwfSwKXQoKcGFnZV9jb3VudHMgPSBbYm9va1sicGFnZXMiXSBmb3IgYm9vayBpbiBib29rc10KcHJpbnQocGFnZV9jb3VudHMpCgpzaG9ydF90aXRsZXMgPSBbYm9va1sidGl0bGUiXSBmb3IgYm9vayBpbiBib29rcyBpZiBib29rWyJwYWdlcyJdIDwgMTAwXQpwcmludChzaG9ydF90aXRsZXMpCg">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=Ym9va3MgPSBbCiAgICB7InRpdGxlIjogIuaYn-OBruWcsOWbsyIsICJwYWdlcyI6IDEyMH0sCiAgICB7InRpdGxlIjogIueMq-OBruaVo-atqSIsICJwYWdlcyI6IDgwfSwKICAgIHsidGl0bGUiOiAi6Iqx44Gu5Zuz6ZGRIiwgInBhZ2VzIjogMTUwfSwKXQoKcGFnZV9jb3VudHMgPSBbYm9va1sicGFnZXMiXSBmb3IgYm9vayBpbiBib29rc10KcHJpbnQocGFnZV9jb3VudHMpCgpzaG9ydF90aXRsZXMgPSBbYm9va1sidGl0bGUiXSBmb3IgYm9vayBpbiBib29rcyBpZiBib29rWyJwYWdlcyJdIDwgMTAwXQpwcmludChzaG9ydF90aXRsZXMpCg">🐧 PC向け Linux Lite</a>
+<pre><code class="lang-text">[120, 80, 150]
+['猫の散歩']</code></pre>
+<p>リスト内包表記を書くときは、まず「何を集めるか」を考えましょう。集めるものを絞りたいときは、最後に <code>if</code> で条件を加えます。</p>
+<p class="panel"><a href="../lessons/020.html">◀ 第20回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
