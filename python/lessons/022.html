@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第22回 辞書内包表記 ～キーと値を組にして新しい辞書を作る～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第22回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第22回：辞書内包表記 ～キーと値を組にして新しい辞書を作る～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li><code>{キー: 値 for ...}</code> の形で、新しい辞書を作れるようになる。</li><li>元の辞書からキーと値を取り出し、値を計算して新しい辞書に入れられるようになる。</li><li>最後に <code>if</code> を付けて、条件に合う組だけを集められるようになる。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>前回は、リスト内包表記で「何を集めるか」を先頭に書きました。今回は辞書を作るので、先頭に「何をキーにして、何を値にするか」を書きます。</p>
+<p>BASICで商品名と値段を扱うときは、商品名の配列と値段の配列を作り、同じ添字で対応させる方法があります。Pythonの辞書では、商品名をキーにして、その商品の値段を値にできます。</p>
+<table><tr><th>やりたいこと</th><th>BASICで配列を使う場合</th><th>Pythonで辞書を使う場合</th></tr><tr><td>商品名と値段を対応させる</td><td><code>N$(I)</code> と <code>P(I)</code> を同じ <code>I</code> で対応させる</td><td>商品名をキー、値段を値にする</td></tr><tr><td>2個分の代金をまとめる</td><td><code>FOR ... NEXT</code> で <code>P(I) * 2</code> を別の配列に入れる</td><td>商品名と <code>price * 2</code> を組にして新しい辞書を作る</td></tr></table>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python">prices = {"ノート": 120, "えんぴつ": 80, "消しゴム": 100}
+
+# 商品名をキーにして、2個分の代金を値にする
+print("1. 2個分の代金")
+two_item_prices = {name: price * 2 for name, price in prices.items()}
+print(two_item_prices)
+
+# 1個の値段が100円以上の商品だけを集める
+print("2. 100円以上の商品")
+selected_prices = {name: price for name, price in prices.items() if price &gt;= 100}
+print(selected_prices)</code></pre>
+<a class="run" href="../run.html?py=lessons/022.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/022.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/022.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. 2個分の代金
+{'ノート': 240, 'えんぴつ': 160, '消しゴム': 200}
+2. 100円以上の商品
+{'ノート': 120, '消しゴム': 100}</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li>辞書内包表記は <code>{ }</code> で囲みます。先頭の <code>name: price * 2</code> では、<code>:</code> の左がキー、右が値です。</li><li><code>for name, price in prices.items()</code> で、商品名と値段を1組ずつ取り出します。最初の組では <code>name</code> が <code>"ノート"</code>、<code>price</code> が <code>120</code> なので、新しい辞書に <code>"ノート": 240</code> が入ります。</li><li>2個分の代金は <code>two_item_prices</code> に入ります。元の <code>prices</code> には1個分の値段が入ったままなので、次の例でもその値段を使えます。</li><li>前回と同じように、最後の <code>if</code> で集めるものを絞れます。<code>if price &gt;= 100</code> なら、100円の消しゴムも含まれます。</li></ul>
+<p><strong>ミニ課題</strong></p>
+<ol><li>本編と同じ <code>prices</code> を使い、商品名をキー、3個分の代金を値にした辞書を作って表示しましょう。</li></ol>
+<p>   ヒントは、<code>:</code> の右側で値段を3倍にすることです。</p>
+<ol><li>1個の値段が100円未満の商品だけを集め、商品名と元の値段を表示しましょう。</li></ol>
+<p>   ヒントは、最後に <code>if price &lt; 100</code> を付けることです。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python">prices = {"ノート": 120, "えんぴつ": 80, "消しゴム": 100}
+
+three_item_prices = {name: price * 3 for name, price in prices.items()}
+print(three_item_prices)
+
+low_prices = {name: price for name, price in prices.items() if price &lt; 100}
+print(low_prices)</code></pre>
+<a class="run" href="../run.html#py=cHJpY2VzID0geyLjg47jg7zjg4giOiAxMjAsICLjgYjjgpPjgbTjgaQiOiA4MCwgIua2iOOBl-OCtOODoCI6IDEwMH0KCnRocmVlX2l0ZW1fcHJpY2VzID0ge25hbWU6IHByaWNlICogMyBmb3IgbmFtZSwgcHJpY2UgaW4gcHJpY2VzLml0ZW1zKCl9CnByaW50KHRocmVlX2l0ZW1fcHJpY2VzKQoKbG93X3ByaWNlcyA9IHtuYW1lOiBwcmljZSBmb3IgbmFtZSwgcHJpY2UgaW4gcHJpY2VzLml0ZW1zKCkgaWYgcHJpY2UgPCAxMDB9CnByaW50KGxvd19wcmljZXMpCg">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=cHJpY2VzID0geyLjg47jg7zjg4giOiAxMjAsICLjgYjjgpPjgbTjgaQiOiA4MCwgIua2iOOBl-OCtOODoCI6IDEwMH0KCnRocmVlX2l0ZW1fcHJpY2VzID0ge25hbWU6IHByaWNlICogMyBmb3IgbmFtZSwgcHJpY2UgaW4gcHJpY2VzLml0ZW1zKCl9CnByaW50KHRocmVlX2l0ZW1fcHJpY2VzKQoKbG93X3ByaWNlcyA9IHtuYW1lOiBwcmljZSBmb3IgbmFtZSwgcHJpY2UgaW4gcHJpY2VzLml0ZW1zKCkgaWYgcHJpY2UgPCAxMDB9CnByaW50KGxvd19wcmljZXMpCg">🐧 PC向け Linux Lite</a>
+<pre><code class="lang-text">{'ノート': 360, 'えんぴつ': 240, '消しゴム': 300}
+{'えんぴつ': 80}</code></pre>
+<p>辞書内包表記を書くときは、まず「何をキーにして、何を値にするか」を考えましょう。集める組を絞りたいときは、最後に <code>if</code> で条件を加えます。</p>
+<p class="panel"><a href="../lessons/021.html">◀ 第21回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
