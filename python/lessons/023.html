@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第23回 内包表記の if-else ～条件に合わせて値を選ぶ～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第23回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第23回：内包表記の if-else ～条件に合わせて値を選ぶ～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li><code>条件が成り立つときの値 if 条件 else 成り立たないときの値</code> の形で、2つの値から1つを選べるようになる。</li><li>辞書内包表記で、商品ごとに条件に合った表示を入れられるようになる。</li><li>値を選ぶ <code>if ... else ...</code> と、集める組を絞る末尾の <code>if</code> を使い分けられるようになる。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>前回は、辞書内包表記の最後に <code>if</code> を付けて、100円以上の商品だけを集めました。今回は、すべての商品を集めて、値段に応じて「100円以上」か「100円未満」を値に入れてみましょう。</p>
+<p>BASICで値段に応じた表示を選ぶときは、<code>IF ... THEN ... ELSE</code> で変数に入れる文字を切り替えられます。</p>
+<pre><code class="lang-text">IF P &gt;= 100 THEN L$ = "100円以上" ELSE L$ = "100円未満"</code></pre>
+<p>Pythonでは、選ぶ値を <code>if</code> と <code>else</code> の前後に書けます。<code>price</code> が100以上なら <code>"100円以上"</code>、100未満なら <code>"100円未満"</code> が <code>label</code> に入ります。</p>
+<pre><code class="lang-text">label = "100円以上" if price &gt;= 100 else "100円未満"</code></pre>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python">prices = {"りんご": 120, "みかん": 80, "ぶどう": 150}
+
+# 1. 値段に応じて、辞書に入れる値を選ぶ
+print("1. 値段で表示を選ぶ")
+labels = {
+    name: ("100円以上" if price &gt;= 100 else "100円未満")
+    for name, price in prices.items()
+}
+print(labels)
+
+# 2. 在庫があるかどうかで、表示を選ぶ
+print("2. 在庫数で表示を選ぶ")
+stock = {"りんご": 3, "みかん": 0, "ぶどう": 2}
+status = {
+    name: ("在庫あり" if count &gt; 0 else "売り切れ")
+    for name, count in stock.items()
+}
+print(status)</code></pre>
+<a class="run" href="../run.html?py=lessons/023.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/023.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/023.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. 値段で表示を選ぶ
+{'りんご': '100円以上', 'みかん': '100円未満', 'ぶどう': '100円以上'}
+2. 在庫数で表示を選ぶ
+{'りんご': '在庫あり', 'みかん': '売り切れ', 'ぶどう': '在庫あり'}</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li><code>if</code> のすぐ後ろが条件です。条件が成り立つときは <code>if</code> の前の値を、成り立たないときは <code>else</code> の後ろの値を選びます。値段がちょうど100円のときも、<code>price &gt;= 100</code> が成り立つので <code>"100円以上"</code> を選びます。</li><li>本編では、<code>name:</code> の右側にある <code>if ... else ...</code> で、辞書に入れる値を選んでいます。みかんの値段は80円なので、<code>"みかん": "100円未満"</code> の組が入ります。丸かっこで囲むと、値を選ぶ部分が見つけやすくなります。</li><li>在庫の例でも、すべての商品が新しい辞書に入ります。みかんは在庫が0個なので、値は <code>"売り切れ"</code> になります。</li></ul>
+<table><tr><th><code>if</code> を書く場所</th><th>決めること</th></tr><tr><td><code>for</code> より前の値の部分に <code>if ... else ...</code></td><td>その商品にどちらの値を入れるか</td></tr><tr><td><code>for</code> の後ろに <code>if</code></td><td>その商品の組を集めるかどうか</td></tr></table>
+<p><strong>ミニ課題</strong></p>
+<p>本編と同じ <code>stock</code> を使い、商品名をキーにして、在庫が3個以上なら <code>"在庫十分"</code>、3個未満なら <code>"在庫3個未満"</code> を値にした辞書を作って表示しましょう。</p>
+<p>ヒントは、<code>name:</code> の右側で <code>count &gt;= 3</code> を使うことです。在庫がちょうど3個のときに、どちらの値が選ばれるかも確かめましょう。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python">stock = {"りんご": 3, "みかん": 0, "ぶどう": 2}
+status = {
+    name: ("在庫十分" if count &gt;= 3 else "在庫3個未満")
+    for name, count in stock.items()
+}
+print(status)</code></pre>
+<a class="run" href="../run.html#py=c3RvY2sgPSB7IuOCiuOCk-OBlCI6IDMsICLjgb_jgYvjgpMiOiAwLCAi44G244Gp44GGIjogMn0Kc3RhdHVzID0gewogICAgbmFtZTogKCLlnKjluqvljYHliIYiIGlmIGNvdW50ID49IDMgZWxzZSAi5Zyo5bqrM-WAi-acqua6gCIpCiAgICBmb3IgbmFtZSwgY291bnQgaW4gc3RvY2suaXRlbXMoKQp9CnByaW50KHN0YXR1cykK">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=c3RvY2sgPSB7IuOCiuOCk-OBlCI6IDMsICLjgb_jgYvjgpMiOiAwLCAi44G244Gp44GGIjogMn0Kc3RhdHVzID0gewogICAgbmFtZTogKCLlnKjluqvljYHliIYiIGlmIGNvdW50ID49IDMgZWxzZSAi5Zyo5bqrM-WAi-acqua6gCIpCiAgICBmb3IgbmFtZSwgY291bnQgaW4gc3RvY2suaXRlbXMoKQp9CnByaW50KHN0YXR1cykK">🐧 PC向け Linux Lite</a>
+<pre><code class="lang-text">{'りんご': '在庫十分', 'みかん': '在庫3個未満', 'ぶどう': '在庫3個未満'}</code></pre>
+<p>すべての組を集めながら値を選び分けたいときは、<code>for</code> より前の値の部分に <code>if ... else ...</code> を書きましょう。</p>
+<p class="panel"><a href="../lessons/022.html">◀ 第22回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
