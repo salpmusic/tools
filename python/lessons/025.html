@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第25回 zip ～複数のリストを組にして取り出す～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第25回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第25回：zip ～複数のリストを組にして取り出す～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li><code>zip</code> を使って、複数のリストの要素を組にする方法を学ぶ。</li><li>組になったデータがタプルになることを理解する。</li><li><code>for</code> と <code>zip</code> を組み合わせて、複数のリストから値を同時に取り出せるようになる。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>前回は、タプルを使って複数の値をひとまとめにする方法を学びました。</p>
+<p>今回は、別々のリストに入っている値を、順番に組にして取り出す方法を学びましょう。</p>
+<p>たとえば、商品名と価格が別々の配列に入っているとします。</p>
+<p>BASICでは、同じ添字を使って、それぞれの配列から値を取り出すことができます。</p>
+<pre><code class="lang-text">FOR I = 1 TO 3
+    PRINT N$(I), P(I)
+NEXT I</code></pre>
+<p>Pythonでも、同じ番号を使ってリストから値を取り出すことができます。</p>
+<pre><code class="lang-text">for i in range(len(names)):
+    print(names[i], prices[i])</code></pre>
+<p>しかし、Pythonには <code>zip</code> という便利な機能があります。</p>
+<pre><code class="lang-text">for name, price in zip(names, prices):
+    print(name, price)</code></pre>
+<p><code>zip</code> を使うと、番号を指定しなくても、複数のリストから対応する値を同時に取り出すことができます。</p>
+<table><tr><th>BASIC</th><th>Python</th></tr><tr><td>同じ添字で複数の配列を扱う</td><td>zip で複数のリストを組にする</td></tr><tr><td>N$(I), P(I)</td><td>name, price</td></tr><tr><td>FOR ～ NEXT</td><td>for ～ in zip(...)</td></tr></table>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python"># 第25回：zip ～複数のリストを組にして取り出す～
+
+names = ["りんご", "みかん", "バナナ"]
+prices = [150, 100, 200]
+
+# 1. 2つのリストを組にする
+print("1. zipで組にする")
+
+products = list(zip(names, prices))
+print(products)
+
+# 2. 組になった値を取り出す
+print("\n2. 組になった値を取り出す")
+
+for product in zip(names, prices):
+    print(product)
+
+# 3. それぞれの値を同時に取り出す
+print("\n3. 商品名と価格を取り出す")
+
+for name, price in zip(names, prices):
+    print(f"{name}：{price}円")
+
+# 4. 3つのリストを組にする
+print("\n4. 3つのリストを組にする")
+
+quantities = [2, 3, 1]
+
+for name, price, quantity in zip(names, prices, quantities):
+    print(f"{name}：{price}円 × {quantity}個")
+    print(f"小計：{price * quantity}円")
+
+# 5. 長さが異なるリストを組にする
+print("\n5. 長さが異なる場合")
+
+short_prices = [150, 100]
+
+for name, price in zip(names, short_prices):
+    print(f"{name}：{price}円")</code></pre>
+<a class="run" href="../run.html?py=lessons/025.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/025.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/025.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. zipで組にする
+[('りんご', 150), ('みかん', 100), ('バナナ', 200)]
+
+2. 組になった値を取り出す
+('りんご', 150)
+('みかん', 100)
+('バナナ', 200)
+
+3. 商品名と価格を取り出す
+りんご：150円
+みかん：100円
+バナナ：200円
+
+4. 3つのリストを組にする
+りんご：150円 × 2個
+小計：300円
+みかん：100円 × 3個
+小計：300円
+バナナ：200円 × 1個
+小計：200円
+
+5. 長さが異なる場合
+りんご：150円
+みかん：100円</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li><strong>zip は同じ位置にある値を組にする</strong></li></ul>
+<p>  <code>zip(names, prices)</code> と書くと、2つのリストの先頭から順番に値を組にします。</p>
+<p>  今回の例では、次のような組ができます。</p>
+<pre><code class="lang-text">('りんご', 150)
+('みかん', 100)
+('バナナ', 200)</code></pre>
+<p>  それぞれの組は、前回学んだタプルです。</p>
+<ul><li><strong>list() を使うと組の一覧を確認できる</strong></li></ul>
+<p>  <code>zip</code> で組にしたデータを一覧として確認したいときは、<code>list()</code> を使います。</p>
+<pre><code class="lang-text">products = list(zip(names, prices))</code></pre>
+<p>  これで、タプルを要素とするリストができます。</p>
+<p>  元の <code>names</code> や <code>prices</code> の内容は変わりません。</p>
+<ul><li><strong>for を使って複数の値を同時に取り出せる</strong></li></ul>
+<pre><code class="lang-text">for name, price in zip(names, prices):
+    print(name, price)</code></pre>
+<p>  前回学んだタプルのアンパックと同じように、組になった値をそれぞれの変数で受け取ることができます。</p>
+<p>  この書き方なら、リストの番号を意識する必要がありません。</p>
+<ul><li><strong>3つ以上のリストも組にできる</strong></li></ul>
+<p>  <code>zip</code> は、2つのリストだけでなく、3つ以上のリストにも使うことができます。</p>
+<pre><code class="lang-text">for name, price, quantity in zip(names, prices, quantities):</code></pre>
+<p>  今回は、商品名、価格、個数を同時に取り出して、小計を計算しています。</p>
+<ul><li><strong>リストの長さが異なるときは注意する</strong></li></ul>
+<p>  <code>zip</code> は、最も短いリストに合わせて組を作ります。</p>
+<p>  たとえば、一方のリストに3つ、もう一方のリストに2つの要素がある場合、できる組は2つです。</p>
+<p>  余った要素は取り出されません。また、この場合もエラーにはなりません。</p>
+<p>  すべての値を対応させたいときは、リストの長さが同じになっていることを確認しましょう。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li>次の2つのリストを <code>zip</code> で組にして、名前と点数を1人ずつ表示してみましょう。</li></ol>
+<pre><code class="lang-text">names = ["田中", "佐藤", "鈴木"]
+scores = [80, 95, 70]</code></pre>
+<p>   ヒント：<code>for name, score in zip(names, scores):</code> と書いてみましょう。</p>
+<ol><li>次の3つのリストを <code>zip</code> で組にして、商品ごとの合計金額を表示してみましょう。</li></ol>
+<pre><code class="lang-text">names = ["ノート", "えんぴつ", "消しゴム"]
+prices = [120, 60, 100]
+quantities = [3, 5, 2]</code></pre>
+<p>   ヒント：3つの変数で値を受け取り、価格と個数を掛けてみましょう。</p>
+<p><strong>答え例</strong></p>
+<p>課題1</p>
+<pre><code class="lang-python">names = ["田中", "佐藤", "鈴木"]
+scores = [80, 95, 70]
+
+for name, score in zip(names, scores):
+    print(f"{name}：{score}点")</code></pre>
+<a class="run" href="../run.html#py=bmFtZXMgPSBbIueUsOS4rSIsICLkvZDol6QiLCAi6Yi05pyoIl0Kc2NvcmVzID0gWzgwLCA5NSwgNzBdCgpmb3IgbmFtZSwgc2NvcmUgaW4gemlwKG5hbWVzLCBzY29yZXMpOgogICAgcHJpbnQoZiJ7bmFtZX3vvJp7c2NvcmV954K5IikK">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=bmFtZXMgPSBbIueUsOS4rSIsICLkvZDol6QiLCAi6Yi05pyoIl0Kc2NvcmVzID0gWzgwLCA5NSwgNzBdCgpmb3IgbmFtZSwgc2NvcmUgaW4gemlwKG5hbWVzLCBzY29yZXMpOgogICAgcHJpbnQoZiJ7bmFtZX3vvJp7c2NvcmV954K5IikK">🐧 PC向け Linux Lite</a>
+<p>実行結果</p>
+<pre><code class="lang-text">田中：80点
+佐藤：95点
+鈴木：70点</code></pre>
+<p>課題2</p>
+<pre><code class="lang-python">names = ["ノート", "えんぴつ", "消しゴム"]
+prices = [120, 60, 100]
+quantities = [3, 5, 2]
+
+for name, price, quantity in zip(names, prices, quantities):
+    total = price * quantity
+    print(f"{name}：{total}円")</code></pre>
+<a class="run" href="../run.html#py=bmFtZXMgPSBbIuODjuODvOODiCIsICLjgYjjgpPjgbTjgaQiLCAi5raI44GX44K044OgIl0KcHJpY2VzID0gWzEyMCwgNjAsIDEwMF0KcXVhbnRpdGllcyA9IFszLCA1LCAyXQoKZm9yIG5hbWUsIHByaWNlLCBxdWFudGl0eSBpbiB6aXAobmFtZXMsIHByaWNlcywgcXVhbnRpdGllcyk6CiAgICB0b3RhbCA9IHByaWNlICogcXVhbnRpdHkKICAgIHByaW50KGYie25hbWV977yae3RvdGFsfeWGhiIpCg">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=bmFtZXMgPSBbIuODjuODvOODiCIsICLjgYjjgpPjgbTjgaQiLCAi5raI44GX44K044OgIl0KcHJpY2VzID0gWzEyMCwgNjAsIDEwMF0KcXVhbnRpdGllcyA9IFszLCA1LCAyXQoKZm9yIG5hbWUsIHByaWNlLCBxdWFudGl0eSBpbiB6aXAobmFtZXMsIHByaWNlcywgcXVhbnRpdGllcyk6CiAgICB0b3RhbCA9IHByaWNlICogcXVhbnRpdHkKICAgIHByaW50KGYie25hbWV977yae3RvdGFsfeWGhiIpCg">🐧 PC向け Linux Lite</a>
+<p>実行結果</p>
+<pre><code class="lang-text">ノート：360円
+えんぴつ：300円
+消しゴム：200円</code></pre>
+<p>今回は、<code>zip</code> を使って複数のリストの値を組にする方法を学びました。</p>
+<p>別々のリストに入っている対応する値を同時に取り出したいときは、<code>zip</code> を使うと便利です。</p>
+<p>また、組になった値はタプルになるため、前回学んだアンパックを使って、それぞれの変数で受け取ることができます。</p>
+<p class="panel"><a href="../lessons/024.html">◀ 第24回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
