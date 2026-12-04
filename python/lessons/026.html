@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第26回 enumerate ～番号と値をいっしょに取り出す～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第26回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第26回：enumerate ～番号と値をいっしょに取り出す～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li><code>enumerate</code> を使って、リストの番号と値を同時に取り出せるようになる。</li><li>番号と値がタプルの組になっていることを理解する。</li><li>番号を0からではなく、1から始める方法を覚える。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>前回は、<code>zip</code> を使って、別々のリストに入っている値を組にして取り出す方法を学びました。</p>
+<p>今回は、リストの値と、その値の番号を組にして取り出す方法を学びましょう。</p>
+<p>BASICでは、配列の内容を番号付きで表示するとき、次のような書き方をしていました。</p>
+<pre><code class="lang-text">FOR I = 1 TO N
+  PRINT I; N$(I)
+NEXT I</code></pre>
+<p>変数 <code>I</code> を使って番号を管理し、その番号を使って配列の値を取り出しています。</p>
+<p>Pythonでも、第11回で学んだように、<code>range</code> と <code>len</code> を組み合わせて同じような処理を書くことができます。</p>
+<pre><code class="lang-text">names = ["りんご", "みかん", "バナナ"]
+
+for i in range(len(names)):
+    print(i, names[i])</code></pre>
+<p>Pythonのリストの添字は0から始まります。</p>
+<p>この書き方では、番号を取り出してから、<code>names[i]</code> で値を取り出しています。</p>
+<p>Pythonには、番号と値を同時に取り出すための <code>enumerate</code> という便利な機能があります。</p>
+<pre><code class="lang-text">for i, name in enumerate(names):
+    print(i, name)</code></pre>
+<p>これなら、番号と値をそれぞれの変数で直接受け取ることができます。</p>
+<table><tr><th>内容</th><th>BASIC</th><th>Python</th></tr><tr><td>番号を使った繰り返し</td><td><code>FOR I = 1 TO N</code></td><td><code>for i in range(len(names)):</code></td></tr><tr><td>番号を使って値を取り出す</td><td><code>N$(I)</code></td><td><code>names[i]</code></td></tr><tr><td>番号と値を同時に取り出す</td><td>番号と配列の値を使う</td><td><code>enumerate(names)</code></td></tr></table>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python"># 第26回：enumerate
+names = ["りんご", "みかん", "バナナ"]
+
+# 1. rangeとlenを使って番号と値を取り出す
+print("1. rangeとlenを使う")
+for i in range(len(names)):
+    print(i, names[i])
+
+# 2. enumerateを使って番号と値を取り出す
+print("\n2. enumerateを使う")
+for i, name in enumerate(names):
+    print(i, name)
+
+# 3. 番号と値の組を確認する
+print("\n3. 番号と値の組")
+pairs = list(enumerate(names))
+print(pairs)
+
+# 4. 番号を1から始める
+print("\n4. 番号を1から始める")
+for i, name in enumerate(names, start=1):
+    print(f"{i}. {name}")</code></pre>
+<a class="run" href="../run.html?py=lessons/026.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/026.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/026.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. rangeとlenを使う
+0 りんご
+1 みかん
+2 バナナ
+
+2. enumerateを使う
+0 りんご
+1 みかん
+2 バナナ
+
+3. 番号と値の組
+[(0, 'りんご'), (1, 'みかん'), (2, 'バナナ')]
+
+4. 番号を1から始める
+1. りんご
+2. みかん
+3. バナナ</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li><strong>番号と値を同時に取り出す</strong></li></ul>
+<p><code>enumerate</code> を使うと、リストの番号と値を同時に取り出すことができます。</p>
+<pre><code class="lang-text">for i, name in enumerate(names):
+    print(i, name)</code></pre>
+<p>この例では、<code>i</code> に番号が入り、<code>name</code> にリストの値が入ります。</p>
+<p><code>range(len(names))</code> を使ったときのように、<code>names[i]</code> と書いて値を取り出す必要はありません。</p>
+<ul><li><strong>番号と値はタプルの組になる</strong></li></ul>
+<p><code>enumerate</code> で取り出される番号と値は、タプルの組になっています。</p>
+<pre><code class="lang-text">(0, 'りんご')
+(1, 'みかん')
+(2, 'バナナ')</code></pre>
+<p>第24回で学んだアンパックを使うことで、番号と値を <code>i</code> と <code>name</code> の2つの変数で受け取ることができます。</p>
+<p>また、<code>list(enumerate(names))</code> と書くと、番号と値の組をリストにして確認することができます。</p>
+<ul><li><strong>番号は通常0から始まる</strong></li></ul>
+<p><code>enumerate(names)</code> と書いた場合、番号は0から始まります。</p>
+<p>リストの添字と同じ番号になるため、リストの何番目の位置にある値なのかを確認するときに便利です。</p>
+<ul><li><strong>番号を1から始めることもできる</strong></li></ul>
+<p>一覧表などを表示するときは、0よりも1から始まる番号のほうが見やすい場合があります。</p>
+<p>そのようなときは、次のように書きます。</p>
+<pre><code class="lang-text">for i, name in enumerate(names, start=1):
+    print(i, name)</code></pre>
+<p><code>start=1</code> は、番号を1から始めるという指定です。</p>
+<p>次のように短く書くこともできます。</p>
+<pre><code class="lang-text">for i, name in enumerate(names, 1):
+    print(i, name)</code></pre>
+<p>どちらも同じ結果になります。</p>
+<p>ただし、<code>start=1</code> を指定しても、元のリストの添字が変わるわけではありません。</p>
+<p>最初の値を添字で取り出すときは、これまでどおり <code>names[0]</code> と書きます。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li><code>colors = ["赤", "青", "緑"]</code> というリストを作り、<code>enumerate</code> を使って、0から始まる番号と色の名前を表示してみましょう。</li></ol>
+<p>ヒント：<code>for i, color in enumerate(colors):</code> と書いてみましょう。</p>
+<ol><li>同じリストを使って、次のように1から始まる番号を付けて表示してみましょう。</li></ol>
+<pre><code class="lang-text">1. 赤
+2. 青
+3. 緑</code></pre>
+<p>ヒント：<code>enumerate</code> に <code>start=1</code> を指定し、f-stringを使って表示してみましょう。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python">colors = ["赤", "青", "緑"]
+
+# 1. 0から始まる番号を付ける
+print("1. 0から始める")
+for i, color in enumerate(colors):
+    print(i, color)
+
+# 2. 1から始まる番号を付ける
+print("\n2. 1から始める")
+for i, color in enumerate(colors, start=1):
+    print(f"{i}. {color}")</code></pre>
+<a class="run" href="../run.html#py=Y29sb3JzID0gWyLotaQiLCAi6Z2SIiwgIue3kSJdCgojIDEuIDDjgYvjgonlp4vjgb7jgovnlarlj7fjgpLku5jjgZHjgosKcHJpbnQoIjEuIDDjgYvjgonlp4vjgoHjgosiKQpmb3IgaSwgY29sb3IgaW4gZW51bWVyYXRlKGNvbG9ycyk6CiAgICBwcmludChpLCBjb2xvcikKCiMgMi4gMeOBi-OCieWni-OBvuOCi-eVquWPt-OCkuS7mOOBkeOCiwpwcmludCgiXG4yLiAx44GL44KJ5aeL44KB44KLIikKZm9yIGksIGNvbG9yIGluIGVudW1lcmF0ZShjb2xvcnMsIHN0YXJ0PTEpOgogICAgcHJpbnQoZiJ7aX0uIHtjb2xvcn0iKQo">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=Y29sb3JzID0gWyLotaQiLCAi6Z2SIiwgIue3kSJdCgojIDEuIDDjgYvjgonlp4vjgb7jgovnlarlj7fjgpLku5jjgZHjgosKcHJpbnQoIjEuIDDjgYvjgonlp4vjgoHjgosiKQpmb3IgaSwgY29sb3IgaW4gZW51bWVyYXRlKGNvbG9ycyk6CiAgICBwcmludChpLCBjb2xvcikKCiMgMi4gMeOBi-OCieWni-OBvuOCi-eVquWPt-OCkuS7mOOBkeOCiwpwcmludCgiXG4yLiAx44GL44KJ5aeL44KB44KLIikKZm9yIGksIGNvbG9yIGluIGVudW1lcmF0ZShjb2xvcnMsIHN0YXJ0PTEpOgogICAgcHJpbnQoZiJ7aX0uIHtjb2xvcn0iKQo">🐧 PC向け Linux Lite</a>
+<p>実行結果：</p>
+<pre><code class="lang-text">1. 0から始める
+0 赤
+1 青
+2 緑
+
+2. 1から始める
+1. 赤
+2. 青
+3. 緑</code></pre>
+<p>今回は、<code>enumerate</code> を使って、リストの番号と値を同時に取り出す方法を学びました。</p>
+<p>値だけが必要なときは普通の <code>for</code> 文を使い、番号と値の両方が必要なときは <code>enumerate</code> を使うと便利です。</p>
+<p>また、一覧表などを表示するときは、<code>start=1</code> を使って番号を1から始めることができることも覚えておきましょう。</p>
+<p class="panel"><a href="../lessons/025.html">◀ 第25回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>

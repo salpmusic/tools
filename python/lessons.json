@@ -200,6 +200,14 @@
       "goal": "zipを使って複数のリストの対応する値を組にし、forで同時に取り出せるようになる。",
       "html": "lessons/025.html",
       "py": "lessons/025.py"
+    },
+    {
+      "no": 26,
+      "date": "2026-12-05",
+      "title": "enumerate ～番号と値をいっしょに取り出す～",
+      "goal": "enumerateを使ってリストの番号と値を同時に取り出し、番号の開始位置を指定できるようになる。",
+      "html": "lessons/026.html",
+      "py": "lessons/026.py"
     }
   ],
   "plan": [
