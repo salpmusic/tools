@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ミュージックビデオ｜salp</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#18231e;color:#fff6e6;font:1rem/1.65 system-ui,sans-serif}main{width:min(94%,920px);margin:auto;padding:22px 0 40px}a{color:#efdbad}h1{font:normal clamp(1.6rem,5vw,2.5rem) Georgia,serif;margin:.7em 0 .2em}p{margin:0;color:#e2d7bf}fieldset{display:flex;gap:1rem;border:0;padding:0;margin:1em 0}label{background:#35463b;padding:.45em .9em;border-radius:8px;cursor:pointer}input{accent-color:#a77538}video{display:block;margin:auto;background:#101713;max-height:72vh;max-width:100%;width:auto;height:auto;border-radius:8px}
+</style><main><a href="../">← salp Tools</a><label id="library" hidden>作品 <select id="films"></select></label><div>英語学習用英日交互音楽</div><h1>Ready for a Bike Ride?</h1><p>Everyday American English Diary Vol.1 · Track 40</p>
+<fieldset><legend>画面サイズ</legend><label><input type="radio" name="ratio" value="wide"> 横 16:9</label><label><input type="radio" name="ratio" value="tall"> 縦 9:16</label></fieldset>
+<video controls playsinline preload="none" aria-label="湖畔のサイクリング"></video></main>
+<script>
+const player=document.querySelector('video');
+const catalog=[{title:'Ready for a Bike Ride?',album:'Everyday American English Diary Vol.1 · Track 40',versions:{wide:['BikeRide_MV.mp4','wide.jpg',1280,720],tall:['BikeRide_MV_9x16.mp4','tall.jpg',720,1280]}}];
+const films=document.querySelector('#films');
+catalog.forEach((film,i)=>films.add(new Option(film.title,i)));
+document.querySelector('#library').hidden=catalog.length<2;
+films.onchange=()=>{const film=catalog[films.selectedIndex];document.querySelector('h1').textContent=film.title;document.querySelector('main p').textContent=film.album;player.pause();selectVersion(document.querySelector('input:checked').value,true)};
+function selectVersion(key,reset=false){
+ const time=reset?0:player.currentTime, playing=!player.paused;
+ const [src,poster,w,h]=catalog[films.selectedIndex].versions[key];
+ player.poster=poster;player.width=w;player.height=h;
+ player.style.width='min(100%, '+(72*w/h)+'vh)';
+ player.src=src;
+ player.onloadedmetadata=()=>{if(time) player.currentTime=time};
+ if(playing) player.play().catch(()=>{});
+ else if(time) player.load();
+}
+const preferred=matchMedia('(orientation:portrait)').matches?'tall':'wide';
+for(const input of document.querySelectorAll('input')){
+ input.checked=input.value===preferred;
+ input.onchange=()=>selectVersion(input.value);
+}
+selectVersion(preferred);
+</script></html>
