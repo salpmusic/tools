@@ -3,10 +3,21 @@
 <link rel="stylesheet" href="player.css"></head><body><main>
 <a href="../">← salp Tools</a><header><p>英語学習用英日交互音楽</p><h1>春のせい、それとも君（バロック版）</h1></header>
 <nav aria-label="作品"><a href="bike-tall.html">Ready for a Bike Ride?</a><a href="baroque-tall.html" aria-current="page">春のせい、それとも君（バロック版）</a><a href="piano-tall.html">春だから、もしかして君（アコースティック版）</a></nav><nav class="ratios" aria-label="画面サイズ"><a href="baroque-wide.html">横 16:9</a><a href="baroque-tall.html" aria-current="page">縦 9:16</a></nav>
-<video class="tall" aria-label="春のせい、それとも君（バロック版） 縦 9:16" src="media/baroque-tall.mp4" poster="media/baroque-tall.jpg" controls playsinline preload="metadata"></video>
+<video class="tall" aria-label="春のせい、それとも君（バロック版） 縦 9:16" data-src="media/baroque-tall.mp4" poster="media/baroque-tall.jpg" playsinline preload="none"></video>
+<button type="button" id="start-video" style="display:block;margin:12px auto;padding:12px 24px;font:inherit;cursor:pointer">▶ 動画を再生</button>
 <a class="direct" href="media/baroque-tall.mp4">動画ファイルを直接開く</a>
 <script>
 const video = document.querySelector('video');
+const start = document.getElementById('start-video');
+start.addEventListener('click', () => {
+  if (!video.getAttribute('src') || video.error) {
+    video.src = video.dataset.src;
+    video.load();
+  }
+  video.controls = true;
+  video.play().then(() => { start.hidden = true; start.style.display = 'none'; }).catch(() => { start.textContent = '▶ もう一度再生'; });
+});
+video.addEventListener('error', () => { start.hidden = false; start.style.display = 'block'; start.textContent = '▶ もう一度再生'; });
 const point = Number(new URLSearchParams(location.hash.slice(1)).get('t'));
 if (point > 0) video.addEventListener('loadedmetadata', () => { video.currentTime = Math.min(point, video.duration); }, {once:true});
 for (const link of document.querySelectorAll('.ratios a')) {
