@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>春のせい、それとも君（バロック版）｜salp ミュージックビデオ</title>
+<link rel="stylesheet" href="player.css"></head><body><main>
+<a href="../">← salp Tools</a><header><p>英語学習用英日交互音楽</p><h1>春のせい、それとも君（バロック版）</h1></header>
+<nav aria-label="作品"><a href="bike-tall.html">Ready for a Bike Ride?</a><a href="baroque-tall.html" aria-current="page">春のせい、それとも君（バロック版）</a><a href="piano-tall.html">春だから、もしかして君（アコースティック版）</a></nav><nav class="ratios" aria-label="画面サイズ"><a href="baroque-wide.html">横 16:9</a><a href="baroque-tall.html" aria-current="page">縦 9:16</a></nav>
+<video class="tall" aria-label="春のせい、それとも君（バロック版） 縦 9:16" src="media/baroque-tall.mp4" poster="media/baroque-tall.jpg" controls playsinline preload="metadata"></video>
+<a class="direct" href="media/baroque-tall.mp4">動画ファイルを直接開く</a>
+<script>
+const video = document.querySelector('video');
+const point = Number(new URLSearchParams(location.hash.slice(1)).get('t'));
+if (point > 0) video.addEventListener('loadedmetadata', () => { video.currentTime = Math.min(point, video.duration); }, {once:true});
+for (const link of document.querySelectorAll('.ratios a')) {
+  link.addEventListener('click', () => { if (video.currentTime > 0) link.hash = 't=' + video.currentTime.toFixed(2); });
+}
+</script></main></body></html>
