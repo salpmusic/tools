@@ -43,6 +43,45 @@ body.easy .touchPad button small{font-size:12px}
 <section id="python" class="panel"><div class="box"><div class="linuxState" data-linux-state>⚠ Linux未起動 — 下の「Linuxを起動」を押してください</div><b>🐍 Python実行</b><p>ここにPythonコードを貼り付けて、そのまま実行できます。</p><div class="row" style="margin:8px 0"><button id="clearPy" style="background:#85512e;font-weight:700">🧹 コードをクリア</button><span style="font-weight:700;width:100%">📚 サンプルをタップして選択</span><div id="sampleChoices" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%"><button type="button" data-sample="cat">🐱 三毛猫の冒険 RPG</button><button type="button" data-sample="math">➕ 計算ゲーム</button><button type="button" data-sample="guess">🎯 数字当て</button><button type="button" data-sample="fortune">🔮 おみくじ</button><button type="button" data-sample="english">🌼 英単語クイズ</button><button type="button" data-sample="stars">⭐ 星の模様（動く版）</button></div><button id="samplePy">📥 読み込む</button></div><textarea id="pythonCode" spellcheck="false" aria-label="Pythonコード入力">print("Hello from salp Linux Lite!")</textarea><div class="row"><button id="pastePy">📋 貼り付け</button><button id="selectPy">✏️ 入力欄を選択</button><button id="copyPy">📄 コピー</button><button id="runpy">▶ コードを実行</button></div><button class="startLinux" type="button">▶ Linuxを起動</button><p id="pythonMsg"><small>コードはブラウザー内に自動保存されます。</small></p><button data-cmd="python3 --version">Pythonバージョン</button><p><small>Pythonがディスクに含まれない場合は実行できません。</small></p></div></section>
 <section id="editor" class="panel"><div class="box"><div class="linuxState" data-linux-state>⚠ Linux未起動 — 下の「Linuxを起動」を押してください</div><label>ファイル名 <input id="filename" value="hello.py"></label><div class="row" style="margin:12px 0"><button id="clearEditor" style="background:#85512e;font-weight:700">🧹 コードをクリア</button></div><p><textarea id="code" spellcheck="false">print("Hello from salp Linux Lite!")</textarea></p><button class="startLinux" type="button">▶ Linuxを起動</button><button id="save">💾 Linuxに保存</button><button id="download">⬇ スマホに保存</button><p id="editStatus"></p></div></section>
 <section id="browser" class="panel"><div class="box"><b>🌐 スマホのブラウザーを使用</b><p>Linux内のFirefoxは使いません。URLをスマホのブラウザーで開きます。</p><input id="url" placeholder="https://example.com" value="https://salpmusic.github.io/tools/"><button id="openweb">↗ Webサイトを開く</button></div></section>
+<script>
+(async()=>{
+  const reloadKey="salp-linux-lite-coi-reloaded";
+
+  if(window.crossOriginIsolated){
+    sessionStorage.removeItem(reloadKey);
+    return;
+  }
+
+  if(!("serviceWorker" in navigator)){
+    console.warn("COI: Service Worker unavailable");
+    return;
+  }
+
+  try{
+    const reg=await navigator.serviceWorker.register(
+      "./coi-serviceworker.js?v=1114"
+    );
+
+    if(!navigator.serviceWorker.controller){
+      await new Promise(resolve=>{
+        const sw=navigator.serviceWorker;
+
+        sw.addEventListener("controllerchange",resolve,{once:true});
+
+        if(sw.controller)resolve();
+      });
+    }
+
+    if(!window.crossOriginIsolated &&
+       !sessionStorage.getItem(reloadKey)){
+      sessionStorage.setItem(reloadKey,"1");
+      location.reload();
+    }
+  }catch(error){
+    console.warn("COI:",error);
+  }
+})();
+</script>
 <script type="module">
 let CheerpX=null;const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 import {Terminal} from "https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/+esm";
@@ -83,6 +122,24 @@ show("terminal");const chars=s+String.fromCharCode(13);inputQueue=inputQueue.the
 document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>command(b.dataset.cmd));
 $("focus").onclick=()=>term.focus();$("ctrlc").onclick=()=>send?.(3);
 $("boot").onclick=async()=>{if(ready){show("terminal");return}if(busy||cx)return;if(IS_IOS&&!confirm("iPhone/iPadでは本格Linuxは重く、タブが落ちる可能性が高いです（非対応）。\n軽量版Python（../python/run.html）がおすすめです。\nそれでも起動しますか？")){$("status").textContent="iPhone/iPad非対応 — 軽量版Pythonをご利用ください";return}busy=true;$("boot").disabled=true;updateLinuxState();try{
+if(!window.crossOriginIsolated){
+  const reason=("serviceWorker" in navigator)
+    ? "COI未確立 — ページを再読込してください"
+    : "COI利用不可 — Service Worker非対応ブラウザ";
+
+  term.writeln("\r\nBOOT ERROR: "+reason);
+  $("status").textContent=reason;
+  $("boot").disabled=false;
+  return;
+}
+
+if(typeof SharedArrayBuffer==="undefined"){
+  const reason="SharedArrayBuffer利用不可 — Linux起動非対応";
+  term.writeln("\r\nBOOT ERROR: "+reason);
+  $("status").textContent=reason;
+  $("boot").disabled=false;
+  return;
+}
 if(!CheerpX){$("status").textContent="Linuxエンジン読込中";CheerpX=await import("https://cxrtnc.leaningtech.com/1.2.8/cx.esm.js")}
 $("status").textContent="ディスク接続中";term.writeln("\r\n[1/4] Debianディスク接続...");
 const cloud=await CheerpX.CloudDevice.create("wss://disks.webvm.io/debian_large_20230522_5044875331.ext2");
