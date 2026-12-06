@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第27回 breakとcontinue ～繰り返しを途中で終える・飛ばす～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第27回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第27回：breakとcontinue ～繰り返しを途中で終える・飛ばす～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li><code>break</code> を使って、繰り返しを途中で終える方法を学ぶ。</li><li><code>continue</code> を使って、処理を飛ばして次の繰り返しに進む方法を学ぶ。</li><li>条件に合わせて <code>break</code> と <code>continue</code> を使い分けられるようになる。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>前回は、<code>enumerate</code> を使って、リストの番号と値を同時に取り出す方法を学びました。</p>
+<p>これまでは、リストの値を順番に取り出しながら、最後まで繰り返し処理を行ってきました。</p>
+<p>しかし、目的の値が見つかったら繰り返しを終えたいときや、特定の値だけを飛ばしたいときもあります。</p>
+<p>BASICでは、処理系によっては <code>EXIT FOR</code> を使って、FOR文の途中から抜けることができます。</p>
+<pre><code class="lang-text">FOR I = 1 TO 10
+    IF I = 5 THEN EXIT FOR
+    PRINT I
+NEXT I</code></pre>
+<p>Pythonでは、このようなときに <code>break</code> を使います。</p>
+<p>また、繰り返しそのものは終わらせず、その回の残りの処理だけを飛ばしたいときは <code>continue</code> を使います。</p>
+<table><tr><th>やりたいこと</th><th>BASICでの書き方の例</th><th>Python</th></tr><tr><td>繰り返しを途中で終える</td><td>EXIT FOR</td><td>break</td></tr><tr><td>次の繰り返しに進む</td><td>CONTINUE FOR など</td><td>continue</td></tr></table>
+<p>BASICでの書き方は、使用する処理系によって異なります。</p>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python"># 1. breakで繰り返しを途中で終える
+print("1. breakの基本")
+
+for i in range(1, 6):
+    if i == 3:
+        break
+    print(i)
+
+print("繰り返し終了")
+
+# 2. continueで処理を飛ばす
+print("\n2. continueの基本")
+
+for i in range(1, 6):
+    if i == 3:
+        continue
+    print(i)
+
+print("繰り返し終了")
+
+# 3. 目的の値が見つかったら終える
+print("\n3. 目的の値を探す")
+
+names = ["田中", "佐藤", "鈴木", "高橋"]
+
+for i, name in enumerate(names, start=1):
+    if name == "鈴木":
+        print(f"{i}番目に{name}さんが見つかりました")
+        break
+
+# 4. 条件に合わない値を飛ばす
+print("\n4. 60点以上の点数を表示する")
+
+scores = [80, 45, 90, 55, 70]
+
+for score in scores:
+    if score &lt; 60:
+        continue
+    print(score)
+
+# 5. while文でbreakを使う
+print("\n5. while文とbreak")
+
+count = 1
+
+while count &lt;= 5:
+    if count == 4:
+        break
+    print(count)
+    count += 1
+
+print("繰り返し終了")</code></pre>
+<a class="run" href="../run.html?py=lessons/027.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/027.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/027.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. breakの基本
+1
+2
+繰り返し終了
+
+2. continueの基本
+1
+2
+4
+5
+繰り返し終了
+
+3. 目的の値を探す
+3番目に鈴木さんが見つかりました
+
+4. 60点以上の点数を表示する
+80
+90
+70
+
+5. while文とbreak
+1
+2
+3
+繰り返し終了</code></pre>
+<p><strong>ポイント</strong></p>
+<p><strong>1. breakは繰り返しを途中で終える</strong></p>
+<ul><li><code>break</code> が実行されると、その繰り返しはそこで終了します。</li><li>その後は、繰り返しの外にある処理に進みます。</li></ul>
+<pre><code class="lang-text">for i in range(1, 6):
+    if i == 3:
+        break
+    print(i)</code></pre>
+<p>この例では、<code>i</code> が3になったときに <code>break</code> が実行されます。</p>
+<p>3を表示する前に繰り返しが終了するため、表示されるのは1と2だけです。</p>
+<p><strong>2. continueはその回の残りの処理を飛ばす</strong></p>
+<ul><li><code>continue</code> が実行されると、その回の残りの処理は行われません。</li><li>繰り返しは終了せず、次の繰り返しに進みます。</li></ul>
+<pre><code class="lang-text">for i in range(1, 6):
+    if i == 3:
+        continue
+    print(i)</code></pre>
+<p>この例では、<code>i</code> が3のときだけ <code>print(i)</code> が実行されません。</p>
+<p>次の繰り返しでは4が取り出されるため、1、2、4、5が表示されます。</p>
+<p><code>break</code> と <code>continue</code> の違いを整理してみましょう。</p>
+<table><tr><th>iの値</th><th>3でbreak</th><th>3でcontinue</th></tr><tr><td>1</td><td>表示する</td><td>表示する</td></tr><tr><td>2</td><td>表示する</td><td>表示する</td></tr><tr><td>3</td><td>繰り返しを終了する</td><td>表示を飛ばす</td></tr><tr><td>4</td><td>処理されない</td><td>表示する</td></tr><tr><td>5</td><td>処理されない</td><td>表示する</td></tr></table>
+<p><strong>3. 目的の値を探すときはbreakが便利</strong></p>
+<ul><li>リストの中から目的の値を探すときは、見つかった時点で <code>break</code> を使うことができます。</li><li>前回学んだ <code>enumerate</code> と組み合わせると、何番目で見つかったのかもわかります。</li></ul>
+<pre><code class="lang-text">for i, name in enumerate(names, start=1):
+    if name == "鈴木":
+        print(f"{i}番目に{name}さんが見つかりました")
+        break</code></pre>
+<p>最初に目的の値が見つかったところで繰り返しが終了するため、それより後の値を調べる必要がなくなります。</p>
+<p><strong>4. 特定の値を飛ばすときはcontinueが便利</strong></p>
+<ul><li>条件に合わない値を飛ばしたいときは、<code>continue</code> を使うことができます。</li></ul>
+<pre><code class="lang-text">for score in scores:
+    if score &lt; 60:
+        continue
+    print(score)</code></pre>
+<p>60点未満の場合は <code>continue</code> によって表示処理を飛ばします。</p>
+<p>そのため、60点以上の点数だけが表示されます。</p>
+<p><strong>5. while文でも使うことができる</strong></p>
+<ul><li><code>break</code> と <code>continue</code> は、<code>for</code> 文だけでなく <code>while</code> 文でも使うことができます。</li><li><code>while</code> 文で <code>break</code> を使うと、<code>while</code> の条件が成り立っていても、途中で繰り返しを終えることができます。</li><li><code>while</code> 文で <code>continue</code> を使うときは、変数の値を変更する処理まで飛ばしてしまわないように注意しましょう。</li></ul>
+<pre><code class="lang-text">count = 0
+
+while count &lt; 5:
+    count += 1
+    if count == 3:
+        continue
+    print(count)</code></pre>
+<p>この例では、<code>continue</code> より前に <code>count</code> の値を増やしています。</p>
+<p>値を増やす処理が飛ばされると、同じ値のまま繰り返しが続き、終了しなくなることがあります。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li><code>range(1, 11)</code> を使って1から10までの数を取り出し、6になったら繰り返しを終えるプログラムを作ってみましょう。</li></ol>
+<p>ヒント：<code>if i == 6:</code> の中で <code>break</code> を使います。</p>
+<ol><li><code>range(1, 11)</code> を使って1から10までの数を取り出し、偶数だけを表示するプログラムを作ってみましょう。</li></ol>
+<p>ヒント：<code>i % 2 != 0</code> で奇数かどうかを調べることができます。奇数のときに <code>continue</code> を使いましょう。</p>
+<ol><li>次のリストから、最初に80点以上の点数が見つかったところで繰り返しを終え、その番号と点数を表示してみましょう。</li></ol>
+<pre><code class="lang-text">scores = [55, 70, 85, 90, 60]</code></pre>
+<p>ヒント：<code>enumerate</code> の <code>start=1</code> を使って番号を取り出し、<code>score &gt;= 80</code> のときに表示してから <code>break</code> を使いましょう。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python"># ミニ課題1
+print("1. 6になったら終了する")
+
+for i in range(1, 11):
+    if i == 6:
+        break
+    print(i)
+
+# ミニ課題2
+print("\n2. 偶数だけを表示する")
+
+for i in range(1, 11):
+    if i % 2 != 0:
+        continue
+    print(i)
+
+# ミニ課題3
+print("\n3. 最初の80点以上を探す")
+
+scores = [55, 70, 85, 90, 60]
+
+for i, score in enumerate(scores, start=1):
+    if score &gt;= 80:
+        print(f"{i}番目：{score}点")
+        break</code></pre>
+<a class="run" href="../run.html#py=IyDjg5_jg4voqrLpoYwxCnByaW50KCIxLiA244Gr44Gq44Gj44Gf44KJ57WC5LqG44GZ44KLIikKCmZvciBpIGluIHJhbmdlKDEsIDExKToKICAgIGlmIGkgPT0gNjoKICAgICAgICBicmVhawogICAgcHJpbnQoaSkKCiMg44Of44OL6Kqy6aGMMgpwcmludCgiXG4yLiDlgbbmlbDjgaDjgZHjgpLooajnpLrjgZnjgosiKQoKZm9yIGkgaW4gcmFuZ2UoMSwgMTEpOgogICAgaWYgaSAlIDIgIT0gMDoKICAgICAgICBjb250aW51ZQogICAgcHJpbnQoaSkKCiMg44Of44OL6Kqy6aGMMwpwcmludCgiXG4zLiDmnIDliJ3jga44MOeCueS7peS4iuOCkuaOouOBmSIpCgpzY29yZXMgPSBbNTUsIDcwLCA4NSwgOTAsIDYwXQoKZm9yIGksIHNjb3JlIGluIGVudW1lcmF0ZShzY29yZXMsIHN0YXJ0PTEpOgogICAgaWYgc2NvcmUgPj0gODA6CiAgICAgICAgcHJpbnQoZiJ7aX3nlarnm67vvJp7c2NvcmV954K5IikKICAgICAgICBicmVhawo">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=IyDjg5_jg4voqrLpoYwxCnByaW50KCIxLiA244Gr44Gq44Gj44Gf44KJ57WC5LqG44GZ44KLIikKCmZvciBpIGluIHJhbmdlKDEsIDExKToKICAgIGlmIGkgPT0gNjoKICAgICAgICBicmVhawogICAgcHJpbnQoaSkKCiMg44Of44OL6Kqy6aGMMgpwcmludCgiXG4yLiDlgbbmlbDjgaDjgZHjgpLooajnpLrjgZnjgosiKQoKZm9yIGkgaW4gcmFuZ2UoMSwgMTEpOgogICAgaWYgaSAlIDIgIT0gMDoKICAgICAgICBjb250aW51ZQogICAgcHJpbnQoaSkKCiMg44Of44OL6Kqy6aGMMwpwcmludCgiXG4zLiDmnIDliJ3jga44MOeCueS7peS4iuOCkuaOouOBmSIpCgpzY29yZXMgPSBbNTUsIDcwLCA4NSwgOTAsIDYwXQoKZm9yIGksIHNjb3JlIGluIGVudW1lcmF0ZShzY29yZXMsIHN0YXJ0PTEpOgogICAgaWYgc2NvcmUgPj0gODA6CiAgICAgICAgcHJpbnQoZiJ7aX3nlarnm67vvJp7c2NvcmV954K5IikKICAgICAgICBicmVhawo">🐧 PC向け Linux Lite</a>
+<p>実行結果</p>
+<pre><code class="lang-text">1. 6になったら終了する
+1
+2
+3
+4
+5
+
+2. 偶数だけを表示する
+2
+4
+6
+8
+10
+
+3. 最初の80点以上を探す
+3番目：85点</code></pre>
+<p>今回は、<code>break</code> と <code>continue</code> を使って、繰り返しの途中で処理の流れを変える方法を学びました。</p>
+<p>繰り返しそのものを終えたいときは <code>break</code> を、その回の残りの処理だけを飛ばしたいときは <code>continue</code> を使いましょう。</p>
+<p class="panel"><a href="../lessons/026.html">◀ 第26回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>

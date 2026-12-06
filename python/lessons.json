@@ -208,6 +208,14 @@
       "goal": "enumerateを使ってリストの番号と値を同時に取り出し、番号の開始位置を指定できるようになる。",
       "html": "lessons/026.html",
       "py": "lessons/026.py"
+    },
+    {
+      "no": 27,
+      "date": "2026-12-07",
+      "title": "breakとcontinue ～繰り返しを途中で終える・飛ばす～",
+      "goal": "breakとcontinueを使い分け、条件に合わせて繰り返しを途中で終えたり、その回の残りの処理を飛ばしたりできるようになる。",
+      "html": "lessons/027.html",
+      "py": "lessons/027.py"
     }
   ],
   "plan": [
