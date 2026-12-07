@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第28回 文字列の分割と結合 ～splitとjoinで言葉を分ける・つなぐ～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第28回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第28回：文字列の分割と結合 ～splitとjoinで言葉を分ける・つなぐ～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li><code>split()</code> を使って、文字列を分けてリストにできるようになる。</li><li><code>join()</code> を使って、リストの文字列をひとつにつなげられるようになる。</li><li><code>strip()</code> を使って、文字列の前後の余分な空白を取り除けるようになる。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>前回は、繰り返しの途中で処理の流れを変える方法を学びました。<br>今回は、繰り返しなどで処理するデータを、文字列から取り出す方法を学びましょう。</p>
+<p>BASICでは、ひとつの文字列から言葉を取り出すとき、MID$ や INSTR などを使って、区切りの位置を調べながら処理することがありました。</p>
+<p>また、複数の文字列をつなぐときは、次のように繰り返しを使って書くことができます。</p>
+<pre><code class="lang-text">S$ = A$(1)
+FOR I = 2 TO 3
+    S$ = S$ + "," + A$(I)
+NEXT I
+PRINT S$</code></pre>
+<p>Pythonでは、文字列を分ける <code>split()</code> と、文字列をつなぐ <code>join()</code> が用意されています。</p>
+<table><tr><th>やりたいこと</th><th>BASICでの書き方の例</th><th>Python</th></tr><tr><td>文字列を分ける</td><td>MID$ や INSTR など</td><td>split()</td></tr><tr><td>複数の文字列をつなぐ</td><td>FOR と文字列の連結</td><td>join()</td></tr><tr><td>前後の空白を取り除く</td><td>LTRIM$、RTRIM$ など</td><td>strip()</td></tr></table>
+<p>BASICの種類によって使える命令や関数は異なりますが、Pythonではこれらの処理を短く書くことができます。</p>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python"># 1. 空白で文字列を分ける
+print("1. 空白で分ける")
+
+text = "apple orange banana"
+words = text.split()
+print(words)
+
+# 2. カンマで文字列を分ける
+print("\n2. カンマで分ける")
+
+text = "りんご,みかん,バナナ"
+fruits = text.split(",")
+print(fruits)
+
+# 3. 分けた文字列を順に表示する
+print("\n3. 順に表示する")
+
+for fruit in fruits:
+    print(fruit)
+
+# 4. リストの文字列をつなぐ
+print("\n4. 文字列をつなぐ")
+
+result = "・".join(fruits)
+print(result)
+
+result = " / ".join(fruits)
+print(result)
+
+# 5. 前後の余分な空白を取り除く
+print("\n5. 前後の空白を取り除く")
+
+text = "  こんにちは  \n"
+clean_text = text.strip()
+print(f"[{clean_text}]")
+
+# 6. 文字列を分けて、別の区切りでつなぐ
+print("\n6. 区切りを変える")
+
+text = "赤,青,黄色"
+colors = text.split(",")
+result = " / ".join(colors)
+print(result)</code></pre>
+<a class="run" href="../run.html?py=lessons/028.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/028.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/028.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. 空白で分ける
+['apple', 'orange', 'banana']
+
+2. カンマで分ける
+['りんご', 'みかん', 'バナナ']
+
+3. 順に表示する
+りんご
+みかん
+バナナ
+
+4. 文字列をつなぐ
+りんご・みかん・バナナ
+りんご / みかん / バナナ
+
+5. 前後の空白を取り除く
+[こんにちは]
+
+6. 区切りを変える
+赤 / 青 / 黄色</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li><code>split()</code> は、文字列を分けてリストにするメソッドです。</li></ul>
+<pre><code class="lang-text">text = "apple orange banana"
+words = text.split()</code></pre>
+<p>  このように、文字列の後ろに <code>.split()</code> を書きます。何も指定しない場合は、空白や改行などを区切りとして文字列を分けます。空白がいくつか続いていても、ひとつの区切りとして扱われます。</p>
+<ul><li><code>split(",")</code> のように、区切りに使う文字を指定することもできます。</li></ul>
+<pre><code class="lang-text">text = "りんご,みかん,バナナ"
+fruits = text.split(",")</code></pre>
+<p>  この場合は、カンマの位置で文字列が分けられます。区切りに使ったカンマは、分けたあとの文字列には含まれません。</p>
+<p>  <code>split()</code> の戻り値はリストです。そのため、これまで学んだ <code>for</code> 文などを使って、ひとつずつ取り出すことができます。</p>
+<ul><li><code>join()</code> は、複数の文字列をひとつの文字列につなぐメソッドです。</li></ul>
+<pre><code class="lang-text">fruits = ["りんご", "みかん", "バナナ"]
+result = "・".join(fruits)</code></pre>
+<p>  <code>split()</code> とは少し書き方が異なります。つなぎたいリストではなく、区切りに使う文字列の後ろに <code>.join()</code> を書きます。</p>
+<p>  区切りに使う文字列を変えるだけで、つなぎ方を変えることができます。</p>
+<table><tr><th>書き方</th><th>結果</th></tr><tr><td><code>"・".join(fruits)</code></td><td>りんご・みかん・バナナ</td></tr><tr><td><code>",".join(fruits)</code></td><td>りんご,みかん,バナナ</td></tr><tr><td><code>" ".join(fruits)</code></td><td>りんご みかん バナナ</td></tr><tr><td><code>"".join(fruits)</code></td><td>りんごみかんバナナ</td></tr></table>
+<p>  区切りの文字は、要素と要素の間にだけ入ります。</p>
+<p>  また、<code>join()</code> でつなぐリストの要素は、すべて文字列である必要があります。</p>
+<ul><li><code>strip()</code> は、文字列の前後にある空白や改行などを取り除くメソッドです。</li></ul>
+<pre><code class="lang-text">text = "  こんにちは  "
+clean_text = text.strip()</code></pre>
+<p>  文字列の途中にある空白は取り除きません。</p>
+<p>  <code>strip()</code> は、元の文字列を直接変更するのではなく、前後の空白などを取り除いた文字列を返します。</p>
+<ul><li><code>split()</code> と <code>join()</code> を組み合わせると、文字列の区切りを変えることができます。</li></ul>
+<pre><code class="lang-text">text = "赤,青,黄色"
+colors = text.split(",")
+result = " / ".join(colors)</code></pre>
+<p>  まず文字列をリストに分け、次にそのリストを別の区切りでつなぎます。このように、ひとつずつ処理を組み合わせると、文字列を扱いやすくなります。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li>文字列 <code>"犬 猫 鳥"</code> を空白で分けて、リストとして表示してみましょう。</li></ol>
+<p>   ヒント：<code>split()</code> を使います。</p>
+<ol><li>リスト <code>["東京", "横浜", "鎌倉"]</code> の文字列を <code>" → "</code> でつないで表示してみましょう。</li></ol>
+<p>   ヒント：区切りに使う文字列の後ろに <code>.join()</code> を書きます。</p>
+<ol><li>文字列 <code>"  赤,青,白  "</code> の前後の空白を取り除いてから、カンマで分け、最後に <code>"・"</code> でつないで表示してみましょう。</li></ol>
+<p>   ヒント：<code>strip()</code>、<code>split()</code>、<code>join()</code> の順に使います。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python"># 1. 空白で分ける
+text = "犬 猫 鳥"
+animals = text.split()
+print(animals)
+
+# 2. リストの文字列をつなぐ
+cities = ["東京", "横浜", "鎌倉"]
+result = " → ".join(cities)
+print(result)
+
+# 3. 空白を取り除いてから、分けてつなぐ
+text = "  赤,青,白  "
+clean_text = text.strip()
+colors = clean_text.split(",")
+result = "・".join(colors)
+print(result)</code></pre>
+<a class="run" href="../run.html#py=IyAxLiDnqbrnmb3jgafliIbjgZHjgosKdGV4dCA9ICLniqwg54yrIOmzpSIKYW5pbWFscyA9IHRleHQuc3BsaXQoKQpwcmludChhbmltYWxzKQoKIyAyLiDjg6rjgrnjg4jjga7mloflrZfliJfjgpLjgaTjgarjgZAKY2l0aWVzID0gWyLmnbHkuqwiLCAi5qiq5rWcIiwgIumOjOWAiSJdCnJlc3VsdCA9ICIg4oaSICIuam9pbihjaXRpZXMpCnByaW50KHJlc3VsdCkKCiMgMy4g56m655m944KS5Y-W44KK6Zmk44GE44Gm44GL44KJ44CB5YiG44GR44Gm44Gk44Gq44GQCnRleHQgPSAiICDotaQs6Z2SLOeZvSAgIgpjbGVhbl90ZXh0ID0gdGV4dC5zdHJpcCgpCmNvbG9ycyA9IGNsZWFuX3RleHQuc3BsaXQoIiwiKQpyZXN1bHQgPSAi44O7Ii5qb2luKGNvbG9ycykKcHJpbnQocmVzdWx0KQo">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=IyAxLiDnqbrnmb3jgafliIbjgZHjgosKdGV4dCA9ICLniqwg54yrIOmzpSIKYW5pbWFscyA9IHRleHQuc3BsaXQoKQpwcmludChhbmltYWxzKQoKIyAyLiDjg6rjgrnjg4jjga7mloflrZfliJfjgpLjgaTjgarjgZAKY2l0aWVzID0gWyLmnbHkuqwiLCAi5qiq5rWcIiwgIumOjOWAiSJdCnJlc3VsdCA9ICIg4oaSICIuam9pbihjaXRpZXMpCnByaW50KHJlc3VsdCkKCiMgMy4g56m655m944KS5Y-W44KK6Zmk44GE44Gm44GL44KJ44CB5YiG44GR44Gm44Gk44Gq44GQCnRleHQgPSAiICDotaQs6Z2SLOeZvSAgIgpjbGVhbl90ZXh0ID0gdGV4dC5zdHJpcCgpCmNvbG9ycyA9IGNsZWFuX3RleHQuc3BsaXQoIiwiKQpyZXN1bHQgPSAi44O7Ii5qb2luKGNvbG9ycykKcHJpbnQocmVzdWx0KQo">🐧 PC向け Linux Lite</a>
+<p>実行結果：</p>
+<pre><code class="lang-text">['犬', '猫', '鳥']
+東京 → 横浜 → 鎌倉
+赤・青・白</code></pre>
+<p>今回は、<code>split()</code> と <code>join()</code> を使って、文字列を分けたり、つないだりする方法を学びました。</p>
+<p>ひとつの文字列をリストに分けたいときは <code>split()</code> を、リストの文字列をひとつにつなぎたいときは <code>join()</code> を使いましょう。また、文字列の前後に余分な空白があるときは、<code>strip()</code> を使うと便利です。</p>
+<p class="panel"><a href="../lessons/027.html">◀ 第27回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>

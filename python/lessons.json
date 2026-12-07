@@ -216,6 +216,14 @@
       "goal": "breakとcontinueを使い分け、条件に合わせて繰り返しを途中で終えたり、その回の残りの処理を飛ばしたりできるようになる。",
       "html": "lessons/027.html",
       "py": "lessons/027.py"
+    },
+    {
+      "no": 28,
+      "date": "2026-12-08",
+      "title": "文字列の分割と結合 ～splitとjoinで言葉を分ける・つなぐ～",
+      "goal": "splitとjoinを使って文字列を分割・結合し、stripで前後の余分な空白を取り除けるようになる。",
+      "html": "lessons/028.html",
+      "py": "lessons/028.py"
     }
   ],
   "plan": [
