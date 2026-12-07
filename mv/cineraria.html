@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fluffy Cineraria Diary｜salp ミュージックビデオ</title>
+  <link rel="stylesheet" href="player.css">
+</head>
+<body><main>
+  <a href="./">← ミュージックビデオ一覧</a>
+  <header>
+    <p>ふわふわ日記 · <time datetime="2026-12-06">12月06日</time></p>
+    <h1>Fluffy Cineraria Diary</h1>
+    <p id="version"></p>
+  </header>
+  <video id="player" playsinline preload="none"></video>
+  <button type="button" id="start">▶ 動画を再生</button>
+  <a class="direct" id="direct">動画ファイルを直接開く</a>
+  <script>
+    const versions = new Map([
+      ['morning-full', ['Morning フル版', 'morning', 'tall']],
+      ['morning-30s', ['Morning 30秒版', 'morning', 'tall']],
+      ['night-full', ['Night (Acid Jazz) フル版', 'night', 'tall']],
+      ['night-30s', ['Night (Acid Jazz) 30秒版', 'night', 'tall']]
+    ]);
+    const requested = new URLSearchParams(location.search).get('version');
+    const key = versions.has(requested) ? requested : 'morning-full';
+    const [label, poster, layout] = versions.get(key);
+    const src = 'media/cineraria-' + key + '.mp4';
+    const player = document.querySelector('#player');
+    const start = document.querySelector('#start');
+    document.querySelector('#version').textContent = label;
+    document.querySelector('#direct').href = src;
+    player.className = layout;
+    player.poster = 'media/cineraria-' + poster + '.jpg';
+    player.setAttribute('aria-label', 'Fluffy Cineraria Diary · ' + label);
+    start.addEventListener('click', async () => {
+      if (!player.getAttribute('src') || player.error) {
+        player.src = src;
+        player.load();
+      }
+      player.controls = true;
+      try {
+        await player.play();
+        start.hidden = true;
+      } catch {
+        start.textContent = '▶ もう一度再生';
+      }
+    });
+    player.addEventListener('error', () => {
+      start.hidden = false;
+      start.textContent = '▶ もう一度再生';
+    });
+  </script>
+</main></body>
+</html>
