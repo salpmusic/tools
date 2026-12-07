@@ -1,27 +1,31 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ready for a Bike Ride?｜salp ミュージックビデオ</title>
-<script>if (matchMedia('(orientation: portrait)').matches) location.replace('bike-tall.html');</script>
-<link rel="stylesheet" href="player.css"></head><body><main>
-<a href="../">← salp Tools</a><header><p>英語学習用英日交互音楽</p><h1>Ready for a Bike Ride?</h1><p>Everyday American English Diary Vol.1 · Track 40</p></header>
-<nav aria-label="作品"><a href="bike-wide.html" aria-current="page">Ready for a Bike Ride?</a><a href="baroque-wide.html">春のせい、それとも君（バロック版）</a><a href="piano-tall.html">春だから、もしかして君（アコースティック版）</a></nav><nav class="ratios" aria-label="画面サイズ"><a href="bike-wide.html" aria-current="page">横 16:9</a><a href="bike-tall.html">縦 9:16</a></nav>
-<video class="wide" aria-label="Ready for a Bike Ride? 横 16:9" data-src="media/bike-wide.mp4" poster="media/bike-wide.jpg" playsinline preload="none"></video>
-<button type="button" id="start-video" style="display:block;margin:12px auto;padding:12px 24px;font:inherit;cursor:pointer">▶ 動画を再生</button>
-<a class="direct" href="media/bike-wide.mp4">動画ファイルを直接開く</a>
-<script>
-const video = document.querySelector('video');
-const start = document.getElementById('start-video');
-start.addEventListener('click', () => {
-  if (!video.getAttribute('src') || video.error) {
-    video.src = video.dataset.src;
-    video.load();
-  }
-  video.controls = true;
-  video.play().then(() => { start.hidden = true; start.style.display = 'none'; }).catch(() => { start.textContent = '▶ もう一度再生'; });
-});
-video.addEventListener('error', () => { start.hidden = false; start.style.display = 'block'; start.textContent = '▶ もう一度再生'; });
-const point = Number(new URLSearchParams(location.hash.slice(1)).get('t'));
-if (point > 0) video.addEventListener('loadedmetadata', () => { video.currentTime = Math.min(point, video.duration); }, {once:true});
-for (const link of document.querySelectorAll('.ratios a')) {
-  link.addEventListener('click', () => { if (video.currentTime > 0) link.hash = 't=' + video.currentTime.toFixed(2); });
-}
-</script></main></body></html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ミュージックビデオ｜salp</title>
+  <link rel="stylesheet" href="player.css">
+</head>
+<body><main>
+  <a href="../">← salp Tools</a>
+  <h1>ミュージックビデオ</h1>
+  <section aria-labelledby="fluffy">
+    <h2 id="fluffy">ふわふわ日記</h2>
+    <h3><time datetime="2026-12-06">12月06日</time> · Fluffy Cineraria Diary</h3>
+    <nav aria-label="Fluffy Cineraria Diary">
+      <a href="cineraria.html?version=morning-full">Morning フル版</a>
+      <a href="cineraria.html?version=morning-30s">Morning 30秒版</a>
+      <a href="cineraria.html?version=night-full">Night (Acid Jazz) フル版</a>
+      <a href="cineraria.html?version=night-30s">Night (Acid Jazz) 30秒版</a>
+    </nav>
+  </section>
+  <section aria-labelledby="learning">
+    <h2 id="learning">英語学習用英日交互音楽</h2>
+    <nav aria-label="英語学習用英日交互音楽">
+      <a href="bike-wide.html">Ready for a Bike Ride?</a>
+      <a href="baroque-wide.html">春のせい、それとも君（バロック版）</a>
+      <a href="piano-tall.html">春だから、もしかして君（アコースティック版）</a>
+    </nav>
+  </section>
+</main></body>
+</html>
