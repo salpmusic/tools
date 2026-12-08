@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第29回 文字列の置き換え ～replaceで文字や言葉を入れ替える～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第29回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第29回：文字列の置き換え ～replaceで文字や言葉を入れ替える～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li><code>replace()</code> を使って、文字列の中の文字や言葉を置き換えられるようになる。</li><li>置き換えを行っても、元の文字列は変わらないことを理解する。</li><li>置き換える回数を指定できるようになる。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>前回は、<code>split()</code> と <code>join()</code> を使って、文字列を分けたり、つないだりする方法を学びました。</p>
+<p>今回は、文字列の中にある文字や言葉を、別の文字や言葉に置き換える方法を学びましょう。</p>
+<p>BASICでは、文字列の置き換え機能がない場合、<code>MID$</code> などを使って1文字ずつ調べながら、新しい文字列を作る方法があります。</p>
+<p>たとえば、カンマをハイフンに置き換える場合は、次のように書くことができます。</p>
+<pre><code class="lang-text">A$ = "apple,banana,orange"
+B$ = ""
+
+FOR I = 1 TO LEN(A$)
+    C$ = MID$(A$, I, 1)
+    IF C$ = "," THEN C$ = "-"
+    B$ = B$ + C$
+NEXT I
+
+PRINT B$</code></pre>
+<p>Pythonでは、<code>replace()</code> を使うと、同じ処理を短く書くことができます。</p>
+<pre><code class="lang-text">text = "apple,banana,orange"
+result = text.replace(",", "-")
+print(result)</code></pre>
+<table><tr><th>やりたいこと</th><th>BASICでの書き方の例</th><th>Python</th></tr><tr><td>文字を調べる</td><td>MID$ で1文字ずつ取り出す</td><td>replace() が対象を探す</td></tr><tr><td>文字を置き換える</td><td>IF で判断する</td><td>replace() に新しい文字を指定する</td></tr><tr><td>新しい文字列を作る</td><td>文字を順番につなぐ</td><td>replace() の戻り値を受け取る</td></tr></table>
+<p>Pythonでは、1文字ずつ調べる処理を自分で書かなくても、文字列の置き換えを行うことができます。</p>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python"># 1. 文字を置き換える
+print("1. 文字を置き換える")
+
+text = "apple,banana,orange"
+result = text.replace(",", "-")
+
+print(result)
+
+# 2. 言葉を置き換える
+print("\n2. 言葉を置き換える")
+
+text = "I like apples."
+result = text.replace("apples", "oranges")
+
+print(result)
+
+# 3. 元の文字列は変わらない
+print("\n3. 元の文字列は変わらない")
+
+print("元の文字列:", text)
+print("置き換えた文字列:", result)
+
+# 4. すべて置き換える
+print("\n4. すべて置き換える")
+
+text = "cat cat cat"
+result = text.replace("cat", "dog")
+
+print(result)
+
+# 5. 置き換える回数を指定する
+print("\n5. 置き換える回数を指定する")
+
+print(text.replace("cat", "dog", 1))
+print(text.replace("cat", "dog", 2))
+
+# 6. 置き換える文字がない場合
+print("\n6. 置き換える文字がない場合")
+
+text = "Hello Python"
+result = text.replace("Java", "BASIC")
+
+print(result)</code></pre>
+<a class="run" href="../run.html?py=lessons/029.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/029.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/029.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. 文字を置き換える
+apple-banana-orange
+
+2. 言葉を置き換える
+I like oranges.
+
+3. 元の文字列は変わらない
+元の文字列: I like apples.
+置き換えた文字列: I like oranges.
+
+4. すべて置き換える
+dog dog dog
+
+5. 置き換える回数を指定する
+dog cat cat
+dog dog cat
+
+6. 置き換える文字がない場合
+Hello Python</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li><code>replace()</code> は、文字列の中にある文字や言葉を置き換えた、新しい文字列を返します。基本の書き方は次のとおりです。</li></ul>
+<pre><code class="lang-text">文字列.replace(古い文字, 新しい文字)</code></pre>
+<ul><li>1つ目の引数には置き換えたい文字列を、2つ目の引数には置き換えたあとの文字列を指定します。1文字だけでなく、複数の文字からなる言葉も置き換えることができます。</li></ul>
+<ul><li><code>replace()</code> を使っても、元の文字列は変わりません。置き換えた結果をあとで使いたいときは、戻り値を変数に入れておきましょう。</li></ul>
+<pre><code class="lang-text">text = "red apple"
+result = text.replace("red", "green")</code></pre>
+<p>この場合、<code>text</code> には <code>"red apple"</code> が、<code>result</code> には <code>"green apple"</code> が入っています。</p>
+<p>元の変数に置き換えた結果を入れ直すこともできます。</p>
+<pre><code class="lang-text">text = text.replace("red", "green")</code></pre>
+<p>このように書くと、<code>text</code> には置き換えたあとの文字列が入ります。</p>
+<ul><li>同じ文字や言葉が何度も出てくる場合は、見つかったところをすべて置き換えます。</li></ul>
+<pre><code class="lang-text">text = "cat cat cat"
+print(text.replace("cat", "dog"))</code></pre>
+<p>実行結果は次のようになります。</p>
+<pre><code class="lang-text">dog dog dog</code></pre>
+<ul><li>置き換える回数を限りたいときは、3つ目の引数に回数を指定します。この引数を <code>count</code> と呼びます。</li></ul>
+<pre><code class="lang-text">文字列.replace(古い文字, 新しい文字, 回数)</code></pre>
+<p>たとえば、3つ目の引数に <code>1</code> を指定すると、最初に見つかったところだけを置き換えます。</p>
+<ul><li>置き換えたい文字や言葉が見つからない場合は、内容が変わらない文字列が返されます。エラーにはなりません。</li></ul>
+<p><strong>ミニ課題</strong></p>
+<ol><li><code>"2026/12/09"</code> という文字列の <code>/</code> を <code>-</code> に置き換えて、表示してみましょう。</li></ol>
+<p>ヒント：<code>replace()</code> の1つ目の引数に <code>"/"</code> を、2つ目の引数に <code>"-"</code> を指定します。</p>
+<ol><li><code>"I like cats."</code> という文字列の <code>"cats"</code> を <code>"dogs"</code> に置き換えてみましょう。元の文字列と、置き換えたあとの文字列の両方を表示してください。</li></ol>
+<p>ヒント：置き換えた結果を、元の変数とは別の変数に入れましょう。</p>
+<ol><li><code>"red red red"</code> という文字列の <code>"red"</code> を、最初の2か所だけ <code>"blue"</code> に置き換えてみましょう。</li></ol>
+<p>ヒント：<code>replace()</code> の3つ目の引数に <code>2</code> を指定します。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python"># 課題1
+print("課題1")
+
+text = "2026/12/09"
+result = text.replace("/", "-")
+
+print(result)
+
+# 課題2
+print("\n課題2")
+
+text = "I like cats."
+result = text.replace("cats", "dogs")
+
+print("元の文字列:", text)
+print("置き換えた文字列:", result)
+
+# 課題3
+print("\n課題3")
+
+text = "red red red"
+result = text.replace("red", "blue", 2)
+
+print(result)</code></pre>
+<a class="run" href="../run.html#py=IyDoqrLpoYwxCnByaW50KCLoqrLpoYwxIikKCnRleHQgPSAiMjAyNi8xMi8wOSIKcmVzdWx0ID0gdGV4dC5yZXBsYWNlKCIvIiwgIi0iKQoKcHJpbnQocmVzdWx0KQoKIyDoqrLpoYwyCnByaW50KCJcbuiqsumhjDIiKQoKdGV4dCA9ICJJIGxpa2UgY2F0cy4iCnJlc3VsdCA9IHRleHQucmVwbGFjZSgiY2F0cyIsICJkb2dzIikKCnByaW50KCLlhYPjga7mloflrZfliJc6IiwgdGV4dCkKcHJpbnQoIue9ruOBjeaPm-OBiOOBn-aWh-Wtl-WIlzoiLCByZXN1bHQpCgojIOiqsumhjDMKcHJpbnQoIlxu6Kqy6aGMMyIpCgp0ZXh0ID0gInJlZCByZWQgcmVkIgpyZXN1bHQgPSB0ZXh0LnJlcGxhY2UoInJlZCIsICJibHVlIiwgMikKCnByaW50KHJlc3VsdCkK">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=IyDoqrLpoYwxCnByaW50KCLoqrLpoYwxIikKCnRleHQgPSAiMjAyNi8xMi8wOSIKcmVzdWx0ID0gdGV4dC5yZXBsYWNlKCIvIiwgIi0iKQoKcHJpbnQocmVzdWx0KQoKIyDoqrLpoYwyCnByaW50KCJcbuiqsumhjDIiKQoKdGV4dCA9ICJJIGxpa2UgY2F0cy4iCnJlc3VsdCA9IHRleHQucmVwbGFjZSgiY2F0cyIsICJkb2dzIikKCnByaW50KCLlhYPjga7mloflrZfliJc6IiwgdGV4dCkKcHJpbnQoIue9ruOBjeaPm-OBiOOBn-aWh-Wtl-WIlzoiLCByZXN1bHQpCgojIOiqsumhjDMKcHJpbnQoIlxu6Kqy6aGMMyIpCgp0ZXh0ID0gInJlZCByZWQgcmVkIgpyZXN1bHQgPSB0ZXh0LnJlcGxhY2UoInJlZCIsICJibHVlIiwgMikKCnByaW50KHJlc3VsdCkK">🐧 PC向け Linux Lite</a>
+<p>実行結果は次のようになります。</p>
+<pre><code class="lang-text">課題1
+2026-12-09
+
+課題2
+元の文字列: I like cats.
+置き換えた文字列: I like dogs.
+
+課題3
+blue blue red</code></pre>
+<p><strong>まとめ</strong></p>
+<p>今回は、<code>replace()</code> を使って、文字列の中の文字や言葉を置き換える方法を学びました。</p>
+<p><code>replace()</code> は、元の文字列を直接変更するのではなく、置き換えた新しい文字列を返します。置き換えた結果を使いたいときは、戻り値を変数に入れましょう。</p>
+<p>また、すべてを置き換える必要がないときは、3つ目の引数で置き換える回数を指定できることも覚えておきましょう。</p>
+<p class="panel"><a href="../lessons/028.html">◀ 第28回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
