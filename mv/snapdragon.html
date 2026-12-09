@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fluffy Snapdragon Diary – Morning Ver.｜salp ミュージックビデオ</title>
+  <link rel="stylesheet" href="player.css">
+</head>
+<body><main>
+  <a href="./#fluffy">← ミュージックビデオ一覧</a>
+  <header>
+    <p>ふわふわ日記 · <time datetime="2026-12-09">12月09日</time></p>
+    <h1>Fluffy Snapdragon Diary – Morning Ver.</h1>
+    <p>雨の朝の横浜。あくびをする三毛猫と、窓辺の黄色いキンギョソウ。</p>
+  </header>
+  <nav aria-label="動画のバージョン">
+    <a data-version="tall" href="snapdragon.html" aria-current="page">9:16 フル版（4:27）</a>
+    <a data-version="wide" href="?version=wide">16:9 フル版（4:27）</a>
+    <a data-version="30s" href="?version=30s">9:16 30秒版</a>
+  </nav>
+  <video id="player" class="tall" src="media/snapdragon-tall.mp4" poster="media/snapdragon-tall.jpg"
+    controls playsinline preload="none" aria-label="Fluffy Snapdragon Diary – Morning Ver. · 9:16 フル版（4:27）"></video>
+  <a class="direct" id="direct" href="media/snapdragon-tall.mp4">動画ファイルを直接開く</a>
+  <script>
+    const requested = new URLSearchParams(location.search).get('version');
+    if (requested === 'wide' || requested === '30s') {
+      const player = document.querySelector('#player');
+      const selected = document.querySelector('[data-version="' + requested + '"]');
+      const src = 'media/snapdragon-' + requested + '.mp4';
+      const layout = requested === 'wide' ? 'wide' : 'tall';
+      player.className = layout;
+      player.poster = 'media/snapdragon-' + layout + '.jpg';
+      player.src = src;
+      player.setAttribute('aria-label', 'Fluffy Snapdragon Diary – Morning Ver. · ' + selected.textContent);
+      document.querySelector('#direct').href = src;
+      document.querySelector('[aria-current]').removeAttribute('aria-current');
+      selected.setAttribute('aria-current', 'page');
+    }
+  </script>
+</main></body>
+</html>
