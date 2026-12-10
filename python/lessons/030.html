@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第30回 ここまで来たら次のステップ ～これまで学んだことを組み合わせよう～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第30回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第30回：ここまで来たら次のステップ ～これまで学んだことを組み合わせよう～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li>第1回から第29回までに学んだことをふり返る。</li><li>これまで学んだ書き方を組み合わせて、ひとつのプログラムを作る。</li><li>これから学ぶPythonの機能を知る。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>BASICでも、変数や条件分岐、繰り返しなどを組み合わせることで、さまざまなプログラムを作ることができました。</p>
+<p>Pythonでも、この考え方は同じです。</p>
+<p>これまで学んできたリストや辞書、関数などを組み合わせると、データを扱うプログラムをわかりやすく書くことができます。</p>
+<p>まずは、ここまで学んだことをふり返ってみましょう。</p>
+<table><tr><th>レッスン</th><th>学んだこと</th></tr><tr><td>第1～4回</td><td>print、コメント、変数、文字列、計算</td></tr><tr><td>第5～7回</td><td>比較、if、for、range、while</td></tr><tr><td>第8～11回</td><td>リストの基本と繰り返し</td></tr><tr><td>第12回</td><td>辞書の基本</td></tr><tr><td>第13～17回</td><td>関数、引数、戻り値、可変長引数</td></tr><tr><td>第18～19回</td><td>辞書の操作、リストと辞書の入れ子</td></tr><tr><td>第20回</td><td>データの並べ替え</td></tr><tr><td>第21～23回</td><td>リスト内包表記、辞書内包表記、条件による絞り込みと値の選択</td></tr><tr><td>第24～26回</td><td>タプル、zip、enumerate</td></tr><tr><td>第27回</td><td>break、continue</td></tr><tr><td>第28～29回</td><td>文字列の分割、結合、空白の除去、置き換え</td></tr></table>
+<p>ひとつずつ学んできたことも、組み合わせることで、より便利に使えるようになります。</p>
+<p>今回は、商品の名前と値段を使って、一覧の表示や簡単な集計をしてみましょう。</p>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python"># 商品のデータ
+products = [
+    {"name": "りんご", "price": 120},
+    {"name": "みかん", "price": 80},
+    {"name": "バナナ", "price": 150},
+    {"name": "ぶどう", "price": 300}
+]
+
+# 値段の合計を求める関数
+def total_price(items):
+    total = 0
+    for item in items:
+        total += item["price"]
+    return total
+
+# 1. 商品の一覧を表示する
+print("1. 商品の一覧")
+for i, product in enumerate(products, start=1):
+    name = product["name"]
+    price = product["price"]
+    print(f"{i}. {name}：{price}円")
+
+# 2. 100円以上の商品を集める
+print("\n2. 100円以上の商品")
+selected = [p for p in products if p["price"] &gt;= 100]
+
+names = [p["name"] for p in selected]
+print("、".join(names))
+
+# 3. 値段の合計を表示する
+print("\n3. 値段の合計")
+print(f"全商品：{total_price(products)}円")
+print(f"100円以上の商品：{total_price(selected)}円")</code></pre>
+<a class="run" href="../run.html?py=lessons/030.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/030.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/030.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. 商品の一覧
+1. りんご：120円
+2. みかん：80円
+3. バナナ：150円
+4. ぶどう：300円
+
+2. 100円以上の商品
+りんご、バナナ、ぶどう
+
+3. 値段の合計
+全商品：650円
+100円以上の商品：570円</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li>リストと辞書を組み合わせる</li></ul>
+<p>今回は、ひとつの商品を辞書で表し、複数の商品をリストにまとめています。</p>
+<pre><code class="lang-text">{"name": "りんご", "price": 120}</code></pre>
+<p>このようにすると、商品の名前と値段をひとまとめにして扱うことができます。</p>
+<ul><li>enumerateで番号を付ける</li></ul>
+<pre><code class="lang-text">for i, product in enumerate(products, start=1):</code></pre>
+<p>第26回で学んだ <code>enumerate</code> を使っています。</p>
+<p><code>start=1</code> を指定することで、商品に1から始まる番号を付けて表示できます。</p>
+<ul><li>リスト内包表記で必要な商品を集める</li></ul>
+<pre><code class="lang-text">selected = [p for p in products if p["price"] &gt;= 100]</code></pre>
+<p>第21回で学んだリスト内包表記を使っています。</p>
+<p>ここでは、値段が100円以上の商品だけを集めて、新しいリストを作っています。</p>
+<p>元の <code>products</code> は変更されません。</p>
+<ul><li>joinで商品名をつなげる</li></ul>
+<pre><code class="lang-text">names = [p["name"] for p in selected]
+print("、".join(names))</code></pre>
+<p>まず、リスト内包表記で商品の名前だけを取り出します。</p>
+<p>次に、第28回で学んだ <code>join()</code> を使って、商品名を「、」でつなげています。</p>
+<ul><li>同じ処理は関数にまとめる</li></ul>
+<pre><code class="lang-text">def total_price(items):
+    total = 0
+    for item in items:
+        total += item["price"]
+    return total</code></pre>
+<p>この関数は、受け取った商品のリストから値段の合計を求めます。</p>
+<p>すべての商品を渡しても、条件に合った商品だけを渡しても、同じ関数で合計を求めることができます。</p>
+<p>同じような処理を何度も行うときは、関数にまとめると便利です。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li>商品を選ぶ条件を「150円以上」に変更してみましょう。</li></ol>
+<p>ヒント：リスト内包表記の <code>&gt;= 100</code> を <code>&gt;= 150</code> に変更します。</p>
+<ol><li>商品名を「、」ではなく「 / 」でつないで表示してみましょう。</li></ol>
+<p>ヒント：<code>join()</code> の前に書いてある文字列を変更します。</p>
+<p><strong>答え例</strong></p>
+<p>2つの課題を組み合わせた例です。</p>
+<pre><code class="lang-python"># 商品のデータ
+products = [
+    {"name": "りんご", "price": 120},
+    {"name": "みかん", "price": 80},
+    {"name": "バナナ", "price": 150},
+    {"name": "ぶどう", "price": 300}
+]
+
+# 値段の合計を求める関数
+def total_price(items):
+    total = 0
+    for item in items:
+        total += item["price"]
+    return total
+
+# 150円以上の商品を集める
+selected = [p for p in products if p["price"] &gt;= 150]
+
+# 商品名をつないで表示する
+names = [p["name"] for p in selected]
+print("150円以上の商品")
+print(" / ".join(names))
+
+# 値段の合計を表示する
+print(f"合計：{total_price(selected)}円")</code></pre>
+<a class="run" href="../run.html#py=IyDllYblk4Hjga7jg4fjg7zjgr8KcHJvZHVjdHMgPSBbCiAgICB7Im5hbWUiOiAi44KK44KT44GUIiwgInByaWNlIjogMTIwfSwKICAgIHsibmFtZSI6ICLjgb_jgYvjgpMiLCAicHJpY2UiOiA4MH0sCiAgICB7Im5hbWUiOiAi44OQ44OK44OKIiwgInByaWNlIjogMTUwfSwKICAgIHsibmFtZSI6ICLjgbbjganjgYYiLCAicHJpY2UiOiAzMDB9Cl0KCiMg5YCk5q6144Gu5ZCI6KiI44KS5rGC44KB44KL6Zai5pWwCmRlZiB0b3RhbF9wcmljZShpdGVtcyk6CiAgICB0b3RhbCA9IDAKICAgIGZvciBpdGVtIGluIGl0ZW1zOgogICAgICAgIHRvdGFsICs9IGl0ZW1bInByaWNlIl0KICAgIHJldHVybiB0b3RhbAoKIyAxNTDlhobku6XkuIrjga7llYblk4HjgpLpm4bjgoHjgosKc2VsZWN0ZWQgPSBbcCBmb3IgcCBpbiBwcm9kdWN0cyBpZiBwWyJwcmljZSJdID49IDE1MF0KCiMg5ZWG5ZOB5ZCN44KS44Gk44Gq44GE44Gn6KGo56S644GZ44KLCm5hbWVzID0gW3BbIm5hbWUiXSBmb3IgcCBpbiBzZWxlY3RlZF0KcHJpbnQoIjE1MOWGhuS7peS4iuOBruWVhuWTgSIpCnByaW50KCIgLyAiLmpvaW4obmFtZXMpKQoKIyDlgKTmrrXjga7lkIjoqIjjgpLooajnpLrjgZnjgosKcHJpbnQoZiLlkIjoqIjvvJp7dG90YWxfcHJpY2Uoc2VsZWN0ZWQpfeWGhiIpCg">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=IyDllYblk4Hjga7jg4fjg7zjgr8KcHJvZHVjdHMgPSBbCiAgICB7Im5hbWUiOiAi44KK44KT44GUIiwgInByaWNlIjogMTIwfSwKICAgIHsibmFtZSI6ICLjgb_jgYvjgpMiLCAicHJpY2UiOiA4MH0sCiAgICB7Im5hbWUiOiAi44OQ44OK44OKIiwgInByaWNlIjogMTUwfSwKICAgIHsibmFtZSI6ICLjgbbjganjgYYiLCAicHJpY2UiOiAzMDB9Cl0KCiMg5YCk5q6144Gu5ZCI6KiI44KS5rGC44KB44KL6Zai5pWwCmRlZiB0b3RhbF9wcmljZShpdGVtcyk6CiAgICB0b3RhbCA9IDAKICAgIGZvciBpdGVtIGluIGl0ZW1zOgogICAgICAgIHRvdGFsICs9IGl0ZW1bInByaWNlIl0KICAgIHJldHVybiB0b3RhbAoKIyAxNTDlhobku6XkuIrjga7llYblk4HjgpLpm4bjgoHjgosKc2VsZWN0ZWQgPSBbcCBmb3IgcCBpbiBwcm9kdWN0cyBpZiBwWyJwcmljZSJdID49IDE1MF0KCiMg5ZWG5ZOB5ZCN44KS44Gk44Gq44GE44Gn6KGo56S644GZ44KLCm5hbWVzID0gW3BbIm5hbWUiXSBmb3IgcCBpbiBzZWxlY3RlZF0KcHJpbnQoIjE1MOWGhuS7peS4iuOBruWVhuWTgSIpCnByaW50KCIgLyAiLmpvaW4obmFtZXMpKQoKIyDlgKTmrrXjga7lkIjoqIjjgpLooajnpLrjgZnjgosKcHJpbnQoZiLlkIjoqIjvvJp7dG90YWxfcHJpY2Uoc2VsZWN0ZWQpfeWGhiIpCg">🐧 PC向け Linux Lite</a>
+<p>実行結果</p>
+<pre><code class="lang-text">150円以上の商品
+バナナ / ぶどう
+合計：450円</code></pre>
+<p><strong>これから学ぶこと</strong></p>
+<p>Pythonには、ここまで学んだもの以外にも、便利な機能があります。</p>
+<ul><li>集合（set）：重複のないデータの集まりを扱うことができます。</li><li>例外処理（try / except）：エラーが起きたときの処理を決めて、プログラムが途中で止まることを防げます。</li><li>import と標準ライブラリ：math や random など、Pythonに用意されている便利な機能を利用できます。</li><li>ファイルの読み書き：データをファイルに保存したり、保存したデータを読み込んだりできます。</li></ul>
+<p>今は、こうした機能があることを知っておくだけで十分です。</p>
+<p><strong>まとめ</strong></p>
+<p>今回は、第1回から第29回までに学んだことをふり返り、いくつかの書き方を組み合わせて、商品の一覧や値段の合計を表示するプログラムを作りました。</p>
+<p>プログラムを作るときは、まず「何をしたいか」を考え、それに合った書き方を選びましょう。</p>
+<p>すべての書き方を覚えていなくても、必要になったときに以前のレッスンを読み返せば大丈夫です。</p>
+<p>ここまで学んだことを土台にして、これからも少しずつPythonでできることを増やしていきましょう。</p>
+<p class="panel"><a href="../lessons/029.html">◀ 第29回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
