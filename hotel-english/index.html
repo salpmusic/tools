@@ -58,6 +58,45 @@ a{color:#f0b43c}
 <p class="point">ポイント：高級版では「終わりました」ではなく「ご用意が整いました」と、お客様目線の言い方に変えます。</p>
 </div>
 
+
+<h2>無料クイズ（5問）</h2>
+<div class="card" id="quiz"></div>
+<script>
+var Q=[
+{q:"ノックのあと、最初に名乗る一言は？",c:["Cleaning!","Housekeeping.","Open the door, please."],a:1,e:"「Housekeeping.」の一言で、誰が何の用で来たかが伝わります。"},
+{q:"「今、お部屋を清掃してもよろしいですか」の丁寧な聞き方は？",c:["May I clean your room now?","Clean your room now, OK?","I clean your room."],a:0,e:"「May I 〜?」は許可を求める丁寧な形です。高級ホテルでも clean を使えます。"},
+{q:"service your room が表すものは？",c:["清掃だけ","清掃に加えて、ベッドメイクやタオル交換など客室のお手入れ全般","部屋の修理"],a:1,e:"service your room はお手入れ全般を表せます。ただし、どこまで含むかはホテルによって異なります。"},
+{q:"お客様が在室で、後で来てほしいと言われたら？",c:["No problem. I can come back later.","I must clean now.","See you tomorrow."],a:0,e:"「I can come back later.」で、無理に入らない姿勢が伝わります。"},
+{q:"「お部屋のご用意が整いました」は？",c:["Finish!","All done.","Your room is ready."],a:2,e:"All done. も使えますが、Your room is ready. はお客様目線の言い方です。"}
+];
+var done=0,score=0,box=document.getElementById('quiz');
+Q.forEach(function(item,i){
+ var d=document.createElement('div');
+ d.innerHTML='<p><strong>Q'+(i+1)+'. '+item.q+'</strong></p>';
+ item.c.forEach(function(choice,j){
+  var b=document.createElement('button');
+  b.textContent=choice;
+  b.style.cssText='display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:8px;border:1px solid #33507f;background:#12264a;color:#eaf1ff;font-size:1em;cursor:pointer';
+  b.onclick=function(){
+   if(d.dataset.done)return; d.dataset.done=1; done++;
+   var ok=(j===item.a); if(ok)score++;
+   b.style.background=ok?'#1d5c38':'#7a2b2b';
+   var r=document.createElement('p');
+   r.className='point';
+   r.textContent=(ok?'正解！ ':'不正解。正解は「'+item.c[item.a]+'」です。')+item.e;
+   d.appendChild(r);
+   if(done===Q.length){
+    var f=document.createElement('p');
+    f.innerHTML='<strong>結果：'+Q.length+'問中'+score+'問正解</strong><br>全8章・確認クイズ40問の本編と、無料サンプルPDFは下からどうぞ。';
+    box.appendChild(f);
+   }
+  };
+  d.appendChild(b);
+ });
+ box.appendChild(d);
+});
+</script>
+
 <a class="cta" href="https://salp.booth.pm/items/9394489">無料サンプルPDFをダウンロード
 <small>入室時の声かけ 普通版／高級版＋確認クイズ5問（解答つき）・BOOTHで無料配布中</small></a>
 
