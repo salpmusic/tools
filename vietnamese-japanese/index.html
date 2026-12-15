@@ -64,4 +64,27 @@ Hãy đọc to và lặp lại nhiều lần, bạn sẽ nói tự nhiên.</p>
 <p><a href="https://salp.booth.pm/items/9394998">Bản đầy đủ (980 yên)</a> gồm 8 chương, 128 câu: mua sắm, ăn uống, hỏi đường, bệnh viện, công việc, nhà ở và khi gặp khó khăn.</p>
 
 <footer>salp Tools</footer>
-</div></body></html>
+</div>
+<script>
+(function(){
+ var slow=false;
+ var bar=document.createElement('p');
+ bar.innerHTML='<button id="tts-slow" style="padding:8px 14px;border-radius:8px;border:1px solid #33507f;background:#12264a;color:#eaf1ff;cursor:pointer">Đọc chậm（ゆっくり読み上げ）</button>';
+ var first=document.querySelector('h2');
+ if(first) first.parentNode.insertBefore(bar,first);
+ document.getElementById('tts-slow').onclick=function(){slow=!slow;this.textContent=slow?'Đọc chậm（ゆっくり読み上げ）：ON':'Đọc chậm（ゆっくり読み上げ）';};
+ document.querySelectorAll('.phrase').forEach(function(el){
+  var b=document.createElement('button');
+  b.textContent='\uD83D\uDD0A';
+  b.title='読み上げ';
+  b.style.cssText='margin-left:8px;padding:4px 10px;border-radius:8px;border:1px solid #33507f;background:#12264a;color:#eaf1ff;cursor:pointer;font-size:1em';
+  b.onclick=function(){
+   var u=new SpeechSynthesisUtterance(el.textContent.trim());
+   u.lang='ja-JP'; u.rate=slow?0.65:0.95;
+   speechSynthesis.cancel(); speechSynthesis.speak(u);
+  };
+  el.parentNode.insertBefore(b,el.nextSibling);
+ });
+})();
+</script>
+</body></html>
