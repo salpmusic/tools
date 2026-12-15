@@ -103,4 +103,27 @@ Q.forEach(function(item,i){
 <p>本編「<a href="https://salp.booth.pm/items/9394524">ホテル清掃の英語フレーズ集｜普通版／高級版 全8章</a>」（980円）には、挨拶、清掃中のやり取り、忘れ物対応、故障の報告、困ったときの一言まで、全8章を普通版／高級版の並記で収録しています。確認クイズ40問（解答・解説つき）付きです。</p>
 
 <footer>salp Tools ／ ホテル清掃の英語フレーズ集</footer>
-</div></body></html>
+</div>
+<script>
+(function(){
+ var slow=false;
+ var bar=document.createElement('p');
+ bar.innerHTML='<button id="tts-slow" style="padding:8px 14px;border-radius:8px;border:1px solid #33507f;background:#12264a;color:#eaf1ff;cursor:pointer">ゆっくり読み上げ</button>';
+ var first=document.querySelector('h2');
+ if(first) first.parentNode.insertBefore(bar,first);
+ document.getElementById('tts-slow').onclick=function(){slow=!slow;this.textContent=slow?'ゆっくり読み上げ：ON':'ゆっくり読み上げ';};
+ document.querySelectorAll('.phrase').forEach(function(el){
+  var b=document.createElement('button');
+  b.textContent='\uD83D\uDD0A';
+  b.title='読み上げ';
+  b.style.cssText='margin-left:8px;padding:4px 10px;border-radius:8px;border:1px solid #33507f;background:#12264a;color:#eaf1ff;cursor:pointer;font-size:1em';
+  b.onclick=function(){
+   var u=new SpeechSynthesisUtterance(el.textContent.trim());
+   u.lang='en-US'; u.rate=slow?0.65:0.95;
+   speechSynthesis.cancel(); speechSynthesis.speak(u);
+  };
+  el.parentNode.insertBefore(b,el.nextSibling);
+ });
+})();
+</script>
+</body></html>
