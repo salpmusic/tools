@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第32回 エラー処理 try・except ～エラーが起きても処理を続けよう～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第32回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第32回：エラー処理 try・except ～エラーが起きても処理を続けよう～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li>プログラムの実行中に起きるエラー（例外）について知る。</li><li>try と except を使って、エラーが起きたときの処理を書く。</li><li>エラーが起きても、プログラムの処理を続けられるようにする。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>前回は、input() で受け取った文字列を、int() や float() を使って数字に変換する方法を学びました。</p>
+<p>しかし、整数に変換できない文字列を int() で変換しようとすると、ValueError というエラーが発生します。</p>
+<p>また、数字を0で割ろうとすると、ZeroDivisionError というエラーが発生します。</p>
+<p>このような実行中のエラーを「例外」と呼びます。例外が発生し、それに対応する処理が書かれていないと、プログラムはそこで止まってしまいます。</p>
+<p>BASICには、エラーが起きたときに指定した行へ処理を移す ON ERROR GOTO という書き方があります（BASICの種類によって書き方は異なります）。</p>
+<p>Pythonでは、try と except を使って、エラーが起きるかもしれない処理と、エラーが起きたときの処理をひとまとめに書くことができます。</p>
+<table><tr><th>BASIC</th><th>Python</th></tr><tr><td>ON ERROR GOTO</td><td>try / except</td></tr><tr><td>指定した行へ処理を移す</td><td>except の中の処理を実行する</td></tr><tr><td>エラー時の処理を別の場所に書く</td><td>エラー時の処理を try と組にして書く</td></tr></table>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python"># 1. 文字列を整数に変換する
+print("1. 文字列を整数に変換する")
+
+try:
+    number = int("abc")
+    print(number)
+except ValueError:
+    print("整数に変換できませんでした。")
+
+print("処理を続けます。")
+
+# 2. 割り算のエラーに対応する
+print("\n2. 割り算のエラーに対応する")
+
+try:
+    result = 10 / 0
+    print(result)
+except ZeroDivisionError:
+    print("0で割ることはできません。")
+
+print("処理を続けます。")
+
+# 3. for文と組み合わせる
+print("\n3. for文と組み合わせる")
+
+values = ["10", "abc", "20", "3.5", "30"]
+total = 0
+
+for value in values:
+    try:
+        number = int(value)
+        total += number
+        print(f"{value} を整数に変換しました。")
+    except ValueError:
+        print(f"{value} は整数に変換できません。")
+
+print(f"合計：{total}")
+print("すべての処理が終わりました。")</code></pre>
+<a class="run" href="../run.html?py=lessons/032.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/032.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/032.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. 文字列を整数に変換する
+整数に変換できませんでした。
+処理を続けます。
+
+2. 割り算のエラーに対応する
+0で割ることはできません。
+処理を続けます。
+
+3. for文と組み合わせる
+10 を整数に変換しました。
+abc は整数に変換できません。
+20 を整数に変換しました。
+3.5 は整数に変換できません。
+30 を整数に変換しました。
+合計：60
+すべての処理が終わりました。</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li>try と except の基本の形</li></ul>
+<p>try の中には、エラーが起きるかもしれない処理を書きます。</p>
+<p>except の中には、指定した種類のエラーが起きたときに行う処理を書きます。</p>
+<pre><code class="lang-text">try:
+    エラーが起きるかもしれない処理
+except エラーの種類:
+    エラーが起きたときの処理</code></pre>
+<p>if 文や for 文と同じように、コロン（:）とインデント（字下げ）を忘れないようにしましょう。</p>
+<ul><li>エラーが起きたときの処理の流れ</li></ul>
+<p>try の中でエラーが起きると、try の中の残りの処理は実行されません。</p>
+<p>そのエラーの種類に対応する except があれば、except の中の処理が実行されます。</p>
+<p>エラーが起きなかったときは、except の中の処理は実行されません。</p>
+<p>どちらの場合も、処理が正常に終われば、try と except の組の後に書かれた処理へ進みます。</p>
+<ul><li>エラーの種類を指定する</li></ul>
+<p>今回のコードでは、次の2種類のエラーを扱いました。</p>
+<table><tr><th>エラーの種類</th><th>発生する例</th></tr><tr><td>ValueError</td><td>int("abc") や int("3.5")</td></tr><tr><td>ZeroDivisionError</td><td>10 / 0</td></tr></table>
+<p>複数の種類のエラーに対して同じ処理を行いたいときは、<code>except (ValueError, ZeroDivisionError):</code> のように書くこともできます。</p>
+<p>エラーの種類を指定しない except: という書き方もありますが、意図しないエラーまで隠してしまうことがあるため、まずはエラーの種類を指定するようにしましょう。</p>
+<ul><li>for 文と組み合わせる</li></ul>
+<p>3番目の例では、リストの文字列をひとつずつ取り出して、整数に変換しています。</p>
+<p>整数に変換できたときだけ、その数字を total に加えています。</p>
+<p>途中で変換できない文字列があっても、except の中でメッセージを表示し、次の文字列の処理へ進みます。</p>
+<p>このように、try と except を使うと、一部のデータに問題があっても、残りのデータを処理することができます。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li>リスト <code>["100", "abc", "200", "50"]</code> の文字列を順番に整数に変換し、変換できた数字の合計を表示してみましょう。</li></ol>
+<p>ヒント：for 文の中で try と except を使い、整数に変換できたときだけ total に加えましょう。</p>
+<ol><li>リスト <code>[2, 0, 5]</code> の数字を順番に取り出し、10をそれぞれの数字で割ってみましょう。0で割ろうとしたときは、メッセージを表示して次の数字の処理へ進みましょう。</li></ol>
+<p>ヒント：割り算を try の中に書き、except には ZeroDivisionError を指定しましょう。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python"># 1. 変換できた数字の合計を求める
+print("1. 変換できた数字の合計")
+
+values = ["100", "abc", "200", "50"]
+total = 0
+
+for value in values:
+    try:
+        number = int(value)
+        total += number
+    except ValueError:
+        print(f"{value} は整数に変換できません。")
+
+print(f"合計：{total}")
+
+# 2. 順番に割り算をする
+print("\n2. 順番に割り算をする")
+
+numbers = [2, 0, 5]
+
+for number in numbers:
+    try:
+        result = 10 / number
+        print(f"10 / {number} = {result}")
+    except ZeroDivisionError:
+        print("0で割ることはできません。")</code></pre>
+<a class="run" href="../run.html#py=IyAxLiDlpInmj5vjgafjgY3jgZ_mlbDlrZfjga7lkIjoqIjjgpLmsYLjgoHjgosKcHJpbnQoIjEuIOWkieaPm-OBp-OBjeOBn-aVsOWtl-OBruWQiOioiCIpCgp2YWx1ZXMgPSBbIjEwMCIsICJhYmMiLCAiMjAwIiwgIjUwIl0KdG90YWwgPSAwCgpmb3IgdmFsdWUgaW4gdmFsdWVzOgogICAgdHJ5OgogICAgICAgIG51bWJlciA9IGludCh2YWx1ZSkKICAgICAgICB0b3RhbCArPSBudW1iZXIKICAgIGV4Y2VwdCBWYWx1ZUVycm9yOgogICAgICAgIHByaW50KGYie3ZhbHVlfSDjga_mlbTmlbDjgavlpInmj5vjgafjgY3jgb7jgZvjgpPjgIIiKQoKcHJpbnQoZiLlkIjoqIjvvJp7dG90YWx9IikKCiMgMi4g6aCG55Wq44Gr5Ymy44KK566X44KS44GZ44KLCnByaW50KCJcbjIuIOmghueVquOBq-WJsuOCiueul-OCkuOBmeOCiyIpCgpudW1iZXJzID0gWzIsIDAsIDVdCgpmb3IgbnVtYmVyIGluIG51bWJlcnM6CiAgICB0cnk6CiAgICAgICAgcmVzdWx0ID0gMTAgLyBudW1iZXIKICAgICAgICBwcmludChmIjEwIC8ge251bWJlcn0gPSB7cmVzdWx0fSIpCiAgICBleGNlcHQgWmVyb0RpdmlzaW9uRXJyb3I6CiAgICAgICAgcHJpbnQoIjDjgaflibLjgovjgZPjgajjga_jgafjgY3jgb7jgZvjgpPjgIIiKQo">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=IyAxLiDlpInmj5vjgafjgY3jgZ_mlbDlrZfjga7lkIjoqIjjgpLmsYLjgoHjgosKcHJpbnQoIjEuIOWkieaPm-OBp-OBjeOBn-aVsOWtl-OBruWQiOioiCIpCgp2YWx1ZXMgPSBbIjEwMCIsICJhYmMiLCAiMjAwIiwgIjUwIl0KdG90YWwgPSAwCgpmb3IgdmFsdWUgaW4gdmFsdWVzOgogICAgdHJ5OgogICAgICAgIG51bWJlciA9IGludCh2YWx1ZSkKICAgICAgICB0b3RhbCArPSBudW1iZXIKICAgIGV4Y2VwdCBWYWx1ZUVycm9yOgogICAgICAgIHByaW50KGYie3ZhbHVlfSDjga_mlbTmlbDjgavlpInmj5vjgafjgY3jgb7jgZvjgpPjgIIiKQoKcHJpbnQoZiLlkIjoqIjvvJp7dG90YWx9IikKCiMgMi4g6aCG55Wq44Gr5Ymy44KK566X44KS44GZ44KLCnByaW50KCJcbjIuIOmghueVquOBq-WJsuOCiueul-OCkuOBmeOCiyIpCgpudW1iZXJzID0gWzIsIDAsIDVdCgpmb3IgbnVtYmVyIGluIG51bWJlcnM6CiAgICB0cnk6CiAgICAgICAgcmVzdWx0ID0gMTAgLyBudW1iZXIKICAgICAgICBwcmludChmIjEwIC8ge251bWJlcn0gPSB7cmVzdWx0fSIpCiAgICBleGNlcHQgWmVyb0RpdmlzaW9uRXJyb3I6CiAgICAgICAgcHJpbnQoIjDjgaflibLjgovjgZPjgajjga_jgafjgY3jgb7jgZvjgpPjgIIiKQo">🐧 PC向け Linux Lite</a>
+<p>実行結果：</p>
+<pre><code class="lang-text">1. 変換できた数字の合計
+abc は整数に変換できません。
+合計：350
+
+2. 順番に割り算をする
+10 / 2 = 5.0
+0で割ることはできません。
+10 / 5 = 2.0</code></pre>
+<p><strong>まとめ</strong></p>
+<p>今回は、try と except を使って、プログラムの実行中に起きるエラーに対応する方法を学びました。</p>
+<p>エラーが起きるかもしれない処理は try の中に、エラーが起きたときの処理は except の中に書きましょう。</p>
+<p>また、for 文と組み合わせることで、途中でエラーが起きても、そのエラーに対応しながら残りのデータを処理することができます。</p>
+<p>次回は第33回「set（集合）」です。</p>
+<p class="panel"><a href="../lessons/031.html">◀ 第31回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>

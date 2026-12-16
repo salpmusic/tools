@@ -248,6 +248,14 @@
       "goal": "input()で入力を受け取り、int()・float()・str()を使って数値と文字列を変換できるようになる。",
       "html": "lessons/031.html",
       "py": "lessons/031.py"
+    },
+    {
+      "no": 32,
+      "date": "2026-12-17",
+      "title": "エラー処理 try・except ～エラーが起きても処理を続けよう～",
+      "goal": "try と except を使って実行中のエラーに対応し、プログラムの処理を続けられるようにする。",
+      "html": "lessons/032.html",
+      "py": "lessons/032.py"
     }
   ],
   "plan": [
