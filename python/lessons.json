@@ -240,6 +240,14 @@
       "goal": "これまで学んだPythonの書き方をふり返り、複数の機能を組み合わせて簡単なプログラムを作り、これから学ぶ機能を知る。",
       "html": "lessons/030.html",
       "py": "lessons/030.py"
+    },
+    {
+      "no": 31,
+      "date": "2026-12-16",
+      "title": "input()と型の変換 ～入力した文字や数字を使ってみよう～",
+      "goal": "input()で入力を受け取り、int()・float()・str()を使って数値と文字列を変換できるようになる。",
+      "html": "lessons/031.html",
+      "py": "lessons/031.py"
     }
   ],
   "plan": [

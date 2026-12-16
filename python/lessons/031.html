@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第31回 input()と型の変換 ～入力した文字や数字を使ってみよう～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第31回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第31回：input()と型の変換 ～入力した文字や数字を使ってみよう～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p>前回は、これまで学んだことを組み合わせて、商品の一覧や値段の合計を表示するプログラムを作りました。</p>
+<p>これまでは、プログラムの中にあらかじめ文字や数値を書いていました。</p>
+<p>今回は、プログラムを実行してから、キーボードで文字や数字を入力できるようにしてみましょう。</p>
+<p><strong>目標</strong></p>
+<ul><li><code>input()</code> を使って、キーボードから入力を受け取る。</li><li><code>input()</code> で受け取った値は文字列になることを理解する。</li><li><code>int()</code>、<code>float()</code>、<code>str()</code> を使って、数値と文字列を変換する。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>BASICでは、キーボードから値を入力するときに <code>INPUT</code> を使いました。</p>
+<p>例えば、名前と年齢を入力する場合は、次のように書くことができます。</p>
+<pre><code class="lang-text">INPUT "名前を入力してください"; N$
+INPUT "年齢を入力してください"; A
+PRINT N$
+PRINT A + 1</code></pre>
+<p>BASICでは、文字列の変数 <code>N$</code> には文字列を、数値の変数 <code>A</code> には数値を入力することができます。</p>
+<p>Pythonでは、<code>input()</code> を使って入力を受け取ります。</p>
+<pre><code class="lang-text">name = input("名前を入力してください：")
+age = int(input("年齢を入力してください："))</code></pre>
+<p>ここで注意したいのは、Pythonの <code>input()</code> は、数字を入力しても文字列として受け取るということです。</p>
+<p>計算に使いたいときは、<code>int()</code> や <code>float()</code> を使って数値に変換します。</p>
+<p>BASICとPythonの書き方を比べてみましょう。</p>
+<table><tr><th>BASIC</th><th>Python</th><th>意味</th></tr><tr><td>INPUT</td><td>input()</td><td>キーボードから入力を受け取る</td></tr><tr><td>VAL(A$)</td><td>int(text)</td><td>文字列を整数に変換する</td></tr><tr><td>VAL(A$)</td><td>float(text)</td><td>文字列を浮動小数点数に変換する</td></tr><tr><td>STR$(A)</td><td>str(number)</td><td>数値を文字列に変換する</td></tr></table>
+<p>BASICの <code>VAL</code> にあたる処理を、Pythonでは整数にしたいか、小数を扱いたいかによって使い分けます。</p>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python"># 1. 名前を入力する
+print("1. 名前を入力する")
+
+name = input("名前を入力してください：")
+print(f"こんにちは、{name}さん！")
+
+# 2. 年齢を入力して計算する
+print("\n2. 年齢を入力して計算する")
+
+age_text = input("年齢を入力してください：")
+age = int(age_text)
+
+print(f"来年は{age + 1}歳ですね。")
+
+# 3. 身長を入力して計算する
+print("\n3. 身長を入力して計算する")
+
+height = float(input("身長をcmで入力してください："))
+height_m = height / 100
+
+print(f"身長は{height_m}mです。")
+
+# 4. 数値を文字列に変換する
+print("\n4. 数値を文字列に変換する")
+
+number = 100
+message = "合計：" + str(number) + "円"
+
+print(message)</code></pre>
+<a class="run" href="../run.html?py=lessons/031.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/031.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/031.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. 名前を入力する
+名前を入力してください：たろう
+こんにちは、たろうさん！
+
+2. 年齢を入力して計算する
+年齢を入力してください：30
+来年は31歳ですね。
+
+3. 身長を入力して計算する
+身長をcmで入力してください：165.5
+身長は1.655mです。
+
+4. 数値を文字列に変換する
+合計：100円</code></pre>
+<p>このプログラムでは、名前、年齢、身長の順に3回入力します。</p>
+<p>ブラウザなどの実行環境によっては、入力した文字が画面に表示されないことがあります。</p>
+<p><strong>ポイント</strong></p>
+<ul><li><code>input()</code> で入力を受け取る</li></ul>
+<p><code>input()</code> を使うと、プログラムは入力を待ちます。文字や数字を入力してEnterキーを押すと、その内容を受け取って次の処理に進みます。</p>
+<pre><code class="lang-text">name = input("名前を入力してください：")</code></pre>
+<p>かっこの中に書いた文字列は、入力するときの案内として表示されます。</p>
+<p>入力された内容は、変数 <code>name</code> に入ります。</p>
+<ul><li><code>input()</code> で受け取る値は文字列</li></ul>
+<p>例えば、次のように書いて <code>30</code> と入力したとします。</p>
+<pre><code class="lang-text">age_text = input("年齢を入力してください：")</code></pre>
+<p>このとき、変数 <code>age_text</code> に入るのは、数値の <code>30</code> ではなく、文字列の <code>"30"</code> です。</p>
+<p>見た目は同じ数字ですが、Pythonでは文字列と数値を区別しています。</p>
+<p>そのまま <code>1</code> を足して計算することはできません。</p>
+<ul><li><code>int()</code> で整数に変換する</li></ul>
+<p>文字列として受け取った数字を整数に変換したいときは、<code>int()</code> を使います。</p>
+<pre><code class="lang-text">age = int(age_text)
+print(age + 1)</code></pre>
+<p>文字列の <code>"30"</code> が整数の <code>30</code> に変わるので、計算できるようになります。</p>
+<p>入力と変換をまとめて、次のように書くこともできます。</p>
+<pre><code class="lang-text">age = int(input("年齢を入力してください："))</code></pre>
+<p>年齢や商品の個数など、整数を入力するときに便利です。</p>
+<ul><li><code>float()</code> で小数を扱う</li></ul>
+<p>小数を含む数字を入力したいときは、<code>float()</code> を使います。</p>
+<pre><code class="lang-text">height = float(input("身長をcmで入力してください："))</code></pre>
+<p>例えば、<code>165.5</code> と入力すると、文字列の <code>"165.5"</code> が数値の <code>165.5</code> に変わります。</p>
+<p><code>float()</code> で変換した数値は、浮動小数点数と呼ばれます。</p>
+<p>身長や体重など、小数を含む数値の計算に使うことができます。</p>
+<ul><li><code>str()</code> で数値を文字列に変換する</li></ul>
+<p>反対に、数値を文字列に変換したいときは、<code>str()</code> を使います。</p>
+<pre><code class="lang-text">number = 100
+message = "合計：" + str(number) + "円"
+print(message)</code></pre>
+<p>数値の <code>100</code> を文字列の <code>"100"</code> に変換することで、ほかの文字列と <code>+</code> でつなぐことができます。</p>
+<p>第3回で学んだ f-string を使えば、次のように書くこともできます。</p>
+<pre><code class="lang-text">print(f"合計：{number}円")</code></pre>
+<p>f-string を使う場合は、あらかじめ <code>str()</code> で変換する必要はありません。</p>
+<ul><li>数値に変換できない文字に注意する</li></ul>
+<p><code>int()</code> や <code>float()</code> を使うときは、数値に変換できる文字を入力しましょう。</p>
+<p>例えば、<code>int()</code> で <code>"abc"</code> や <code>"3.5"</code> を変換しようとすると、<code>ValueError</code> というエラーが発生します。</p>
+<p>今回は、変換したい型に合った数字を入力するようにしましょう。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li>商品の名前と個数を入力し、1個100円として、商品の名前と合計金額を表示してみましょう。</li></ol>
+<p>ヒント：商品の名前は文字列のまま使い、個数は <code>int()</code> で変換します。</p>
+<ol><li>体重をkgで入力し、g（グラム）に変換して表示してみましょう。</li></ol>
+<p>ヒント：<code>float()</code> で数値に変換し、1000を掛けます。</p>
+<p><strong>答え例</strong></p>
+<p>ミニ課題1</p>
+<pre><code class="lang-python">name = input("商品の名前を入力してください：")
+count = int(input("個数を入力してください："))
+
+total = count * 100
+
+print(f"商品：{name}")
+print(f"合計：{total}円")</code></pre>
+<a class="run" href="../run.html#py=bmFtZSA9IGlucHV0KCLllYblk4Hjga7lkI3liY3jgpLlhaXlipvjgZfjgabjgY_jgaDjgZXjgYTvvJoiKQpjb3VudCA9IGludChpbnB1dCgi5YCL5pWw44KS5YWl5Yqb44GX44Gm44GP44Gg44GV44GE77yaIikpCgp0b3RhbCA9IGNvdW50ICogMTAwCgpwcmludChmIuWVhuWTge-8mntuYW1lfSIpCnByaW50KGYi5ZCI6KiI77yae3RvdGFsfeWGhiIpCg">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=bmFtZSA9IGlucHV0KCLllYblk4Hjga7lkI3liY3jgpLlhaXlipvjgZfjgabjgY_jgaDjgZXjgYTvvJoiKQpjb3VudCA9IGludChpbnB1dCgi5YCL5pWw44KS5YWl5Yqb44GX44Gm44GP44Gg44GV44GE77yaIikpCgp0b3RhbCA9IGNvdW50ICogMTAwCgpwcmludChmIuWVhuWTge-8mntuYW1lfSIpCnByaW50KGYi5ZCI6KiI77yae3RvdGFsfeWGhiIpCg">🐧 PC向け Linux Lite</a>
+<p>実行結果の例：</p>
+<pre><code class="lang-text">商品の名前を入力してください：りんご
+個数を入力してください：3
+商品：りんご
+合計：300円</code></pre>
+<p>ミニ課題2</p>
+<pre><code class="lang-python">weight = float(input("体重をkgで入力してください："))
+
+weight_g = weight * 1000
+
+print(f"体重は{weight_g}gです。")</code></pre>
+<a class="run" href="../run.html#py=d2VpZ2h0ID0gZmxvYXQoaW5wdXQoIuS9k-mHjeOCkmtn44Gn5YWl5Yqb44GX44Gm44GP44Gg44GV44GE77yaIikpCgp3ZWlnaHRfZyA9IHdlaWdodCAqIDEwMDAKCnByaW50KGYi5L2T6YeN44Gve3dlaWdodF9nfWfjgafjgZnjgIIiKQo">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=d2VpZ2h0ID0gZmxvYXQoaW5wdXQoIuS9k-mHjeOCkmtn44Gn5YWl5Yqb44GX44Gm44GP44Gg44GV44GE77yaIikpCgp3ZWlnaHRfZyA9IHdlaWdodCAqIDEwMDAKCnByaW50KGYi5L2T6YeN44Gve3dlaWdodF9nfWfjgafjgZnjgIIiKQo">🐧 PC向け Linux Lite</a>
+<p>実行結果の例：</p>
+<pre><code class="lang-text">体重をkgで入力してください：52.5
+体重は52500.0gです。</code></pre>
+<p><strong>まとめ</strong></p>
+<p>今回は、<code>input()</code> を使って、キーボードから文字や数字を入力する方法を学びました。</p>
+<p><code>input()</code> で受け取った値は、数字を入力した場合でも文字列になります。整数として計算したいときは <code>int()</code> を、小数を扱いたいときは <code>float()</code> を使いましょう。</p>
+<p>また、数値を文字列に変換したいときは <code>str()</code> を使うことも覚えておきましょう。</p>
+<p>入力する値を変えるだけで、同じプログラムでも違った結果を得られるようになりました。</p>
+<p>次回は、<code>try</code> と <code>except</code> を使った例外処理について学びます。</p>
+<p class="panel"><a href="../lessons/030.html">◀ 第30回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
