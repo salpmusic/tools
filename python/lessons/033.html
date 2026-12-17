@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第33回 集合 set ～重複のないデータの集まりを扱おう～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第33回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第33回：集合 set ～重複のないデータの集まりを扱おう～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li>集合（set）の特徴と作り方を学ぶ。</li><li>集合に値を追加したり、取り除いたりする方法を覚える。</li><li>2つの集合を使って、共通する値や異なる値を取り出せるようになる。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>前回は、try と except を使って、プログラムの実行中に起きるエラーに対応する方法を学びました。</p>
+<p>今回は、第30回で少し紹介した「集合（set）」について学んでみましょう。</p>
+<p>たとえば、好きな果物を何人かに聞いたところ、次のような答えが集まったとします。</p>
+<pre><code class="lang-text">りんご、バナナ、りんご、みかん、バナナ</code></pre>
+<p>どんな種類の果物が選ばれたのかを知りたいときは、同じ果物を何度も数える必要はありません。</p>
+<p>このようなときに便利なのが、Python の集合（set）です。</p>
+<p>集合は、同じ値を重複して持たないデータの集まりです。</p>
+<p>従来の BASIC には、集合専用のデータ型はありませんでした。重複をなくしたり、2つの配列に共通する値を探したりするときは、配列をループで回して、ひとつずつ値を比べる必要がありました。</p>
+<p>Python では、set() を使って重複をなくしたり、&amp; を使って共通する値を取り出したりすることができます。</p>
+<table><tr><th>やりたいこと</th><th>BASICでの考え方</th><th>Pythonの集合</th></tr><tr><td>重複をなくす</td><td>配列の値をひとつずつ比べる</td><td>set()</td></tr><tr><td>値が含まれているか調べる</td><td>ループで値を探す</td><td>in</td></tr><tr><td>共通する値を取り出す</td><td>2つの配列の値を比べる</td><td>&amp;</td></tr></table>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python"># 1. 集合を作る
+print("1. 集合を作る")
+
+numbers = {1, 2, 2, 3}
+print(sorted(numbers))
+
+# 2. リストから集合を作る
+print("2. リストから集合を作る")
+
+fruits = ["りんご", "バナナ", "りんご", "みかん", "バナナ"]
+fruit_set = set(fruits)
+
+print("リスト:", fruits)
+print("集合:", sorted(fruit_set))
+print("果物の種類:", len(fruit_set))
+
+# 3. 値を追加する
+print("3. 値を追加する")
+
+fruit_set.add("いちご")
+fruit_set.add("りんご")
+print(sorted(fruit_set))
+
+# 4. 値が含まれているか調べる
+print("4. 値が含まれているか調べる")
+
+print("りんご" in fruit_set)
+print("ぶどう" in fruit_set)
+
+# 5. 値を取り除く
+print("5. 値を取り除く")
+
+fruit_set.remove("バナナ")
+fruit_set.discard("みかん")
+fruit_set.discard("ぶどう")
+print(sorted(fruit_set))
+
+# 6. 2つの集合を比べる
+print("6. 2つの集合を比べる")
+
+group_a = {1, 2, 3}
+group_b = {3, 4, 5}
+
+print("A:", sorted(group_a))
+print("B:", sorted(group_b))
+
+print("和集合:", sorted(group_a | group_b))
+print("積集合:", sorted(group_a &amp; group_b))
+print("差集合 A - B:", sorted(group_a - group_b))
+print("差集合 B - A:", sorted(group_b - group_a))</code></pre>
+<a class="run" href="../run.html?py=lessons/033.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/033.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/033.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. 集合を作る
+[1, 2, 3]
+2. リストから集合を作る
+リスト: ['りんご', 'バナナ', 'りんご', 'みかん', 'バナナ']
+集合: ['みかん', 'りんご', 'バナナ']
+果物の種類: 3
+3. 値を追加する
+['いちご', 'みかん', 'りんご', 'バナナ']
+4. 値が含まれているか調べる
+True
+False
+5. 値を取り除く
+['いちご', 'りんご']
+6. 2つの集合を比べる
+A: [1, 2, 3]
+B: [3, 4, 5]
+和集合: [1, 2, 3, 4, 5]
+積集合: [3]
+差集合 A - B: [1, 2]
+差集合 B - A: [4, 5]</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li>集合の作り方</li></ul>
+<p>集合は、波かっこ { } の中に値をカンマで区切って書くことで作ることができます。</p>
+<pre><code class="lang-text">numbers = {1, 2, 3}</code></pre>
+<p>辞書も波かっこを使いますが、集合ではキーと値の組ではなく、値だけを書きます。</p>
+<p>また、空の集合を作りたいときは、set() を使います。</p>
+<pre><code class="lang-text">numbers = set()</code></pre>
+<p>{ } だけを書くと空の辞書になるので、注意しましょう。</p>
+<ul><li>リストから重複をなくす</li></ul>
+<p>リストを set() に渡すと、同じ値がひとつにまとめられた集合ができます。</p>
+<pre><code class="lang-text">numbers = [1, 2, 2, 3, 3]
+number_set = set(numbers)
+print(sorted(number_set))</code></pre>
+<p>実行結果は次のようになります。</p>
+<pre><code class="lang-text">[1, 2, 3]</code></pre>
+<p>重複をなくしたあとでリストに戻したいときは、list() を使うこともできます。ただし、元のリストの並び順が保たれるとは限りません。</p>
+<ul><li>集合には順番がない</li></ul>
+<p>リストとは違い、集合には決まった順番がありません。そのため、今回は第20回で学んだ sorted() を使って、見やすく並べて表示しています。</p>
+<p>sorted() の結果はリストになるため、表示は角かっこ [ ] の形になります。</p>
+<p>集合では、リストのようにインデックスを指定して値を取り出すことはできません。</p>
+<ul><li>値の追加と削除</li></ul>
+<p>集合に値を追加するときは add() を使います。</p>
+<p>すでに集合に入っている値を追加しても、同じ値が増えることはありません。</p>
+<p>値を取り除くときは remove() または discard() を使います。</p>
+<table><tr><th>書き方</th><th>内容</th></tr><tr><td>add(値)</td><td>値を追加する</td></tr><tr><td>remove(値)</td><td>値を取り除く。値がなければエラーになる</td></tr><tr><td>discard(値)</td><td>値を取り除く。値がなくてもエラーにならない</td></tr><tr><td>len(集合)</td><td>集合に入っている要素の数を調べる</td></tr></table>
+<p>取り除きたい値が集合に入っているかどうかわからないときは、discard() を使うと便利です。</p>
+<ul><li>値が含まれているか調べる</li></ul>
+<p>in を使うと、ある値が集合に入っているかどうかを調べることができます。</p>
+<pre><code class="lang-text">numbers = {1, 2, 3}
+print(2 in numbers)
+print(5 in numbers)</code></pre>
+<p>実行結果は次のようになります。</p>
+<pre><code class="lang-text">True
+False</code></pre>
+<p>値が入っていれば True、入っていなければ False になります。if 文の条件として使うこともできます。</p>
+<ul><li>和集合・積集合・差集合</li></ul>
+<p>2つの集合を使って、値をまとめたり、共通する値を取り出したりすることができます。</p>
+<p>たとえば、次の2つの集合があるとします。</p>
+<pre><code class="lang-text">a = {1, 2, 3}
+b = {3, 4, 5}</code></pre>
+<table><tr><th>名前</th><th>書き方</th><th>取り出される値</th></tr><tr><td>和集合</td><td>a \</td><td>b</td><td>1, 2, 3, 4, 5</td></tr><tr><td>積集合</td><td>a &amp; b</td><td>3</td></tr><tr><td>差集合</td><td>a - b</td><td>1, 2</td></tr><tr><td>差集合</td><td>b - a</td><td>4, 5</td></tr></table>
+<p>和集合は、少なくともどちらか一方に入っている値を集めたものです。両方に入っている値も含まれますが、重複はしません。</p>
+<p>積集合は、両方に入っている値だけを集めたものです。</p>
+<p>差集合は、一方に入っていて、もう一方には入っていない値を集めたものです。</p>
+<p>差集合では、a - b と b - a で結果が異なることがあるので、順番に注意しましょう。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li>次のリストから重複をなくし、値の一覧と要素の数を表示してみましょう。</li></ol>
+<pre><code class="lang-text">numbers = [10, 20, 10, 30, 20, 40]</code></pre>
+<p>ヒント：set() で集合を作り、sorted() と len() を使ってみましょう。</p>
+<ol><li>次の集合に「いちご」を追加し、「バナナ」を取り除いてみましょう。また、「りんご」が含まれているかを調べてみましょう。</li></ol>
+<pre><code class="lang-text">fruits = {"りんご", "バナナ", "みかん"}</code></pre>
+<p>ヒント：add()、discard()、in を使ってみましょう。</p>
+<ol><li>次の2つの集合は、月曜日と火曜日の勉強会に参加した人の名前です。</li></ol>
+<pre><code class="lang-text">monday = {"田中", "佐藤", "鈴木"}
+tuesday = {"佐藤", "鈴木", "山田"}</code></pre>
+<p>少なくともどちらかの日に参加した人、両方の日に参加した人、月曜日だけ参加した人を、それぞれ表示してみましょう。</p>
+<p>ヒント：和集合 |、積集合 &amp;、差集合 - を使ってみましょう。</p>
+<p><strong>答え例</strong></p>
+<ol><li>リストから重複をなくす</li></ol>
+<pre><code class="lang-python">numbers = [10, 20, 10, 30, 20, 40]
+number_set = set(numbers)
+
+print(sorted(number_set))
+print(len(number_set))</code></pre>
+<a class="run" href="../run.html#py=bnVtYmVycyA9IFsxMCwgMjAsIDEwLCAzMCwgMjAsIDQwXQpudW1iZXJfc2V0ID0gc2V0KG51bWJlcnMpCgpwcmludChzb3J0ZWQobnVtYmVyX3NldCkpCnByaW50KGxlbihudW1iZXJfc2V0KSkK">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=bnVtYmVycyA9IFsxMCwgMjAsIDEwLCAzMCwgMjAsIDQwXQpudW1iZXJfc2V0ID0gc2V0KG51bWJlcnMpCgpwcmludChzb3J0ZWQobnVtYmVyX3NldCkpCnByaW50KGxlbihudW1iZXJfc2V0KSkK">🐧 PC向け Linux Lite</a>
+<p>実行結果</p>
+<pre><code class="lang-text">[10, 20, 30, 40]
+4</code></pre>
+<ol><li>値の追加と削除</li></ol>
+<pre><code class="lang-python">fruits = {"りんご", "バナナ", "みかん"}
+
+fruits.add("いちご")
+fruits.discard("バナナ")
+
+print(sorted(fruits))
+print("りんご" in fruits)</code></pre>
+<a class="run" href="../run.html#py=ZnJ1aXRzID0geyLjgorjgpPjgZQiLCAi44OQ44OK44OKIiwgIuOBv-OBi-OCkyJ9CgpmcnVpdHMuYWRkKCLjgYTjgaHjgZQiKQpmcnVpdHMuZGlzY2FyZCgi44OQ44OK44OKIikKCnByaW50KHNvcnRlZChmcnVpdHMpKQpwcmludCgi44KK44KT44GUIiBpbiBmcnVpdHMpCg">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=ZnJ1aXRzID0geyLjgorjgpPjgZQiLCAi44OQ44OK44OKIiwgIuOBv-OBi-OCkyJ9CgpmcnVpdHMuYWRkKCLjgYTjgaHjgZQiKQpmcnVpdHMuZGlzY2FyZCgi44OQ44OK44OKIikKCnByaW50KHNvcnRlZChmcnVpdHMpKQpwcmludCgi44KK44KT44GUIiBpbiBmcnVpdHMpCg">🐧 PC向け Linux Lite</a>
+<p>実行結果</p>
+<pre><code class="lang-text">['いちご', 'みかん', 'りんご']
+True</code></pre>
+<ol><li>2つの集合を比べる</li></ol>
+<pre><code class="lang-python">monday = {"田中", "佐藤", "鈴木"}
+tuesday = {"佐藤", "鈴木", "山田"}
+
+print("どちらかの日に参加:", sorted(monday | tuesday))
+print("両方の日に参加:", sorted(monday &amp; tuesday))
+print("月曜日だけ参加:", sorted(monday - tuesday))</code></pre>
+<a class="run" href="../run.html#py=bW9uZGF5ID0geyLnlLDkuK0iLCAi5L2Q6JekIiwgIumItOacqCJ9CnR1ZXNkYXkgPSB7IuS9kOiXpCIsICLpiLTmnKgiLCAi5bGx55SwIn0KCnByaW50KCLjganjgaHjgonjgYvjga7ml6Xjgavlj4LliqA6Iiwgc29ydGVkKG1vbmRheSB8IHR1ZXNkYXkpKQpwcmludCgi5Lih5pa544Gu5pel44Gr5Y-C5YqgOiIsIHNvcnRlZChtb25kYXkgJiB0dWVzZGF5KSkKcHJpbnQoIuaciOabnOaXpeOBoOOBkeWPguWKoDoiLCBzb3J0ZWQobW9uZGF5IC0gdHVlc2RheSkpCg">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=bW9uZGF5ID0geyLnlLDkuK0iLCAi5L2Q6JekIiwgIumItOacqCJ9CnR1ZXNkYXkgPSB7IuS9kOiXpCIsICLpiLTmnKgiLCAi5bGx55SwIn0KCnByaW50KCLjganjgaHjgonjgYvjga7ml6Xjgavlj4LliqA6Iiwgc29ydGVkKG1vbmRheSB8IHR1ZXNkYXkpKQpwcmludCgi5Lih5pa544Gu5pel44Gr5Y-C5YqgOiIsIHNvcnRlZChtb25kYXkgJiB0dWVzZGF5KSkKcHJpbnQoIuaciOabnOaXpeOBoOOBkeWPguWKoDoiLCBzb3J0ZWQobW9uZGF5IC0gdHVlc2RheSkpCg">🐧 PC向け Linux Lite</a>
+<p>実行結果</p>
+<pre><code class="lang-text">どちらかの日に参加: ['佐藤', '山田', '田中', '鈴木']
+両方の日に参加: ['佐藤', '鈴木']
+月曜日だけ参加: ['田中']</code></pre>
+<p>今回は、集合（set）を使って、重複のないデータの集まりを扱う方法を学びました。</p>
+<p>同じ値をひとつにまとめたいときは set() を使いましょう。また、2つの集合から値を取り出したいときは、和集合 |、積集合 &amp;、差集合 - を使うと便利です。</p>
+<p>値の並び順や重複が必要なときはリストを、重複のない値の集まりを扱いたいときは集合を使うなど、目的に合わせて使い分けてみましょう。</p>
+<p>次回は第34回『文字列のメソッド』です。</p>
+<p class="panel"><a href="../lessons/032.html">◀ 第32回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
