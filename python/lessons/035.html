@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第35回 ファイルを読む ～テキストファイルから文字を取り出そう～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第35回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第35回：ファイルを読む ～テキストファイルから文字を取り出そう～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li>open() を使って、テキストファイルを読み込み用に開く方法を学ぶ。</li><li>read() や for 文を使って、ファイルの中の文字を読み込む。</li><li>with を使って、読み終わったファイルを自動で閉じる方法を覚える。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>前回は、文字列のメソッドを使って、文字を変えたり、言葉を探したりする方法を学びました。</p>
+<p>今回は、プログラムの外に保存されているテキストファイルを読んでみましょう。</p>
+<p>これまでは、プログラムの中に文字列やリストを書いてきましたが、ファイルに保存された文字も、Pythonで読み込んで使うことができます。</p>
+<p>BASICでは、ファイルから文字を読み込むときに、次のような書き方をしました。</p>
+<pre><code class="lang-text">OPEN "memo.txt" FOR INPUT AS #1
+LINE INPUT #1, A$
+PRINT A$
+CLOSE #1</code></pre>
+<p>この例では、memo.txt というファイルを開き、1行分の文字を読み込んで表示し、最後にファイルを閉じています。</p>
+<p>Pythonでは、open() を使ってファイルを開きます。また、with を使うと、処理が終わったときにファイルを自動で閉じることができます。</p>
+<table><tr><th>操作</th><th>BASIC</th><th>Python</th></tr><tr><td>読み込み用に開く</td><td>OPEN "memo.txt" FOR INPUT AS #1</td><td>open("memo.txt", "r", encoding="utf-8")</td></tr><tr><td>1行ずつ読む</td><td>LINE INPUT #1, A$</td><td>for line in f:</td></tr><tr><td>ファイルを閉じる</td><td>CLOSE #1</td><td>with による自動処理</td></tr></table>
+<p>BASICの書き方は、種類によって少し異なる場合があります。</p>
+<p><strong>コード</strong></p>
+<p>まず、練習用のテキストファイルを用意します。今回は、プログラムの最初で memo.txt というファイルを作っておきましょう。</p>
+<p>ファイルへの詳しい書き込み方は、次回の第36回で学びます。</p>
+<pre><code class="lang-python"># 練習用のファイルを用意する
+with open("memo.txt", "w", encoding="utf-8") as f:
+    f.write("朝はコーヒーを飲む\n")
+    f.write("昼は本を読む\n")
+    f.write("夜は音楽を聴く\n")
+
+# 1. ファイル全体を読む
+print("1. ファイル全体を読む")
+
+with open("memo.txt", "r", encoding="utf-8") as f:
+    text = f.read()
+
+print(text.strip())
+
+# 2. ファイルを1行ずつ読む
+print("\n2. ファイルを1行ずつ読む")
+
+with open("memo.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        print(line.strip())
+
+# 3. 行番号を付けて表示する
+print("\n3. 行番号を付けて表示する")
+
+with open("memo.txt", "r", encoding="utf-8") as f:
+    for number, line in enumerate(f, start=1):
+        print(f"{number}: {line.strip()}")</code></pre>
+<a class="run" href="../run.html?py=lessons/035.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/035.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/035.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. ファイル全体を読む
+朝はコーヒーを飲む
+昼は本を読む
+夜は音楽を聴く
+
+2. ファイルを1行ずつ読む
+朝はコーヒーを飲む
+昼は本を読む
+夜は音楽を聴く
+
+3. 行番号を付けて表示する
+1: 朝はコーヒーを飲む
+2: 昼は本を読む
+3: 夜は音楽を聴く</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li>open() でファイルを開く</li></ul>
+<p>ファイルを読み込むときは、次のように書きます。</p>
+<pre><code class="lang-text">open("memo.txt", "r", encoding="utf-8")</code></pre>
+<p>最初の引数はファイルの名前です。</p>
+<p>2つ目の引数の "r" は、読み込み（read）を意味します。</p>
+<p>encoding="utf-8" は、文字コードを指定するためのものです。今回のようにUTF-8で保存された日本語のファイルを正しく読み込むために指定しています。</p>
+<p>今回は、今いるフォルダにある memo.txt を読み込んでいます。</p>
+<ul><li>with を使ってファイルを開く</li></ul>
+<pre><code class="lang-text">with open("memo.txt", "r", encoding="utf-8") as f:
+    text = f.read()</code></pre>
+<p>as f は、開いたファイルを f という名前で扱うための書き方です。</p>
+<p>with の下には、インデントを付けて、ファイルを使う処理を書きます。</p>
+<p>インデントされた処理が終わると、ファイルは自動で閉じられます。</p>
+<p>BASICでは CLOSE を書いてファイルを閉じましたが、Pythonでは with を使うことで、ファイルを閉じ忘れる心配を減らすことができます。</p>
+<ul><li>read() でファイル全体を読む</li></ul>
+<pre><code class="lang-text">text = f.read()</code></pre>
+<p>read() を使うと、ファイルの内容をまとめて1つの文字列として読み込むことができます。</p>
+<p>読み込んだ文字列は、普通の文字列と同じように扱うことができます。</p>
+<p>前回までに学んだ replace() や find() などを使うこともできます。</p>
+<ul><li>for 文で1行ずつ読む</li></ul>
+<pre><code class="lang-text">for line in f:
+    print(line.strip())</code></pre>
+<p>リストを for 文で1つずつ取り出したときと同じように、ファイルの内容も1行ずつ取り出すことができます。</p>
+<p>今回のファイルでは、読み込んだ各行の末尾に改行（\n）が付いています。</p>
+<p>print() も表示の最後に改行を入れるため、そのまま表示すると、行と行の間に空行が入ってしまいます。</p>
+<p>そこで、第28回と第34回で学んだ strip() を使います。</p>
+<p>strip() は、文字列の前後にある空白や改行を取り除くメソッドです。</p>
+<p>文字列の途中にある空白や改行は、そのまま残ります。</p>
+<ul><li>enumerate() と組み合わせる</li></ul>
+<pre><code class="lang-text">for number, line in enumerate(f, start=1):
+    print(f"{number}: {line.strip()}")</code></pre>
+<p>第26回で学んだ enumerate() は、ファイルを1行ずつ読むときにも使うことができます。</p>
+<p>start=1 を指定することで、行番号を1から始めることができます。</p>
+<ul><li>同じファイルをもう一度読む</li></ul>
+<p>read() でファイル全体を読み終えると、読み込む位置はファイルの末尾になります。</p>
+<p>今回のプログラムでは、読み方を変えるたびにファイルを開き直しています。</p>
+<p>こうすることで、毎回ファイルの最初から読むことができます。</p>
+<ul><li>ファイルが見つからないとき</li></ul>
+<p>読み込もうとしたファイルが存在しない場合は、FileNotFoundError というエラーが発生します。</p>
+<p>このようなエラーにも、第32回で学んだ try と except を使って対応することができます。</p>
+<p>今回は、プログラムの最初で練習用のファイルを用意しているため、ファイルを別に作っておく必要はありません。</p>
+<p>なお、練習用の memo.txt は、プログラムを実行するたびに同じ内容で作り直されます。大切なファイルと同じ名前を使わないようにしましょう。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li>memo.txt を1行ずつ読み込み、それぞれの行の先頭に「メモ：」を付けて表示してみましょう。</li></ol>
+<p>ヒント：line.strip() で改行を取り除き、文字列をつなげてみましょう。</p>
+<ol><li>memo.txt を1行ずつ読み込み、「音楽」という言葉が含まれている行だけを表示してみましょう。</li></ol>
+<p>ヒント：if 文と in を組み合わせると、文字列の中に指定した言葉があるかどうかを調べることができます。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python"># 練習用のファイルを用意する
+with open("memo.txt", "w", encoding="utf-8") as f:
+    f.write("朝はコーヒーを飲む\n")
+    f.write("昼は本を読む\n")
+    f.write("夜は音楽を聴く\n")
+
+# 課題1
+print("課題1")
+
+with open("memo.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        print("メモ：" + line.strip())
+
+# 課題2
+print("\n課題2")
+
+with open("memo.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        if "音楽" in line:
+            print(line.strip())</code></pre>
+<a class="run" href="../run.html#py=IyDnt7Tnv5LnlKjjga7jg5XjgqHjgqTjg6vjgpLnlKjmhI_jgZnjgosKd2l0aCBvcGVuKCJtZW1vLnR4dCIsICJ3IiwgZW5jb2Rpbmc9InV0Zi04IikgYXMgZjoKICAgIGYud3JpdGUoIuacneOBr-OCs-ODvOODkuODvOOCkumjsuOCgFxuIikKICAgIGYud3JpdGUoIuaYvOOBr-acrOOCkuiqreOCgFxuIikKICAgIGYud3JpdGUoIuWknOOBr-mfs-alveOCkuiBtOOBj1xuIikKCiMg6Kqy6aGMMQpwcmludCgi6Kqy6aGMMSIpCgp3aXRoIG9wZW4oIm1lbW8udHh0IiwgInIiLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgZm9yIGxpbmUgaW4gZjoKICAgICAgICBwcmludCgi44Oh44Oi77yaIiArIGxpbmUuc3RyaXAoKSkKCiMg6Kqy6aGMMgpwcmludCgiXG7oqrLpoYwyIikKCndpdGggb3BlbigibWVtby50eHQiLCAiciIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIGY6CiAgICBmb3IgbGluZSBpbiBmOgogICAgICAgIGlmICLpn7Pmpb0iIGluIGxpbmU6CiAgICAgICAgICAgIHByaW50KGxpbmUuc3RyaXAoKSkK">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=IyDnt7Tnv5LnlKjjga7jg5XjgqHjgqTjg6vjgpLnlKjmhI_jgZnjgosKd2l0aCBvcGVuKCJtZW1vLnR4dCIsICJ3IiwgZW5jb2Rpbmc9InV0Zi04IikgYXMgZjoKICAgIGYud3JpdGUoIuacneOBr-OCs-ODvOODkuODvOOCkumjsuOCgFxuIikKICAgIGYud3JpdGUoIuaYvOOBr-acrOOCkuiqreOCgFxuIikKICAgIGYud3JpdGUoIuWknOOBr-mfs-alveOCkuiBtOOBj1xuIikKCiMg6Kqy6aGMMQpwcmludCgi6Kqy6aGMMSIpCgp3aXRoIG9wZW4oIm1lbW8udHh0IiwgInIiLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgZm9yIGxpbmUgaW4gZjoKICAgICAgICBwcmludCgi44Oh44Oi77yaIiArIGxpbmUuc3RyaXAoKSkKCiMg6Kqy6aGMMgpwcmludCgiXG7oqrLpoYwyIikKCndpdGggb3BlbigibWVtby50eHQiLCAiciIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIGY6CiAgICBmb3IgbGluZSBpbiBmOgogICAgICAgIGlmICLpn7Pmpb0iIGluIGxpbmU6CiAgICAgICAgICAgIHByaW50KGxpbmUuc3RyaXAoKSkK">🐧 PC向け Linux Lite</a>
+<p>実行結果：</p>
+<pre><code class="lang-text">課題1
+メモ：朝はコーヒーを飲む
+メモ：昼は本を読む
+メモ：夜は音楽を聴く
+
+課題2
+夜は音楽を聴く</code></pre>
+<p><strong>まとめ</strong></p>
+<p>今回は、open() を使ってテキストファイルを開き、その中の文字を読み込む方法を学びました。</p>
+<p>ファイル全体を1つの文字列として読みたいときは read() を、1行ずつ処理したいときは for 文を使いましょう。</p>
+<p>また、with を使うと、処理が終わったときにファイルを自動で閉じることができます。</p>
+<p>これまで学んだ文字列のメソッドや if 文、enumerate() なども、ファイルから読み込んだ文字を扱うときに役立ちます。</p>
+<p>次回は第36回『ファイルに書く』です。</p>
+<p class="panel"><a href="../lessons/034.html">◀ 第34回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
