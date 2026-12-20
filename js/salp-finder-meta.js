@@ -17,6 +17,7 @@
      → 新作順(added 降順。同じ日は後から足した方が先)・各チップ・件数・お気に入り★は自動。「33 GAMES」の数字もJSが実数で上書きする。
      (METAが無い/added が空のカードは「最新扱い」で新作順の先頭に出る=足し忘れに気付ける。) */
 window.SALP_FINDER_META = {
+  "https://salp-color-shape-puzzle.kdwhf5nd8p.chatgpt.site": {"added":"2026-12-20","updated":"2026-12-20","ver":"","tags":["puzzle"],"kw":["かたはめ","型はめ","形はめ","パズル","脳トレ","色","回転","color shape puzzle","tiling","brain training"]},
   "./salp-fluffy-english-pink-knotweed-night-v1.0.html": {"added":"2026-11-03","updated":"2026-11-03","ver":"1.0","tags":["english","memory"],"kw":["英会話","英語","ふわふわ日記","ヒメツルソバ","Pink knotweed","レコードの日","Record Day","三毛猫","レコード","歌詞","BGM","読み上げ","夜","表現","200問","english","lyrics","music","vinyl","song","window","night"]},
   "./salp-fluffy-english-pink-knotweed-morning-v1.0.html": {"added":"2026-11-03","updated":"2026-11-03","ver":"1.0","tags":["english","memory"],"kw":["英会話","英語","ふわふわ日記","ヒメツルソバ","Pink knotweed","レコードの日","Record Day","三毛猫","レコード","歌詞","BGM","読み上げ","表現","200問","english","lyrics","music","vinyl","song","window"]},
   "./salp-fluffy-english-japanese-aralia-morning-v1.0.html": {"added":"2026-11-02","updated":"2026-11-02","ver":"1.0","tags":["english","memory"],"kw":["英会話","英語","ふわふわ日記","ヤツデ","Japanese aralia","都市農業の日","Urban Agriculture Day","三毛猫","雨粒","歌詞","BGM","読み上げ","表現","200問","english","lyrics","music","radio","song","window"]},
