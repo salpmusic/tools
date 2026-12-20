@@ -2422,7 +2422,7 @@ body:has(#salpFinderResults:not([hidden])) .wordHeroWrap,body:has(#salpFinderRes
   applyLanguage(saved||detectLanguage());
 })();
 </script>
-<script src="./js/salp-finder-meta.js"></script>
+<script src="./js/salp-finder-meta.js?v=20261220-catfix"></script>
 <script id="salp-finder">
 (()=>{
 "use strict";
@@ -2644,6 +2644,8 @@ function btMatch(it,mode,favs){
   if(mode==="new"||mode==="all")return true;
   if(mode==="fav")return favs.indexOf(it.key)>=0;
   if(mode==="other")return it.tags.length===0;
+  // 英語学習は猫が登場しても猫ゲームに混ぜない（古いタグや追加時の誤分類にも対応）。
+  if(mode==="cat")return it.tags.includes("cat")&&!it.tags.includes("english")&&!it.key.startsWith("salp-fluffy-english-");
   return it.tags.indexOf(mode)>=0;
 }
 function brainInit(){
