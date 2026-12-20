@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第36回 ファイルに書く ～文字を保存したり、書き足したりしよう～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第36回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第36回：ファイルに書く ～文字を保存したり、書き足したりしよう～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li>ファイルを作り、write() を使って文字を書き込めるようになる。</li><li>書き込みモード "w" と追記モード "a" の違いを理解する。</li><li>書き込んだファイルを読み返して、中身を確認できるようになる。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>前回は、テキストファイルから文字を読み込む方法を学びました。<br>今回は反対に、Pythonのプログラムからファイルに文字を書き込んでみましょう。</p>
+<p>第35回では、読み込むためのファイルを準備するときに、with open() と write() を使いましたね。<br>今回は、その書き方について詳しく学んでいきます。</p>
+<p>昔のBASICでも、ファイルに文字を書き込んで保存することができました。</p>
+<p>たとえば、次のような書き方です。</p>
+<pre><code class="lang-text">OPEN "diary.txt" FOR OUTPUT AS #1
+A$ = "今日は晴れです。"
+PRINT #1, A$
+CLOSE #1</code></pre>
+<p>Pythonでも、同じようにファイルを開き、文字を書き込むことができます。</p>
+<pre><code class="lang-text">with open("diary.txt", "w", encoding="utf-8") as f:
+    f.write("今日は晴れです。\n")</code></pre>
+<p>BASICとPythonの書き方を比べてみましょう。</p>
+<table><tr><th>内容</th><th>BASIC</th><th>Python</th></tr><tr><td>書き込み用に開く</td><td>OPEN "diary.txt" FOR OUTPUT AS #1</td><td>open("diary.txt", "w", encoding="utf-8")</td></tr><tr><td>追記用に開く</td><td>OPEN "diary.txt" FOR APPEND AS #1</td><td>open("diary.txt", "a", encoding="utf-8")</td></tr><tr><td>文字を書き込む</td><td>PRINT #1, A$</td><td>f.write(...)</td></tr><tr><td>ファイルを閉じる</td><td>CLOSE #1</td><td>with を使うと自動で閉じる</td></tr></table>
+<p>BASICの種類によっては、FOR APPEND が使えない場合や、書き方が異なる場合もあります。</p>
+<p>また、BASICの PRINT #1 は、通常、文字を書き込んだあとに改行を付けます。<br>Pythonの write() は、自動では改行を付けません。</p>
+<p>この違いについても、今回覚えておきましょう。</p>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python"># 第36回：ファイルに書く
+
+# ファイルを作り、文字を書き込む
+with open("diary.txt", "w", encoding="utf-8") as f:
+    f.write("今日は晴れです。\n")
+    f.write("散歩に行きました。\n")
+
+# 書き込んだ内容を読み返す
+print("1. 書き込んだ内容")
+
+with open("diary.txt", "r", encoding="utf-8") as f:
+    print(f.read(), end="")
+
+# ファイルの最後に文字を書き足す
+with open("diary.txt", "a", encoding="utf-8") as f:
+    f.write("明日も楽しみです。\n")
+
+# 追記したあとの内容を読み返す
+print("2. 追記したあとの内容")
+
+with open("diary.txt", "r", encoding="utf-8") as f:
+    print(f.read(), end="")</code></pre>
+<a class="run" href="../run.html?py=lessons/036.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/036.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/036.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. 書き込んだ内容
+今日は晴れです。
+散歩に行きました。
+2. 追記したあとの内容
+今日は晴れです。
+散歩に行きました。
+明日も楽しみです。</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li><strong>"w" は書き込みモード</strong></li></ul>
+<p>"w" は、write（書く）の意味です。</p>
+<pre><code class="lang-text">with open("diary.txt", "w", encoding="utf-8") as f:
+    f.write("今日は晴れです。\n")</code></pre>
+<p>diary.txt というファイルがなければ、新しく作られます。</p>
+<p>すでに同じ名前のファイルがある場合は、"w" で開いた時点で、それまでの中身が空になります。<br>そこから新しい内容を書き込んでいきます。</p>
+<p>前に保存した内容を残しておきたいときは、"w" を使わないように注意しましょう。</p>
+<p>今回のプログラムでは、最初に "w" でファイルを作り直しているので、何度実行しても同じ結果になります。</p>
+<ul><li><strong>"a" は追記モード</strong></li></ul>
+<p>"a" は、append（付け加える）の意味です。</p>
+<pre><code class="lang-text">with open("diary.txt", "a", encoding="utf-8") as f:
+    f.write("明日も楽しみです。\n")</code></pre>
+<p>"a" を使うと、それまでの内容を消さずに、ファイルの最後に文字を書き足すことができます。</p>
+<p>日記や記録など、前の内容を残しながら新しい内容を追加したいときに便利です。</p>
+<p>なお、"a" でも、指定したファイルがなければ新しく作られます。</p>
+<p>前回学んだ "r" も含めて、3つのモードを整理してみましょう。</p>
+<table><tr><th>モード</th><th>意味</th><th>ファイルの扱い</th></tr><tr><td>"r"</td><td>読み込み</td><td>ファイルの内容を読む</td></tr><tr><td>"w"</td><td>書き込み</td><td>新しく作る、または前の内容を消して書く</td></tr><tr><td>"a"</td><td>追記</td><td>前の内容を残して最後に書き足す</td></tr></table>
+<ul><li><strong>write() は自動で改行しない</strong></li></ul>
+<p>これまで使ってきた print() は、通常、文字を表示したあとに改行します。</p>
+<p>しかし、write() は、指定した文字列をそのままファイルに書き込みます。</p>
+<p>たとえば、次のように書いたとします。</p>
+<pre><code class="lang-text">with open("sample.txt", "w", encoding="utf-8") as f:
+    f.write("りんご")
+    f.write("みかん")</code></pre>
+<p>ファイルの中身は、次のようになります。</p>
+<pre><code class="lang-text">りんごみかん</code></pre>
+<p>write() を2回使っても、自動では改行されません。</p>
+<p>1行ずつ書き込みたいときは、文字列の最後に \n を付けましょう。</p>
+<pre><code class="lang-text">with open("sample.txt", "w", encoding="utf-8") as f:
+    f.write("りんご\n")
+    f.write("みかん\n")</code></pre>
+<p>今度は、ファイルの中身が次のようになります。</p>
+<pre><code class="lang-text">りんご
+みかん</code></pre>
+<p>\n は、改行を表す特別な書き方です。</p>
+<p>追記するときも、前の内容の最後に改行がなければ、同じ行の続きに文字が書き込まれます。</p>
+<p>1行ずつ記録を残したいときは、各行の最後に \n を付けておくとよいでしょう。</p>
+<ul><li><strong>数字を書き込むときは文字列に変換する</strong></li></ul>
+<p>テキストファイルに write() で書き込むときは、文字列を渡します。</p>
+<p>整数や小数をそのまま write() に渡すと、エラーになります。</p>
+<p>第31回で学んだ str() を使えば、数字を文字列に変換できますね。</p>
+<pre><code class="lang-text">number = 100
+
+with open("number.txt", "w", encoding="utf-8") as f:
+    f.write(str(number) + "\n")</code></pre>
+<p>これで、100 という数字を文字としてファイルに保存できます。</p>
+<ul><li><strong>with を使ってファイルを開く</strong></li></ul>
+<p>前回も学びましたが、with を使うと、その中の処理が終わったときに、ファイルを自動で閉じてくれます。</p>
+<p>BASICの CLOSE #1 にあたる処理を、自分で書く必要がありません。</p>
+<p>また、日本語を正しく書き込んだり読み込んだりするために、今回も encoding="utf-8" を指定しています。</p>
+<ul><li><strong>書き込んだ内容を読み返す</strong></li></ul>
+<p>ファイルに文字を書き込んだら、第35回で学んだ "r" と read() を使って、中身を確認してみましょう。</p>
+<pre><code class="lang-text">with open("diary.txt", "r", encoding="utf-8") as f:
+    print(f.read(), end="")</code></pre>
+<p>read() で読み込んだ文字列には、ファイルに書き込んだ改行も含まれています。</p>
+<p>今回は print() に end="" を指定して、余分な改行を付けずに表示しています。</p>
+<p>書き込む、読み返す、書き足すという操作を組み合わせることで、簡単な日記や記録を保存できるようになります。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li>note.txt というファイルを作り、「りんご」と「みかん」を1行ずつ書き込んでみましょう。</li></ol>
+<p>ヒント：書き込みモード "w" と write() を使います。文字列の最後には \n を付けましょう。</p>
+<ol><li>note.txt の最後に「バナナ」を書き足してみましょう。</li></ol>
+<p>ヒント：前の内容を残したいので、追記モード "a" を使います。</p>
+<ol><li>note.txt を読み返して、3つの果物が1行ずつ表示されることを確認してみましょう。</li></ol>
+<p>ヒント：読み込みモード "r" と read() を使います。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python"># ファイルを作り、2つの果物を書き込む
+with open("note.txt", "w", encoding="utf-8") as f:
+    f.write("りんご\n")
+    f.write("みかん\n")
+
+# ファイルの最後に果物を書き足す
+with open("note.txt", "a", encoding="utf-8") as f:
+    f.write("バナナ\n")
+
+# ファイルの中身を読み返す
+with open("note.txt", "r", encoding="utf-8") as f:
+    print(f.read(), end="")</code></pre>
+<a class="run" href="../run.html#py=IyDjg5XjgqHjgqTjg6vjgpLkvZzjgorjgIEy44Gk44Gu5p6c54mp44KS5pu444GN6L6844KACndpdGggb3Blbigibm90ZS50eHQiLCAidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIGY6CiAgICBmLndyaXRlKCLjgorjgpPjgZRcbiIpCiAgICBmLndyaXRlKCLjgb_jgYvjgpNcbiIpCgojIOODleOCoeOCpOODq-OBruacgOW-jOOBq-aenOeJqeOCkuabuOOBjei2s-OBmQp3aXRoIG9wZW4oIm5vdGUudHh0IiwgImEiLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgZi53cml0ZSgi44OQ44OK44OKXG4iKQoKIyDjg5XjgqHjgqTjg6vjga7kuK3ouqvjgpLoqq3jgb_ov5TjgZkKd2l0aCBvcGVuKCJub3RlLnR4dCIsICJyIiwgZW5jb2Rpbmc9InV0Zi04IikgYXMgZjoKICAgIHByaW50KGYucmVhZCgpLCBlbmQ9IiIpCg">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=IyDjg5XjgqHjgqTjg6vjgpLkvZzjgorjgIEy44Gk44Gu5p6c54mp44KS5pu444GN6L6844KACndpdGggb3Blbigibm90ZS50eHQiLCAidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIGY6CiAgICBmLndyaXRlKCLjgorjgpPjgZRcbiIpCiAgICBmLndyaXRlKCLjgb_jgYvjgpNcbiIpCgojIOODleOCoeOCpOODq-OBruacgOW-jOOBq-aenOeJqeOCkuabuOOBjei2s-OBmQp3aXRoIG9wZW4oIm5vdGUudHh0IiwgImEiLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgZi53cml0ZSgi44OQ44OK44OKXG4iKQoKIyDjg5XjgqHjgqTjg6vjga7kuK3ouqvjgpLoqq3jgb_ov5TjgZkKd2l0aCBvcGVuKCJub3RlLnR4dCIsICJyIiwgZW5jb2Rpbmc9InV0Zi04IikgYXMgZjoKICAgIHByaW50KGYucmVhZCgpLCBlbmQ9IiIpCg">🐧 PC向け Linux Lite</a>
+<p>実行結果</p>
+<pre><code class="lang-text">りんご
+みかん
+バナナ</code></pre>
+<p><strong>まとめ</strong></p>
+<p>今回は、write() を使って、テキストファイルに文字を書き込む方法を学びました。</p>
+<p>ファイルを新しく作ったり、内容を最初から書き直したりしたいときは "w" を、それまでの内容を残して書き足したいときは "a" を使いましょう。</p>
+<p>また、write() は print() と違って自動では改行しないので、必要なときは文字列の最後に \n を付けることも覚えておきましょう。</p>
+<p>前回学んだ読み込みと、今回学んだ書き込みを組み合わせることで、プログラムで扱ったデータをファイルに保存し、あとから利用できるようになりました。</p>
+<p class="panel"><a href="../lessons/035.html">◀ 第35回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
