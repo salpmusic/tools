@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第37回 importとmathモジュール ～標準モジュールの道具箱を使ってみよう～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第37回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第37回：importとmathモジュール ～標準モジュールの道具箱を使ってみよう～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li>import を使って、Pythonに用意されているモジュールを利用できるようになる。</li><li>math.sqrt()、math.floor()、math.ceil() を使って計算できるようになる。</li><li>math.pi を使って、円の面積を求められるようになる。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>前回までに、ファイルから文字を読み込んだり、ファイルに文字を書き込んだりする方法を学びました。</p>
+<p>また、これまでのプログラムでは、print() や len() など、最初から使える関数や、def を使って自分で作った関数を利用してきました。</p>
+<p>Pythonには、そのほかにも便利な関数や値がたくさん用意されています。</p>
+<p>今回は、import を使って、Pythonに用意されている道具箱を読み込んでみましょう。</p>
+<p>このように、関数や値などをひとまとめにしたものを「モジュール」と呼びます。Pythonに標準で用意されているモジュールの集まりを「標準ライブラリ」と呼びます。</p>
+<p>今回使う math は、数学の計算に便利な機能をまとめたモジュールです。</p>
+<p>昔のBASICでは、平方根を求めるときに SQR、小数点以下を切り捨てるときに INT などの関数を使いました。</p>
+<pre><code class="lang-text">10 PRINT SQR(9)
+20 PRINT INT(3.7)</code></pre>
+<p>Pythonでは、math モジュールを読み込むことで、同じような計算ができます。</p>
+<pre><code class="lang-text">import math
+
+print(math.sqrt(9))
+print(math.floor(3.7))</code></pre>
+<p>多くのBASICでは SQR や INT を最初から使うことができましたが、Pythonで math の機能を使うときは、最初に import math と書きます。</p>
+<table><tr><th>内容</th><th>BASIC</th><th>Python</th></tr><tr><td>平方根を求める</td><td>SQR(9)</td><td>math.sqrt(9)</td></tr><tr><td>小さいほうの整数にする</td><td>INT(3.7)</td><td>math.floor(3.7)</td></tr><tr><td>大きいほうの整数にする</td><td>BASICの種類によって異なる</td><td>math.ceil(3.7)</td></tr><tr><td>円周率を使う</td><td>BASICの種類によって異なる</td><td>math.pi</td></tr></table>
+<p>Pythonにも、int() や round() など、import を書かなくても使える関数があります。</p>
+<p>math モジュールを使うことで、さらに便利な計算ができるようになります。</p>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python">import math
+
+# 1. 平方根を求める
+print("1. 平方根")
+
+print(math.sqrt(9))
+print(math.sqrt(16))
+print(round(math.sqrt(2), 2))
+
+# 2. 小数を切り捨てる・切り上げる
+print("\n2. 切り捨てと切り上げ")
+
+x = 3.7
+
+print(math.floor(x))
+print(math.ceil(x))
+
+# 3. 円の面積を求める
+print("\n3. 円の面積")
+
+radius = 5
+area = radius * radius * math.pi
+
+print(round(math.pi, 2))
+print(round(area, 2))
+
+# 4. リストと組み合わせる
+print("\n4. リストと組み合わせる")
+
+numbers = [9, 16, 25]
+
+for n in numbers:
+    print(f"{n} の平方根: {math.sqrt(n)}")</code></pre>
+<a class="run" href="../run.html?py=lessons/037.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/037.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/037.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. 平方根
+3.0
+4.0
+1.41
+
+2. 切り捨てと切り上げ
+3
+4
+
+3. 円の面積
+3.14
+78.54
+
+4. リストと組み合わせる
+9 の平方根: 3.0
+16 の平方根: 4.0
+25 の平方根: 5.0</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li>import math でモジュールを読み込む</li></ul>
+<p>プログラムの最初に、次のように書いています。</p>
+<pre><code class="lang-text">import math</code></pre>
+<p>これで、math モジュールに用意されている関数や値を使うことができます。</p>
+<p>math は、Pythonに最初から用意されている標準モジュールなので、新しく何かをインストールする必要はありません。</p>
+<p>読み込んだモジュールの関数を使うときは、「モジュール名.関数名()」という形で書きます。</p>
+<pre><code class="lang-text">math.sqrt(9)</code></pre>
+<p>これは、math という道具箱の中にある sqrt() という関数を使う、と考えると分かりやすいでしょう。</p>
+<p>import math を書かずに math.sqrt(9) を使ったり、単に sqrt(9) と書いたりすると、名前が見つからないため NameError というエラーになります。</p>
+<ul><li>math.sqrt() で平方根を求める</li></ul>
+<p>平方根とは、同じ数を2回掛け合わせると、もとの数になるような数のことです。</p>
+<p>たとえば、3 × 3 は 9 になります。</p>
+<p>math.sqrt(9) は、9の正の平方根である 3.0 を返します。</p>
+<pre><code class="lang-text">math.sqrt(9)
+math.sqrt(16)
+math.sqrt(25)</code></pre>
+<p>それぞれ、3.0、4.0、5.0 になります。</p>
+<p>math.sqrt() の結果は、整数になる計算でも 3.0 のように float 型で返されます。</p>
+<p>また、2の平方根のように小数が長くなる場合は、round() を使って見やすくすることができます。</p>
+<pre><code class="lang-text">round(math.sqrt(2), 2)</code></pre>
+<p>この場合は、小数第2位までに丸められ、1.41 になります。</p>
+<ul><li>math.floor() と math.ceil() の違い</li></ul>
+<p>math.floor() は、指定した数以下で最も大きい整数を返します。</p>
+<p>math.ceil() は、指定した数以上で最も小さい整数を返します。</p>
+<p>たとえば、3.7 を使って比べてみましょう。</p>
+<pre><code class="lang-text">math.floor(3.7)
+math.ceil(3.7)</code></pre>
+<p>math.floor(3.7) は 3、math.ceil(3.7) は 4 になります。</p>
+<p>正の数では、floor() は小数点以下の切り捨て、ceil() は小数点以下の切り上げと考えると分かりやすいでしょう。</p>
+<p>どちらの結果も int 型になります。</p>
+<p>なお、負の数でも floor() は小さいほうの整数にするため、math.floor(-3.7) は -4 になります。</p>
+<p>昔のBASICで使われていた INT() も、多くの場合、math.floor() と同じように考えることができます。</p>
+<ul><li>math.pi は関数ではなく値</li></ul>
+<p>math モジュールには、円周率を表す math.pi という値も用意されています。</p>
+<pre><code class="lang-text">math.pi</code></pre>
+<p>sqrt() や floor() とは違い、math.pi は関数ではなく値なので、かっこを付けません。</p>
+<p>円の面積は、半径 × 半径 × 円周率で求めることができます。</p>
+<pre><code class="lang-text">radius = 5
+area = radius * radius * math.pi</code></pre>
+<p>半径が5の円の面積を求めています。</p>
+<p>計算結果を表示するときに round(area, 2) と書くことで、小数第2位までに丸めた 78.54 を表示できます。</p>
+<p>計算には math.pi の値をそのまま使い、最後に表示するときだけ丸めていることにも注目してみましょう。</p>
+<ul><li>これまで学んだ書き方と組み合わせる</li></ul>
+<p>math モジュールの関数は、これまで学んだリストや for 文などと組み合わせて使うこともできます。</p>
+<pre><code class="lang-text">numbers = [9, 16, 25]
+
+for n in numbers:
+    print(f"{n} の平方根: {math.sqrt(n)}")</code></pre>
+<p>リストから数をひとつずつ取り出し、それぞれの平方根を求めています。</p>
+<p>import math は、プログラムの最初に一度書いておけば、同じプログラムの中で何度でも math の関数を使うことができます。</p>
+<p>新しい機能を覚えたら、これまで学んだ書き方と組み合わせてみましょう。</p>
+<p><strong>ミニ課題</strong></p>
+<ul><li>1. 36の平方根を求めて表示してみましょう。</li></ul>
+<p>ヒント：math.sqrt() を使います。</p>
+<ul><li>2. 7.2 を切り捨てた結果と、切り上げた結果をそれぞれ表示してみましょう。</li></ul>
+<p>ヒント：math.floor() と math.ceil() を使います。</p>
+<ul><li>3. 半径が3の円の面積を求め、小数第2位までに丸めて表示してみましょう。</li></ul>
+<p>ヒント：半径 × 半径 × math.pi で面積を求め、round() を使って表示します。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python">import math
+
+# 1. 36の平方根
+print(math.sqrt(36))
+
+# 2. 切り捨てと切り上げ
+x = 7.2
+
+print(math.floor(x))
+print(math.ceil(x))
+
+# 3. 半径が3の円の面積
+radius = 3
+area = radius * radius * math.pi
+
+print(round(area, 2))</code></pre>
+<a class="run" href="../run.html#py=aW1wb3J0IG1hdGgKCiMgMS4gMzbjga7lubPmlrnmoLkKcHJpbnQobWF0aC5zcXJ0KDM2KSkKCiMgMi4g5YiH44KK5o2o44Gm44Go5YiH44KK5LiK44GSCnggPSA3LjIKCnByaW50KG1hdGguZmxvb3IoeCkpCnByaW50KG1hdGguY2VpbCh4KSkKCiMgMy4g5Y2K5b6E44GMM-OBruWGhuOBrumdouepjQpyYWRpdXMgPSAzCmFyZWEgPSByYWRpdXMgKiByYWRpdXMgKiBtYXRoLnBpCgpwcmludChyb3VuZChhcmVhLCAyKSkK">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=aW1wb3J0IG1hdGgKCiMgMS4gMzbjga7lubPmlrnmoLkKcHJpbnQobWF0aC5zcXJ0KDM2KSkKCiMgMi4g5YiH44KK5o2o44Gm44Go5YiH44KK5LiK44GSCnggPSA3LjIKCnByaW50KG1hdGguZmxvb3IoeCkpCnByaW50KG1hdGguY2VpbCh4KSkKCiMgMy4g5Y2K5b6E44GMM-OBruWGhuOBrumdouepjQpyYWRpdXMgPSAzCmFyZWEgPSByYWRpdXMgKiByYWRpdXMgKiBtYXRoLnBpCgpwcmludChyb3VuZChhcmVhLCAyKSkK">🐧 PC向け Linux Lite</a>
+<p>実行結果</p>
+<pre><code class="lang-text">6.0
+7
+8
+28.27</code></pre>
+<p><strong>まとめ</strong></p>
+<p>今回は、import を使って、Pythonに標準で用意されている math モジュールを利用する方法を学びました。</p>
+<p>平方根を求めたいときは math.sqrt() を、小さいほうの整数にしたいときは math.floor() を、大きいほうの整数にしたいときは math.ceil() を使いましょう。</p>
+<p>また、math.pi は関数ではなく円周率を表す値なので、かっこを付けずに使うことも覚えておきましょう。</p>
+<p>Pythonには、自分で一から関数を作らなくても利用できる便利な機能がたくさん用意されています。</p>
+<p>これからも、標準モジュールという道具箱を活用しながら、少しずつPythonでできることを増やしていきましょう。</p>
+<p class="panel"><a href="../lessons/036.html">◀ 第36回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
