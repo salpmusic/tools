@@ -27,7 +27,7 @@ jobs:
               if (src.includes('.option>.answer.answer-correct{')) {
                 for (let i=0; i<rules.length-1; i++) {
                   const [oldText,newText]=rules[i];
-                  if (src.includes(oldText) || (newText && !src.includes(newText))) throw Error('inconsistent previous fix at rule '+i);
+                  if ((!newText.includes(oldText) && src.includes(oldText)) || (newText && !src.includes(newText))) throw Error('inconsistent previous fix at rule '+i);
                 }
                 console.log('already fixed: '+path);
               } else {
