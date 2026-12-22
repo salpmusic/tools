@@ -1,0 +1,58 @@
+name: One-time Fluffy English quiz repair
+on:
+  push:
+    branches: [fix/fluffy-english-remaining-20261223]
+    paths: [.github/workflows/fluffy-english-repair-once.yml]
+permissions:
+  contents: write
+jobs:
+  repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and repair only the 38 quiz HTML files
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const paths = ["salp-fluffy-english-nerine-night-v1.0.html","salp-fluffy-english-nerine-v1.0.html","salp-fluffy-english-gerbera-v1.0.html","salp-fluffy-english-marigold-v1.0.html","salp-fluffy-english-marigold-night-v1.0.html","salp-fluffy-english-marigold-reggae-v1.0.html","salp-fluffy-english-shukaido-v1.0.html","salp-fluffy-english-shukaido-night-v1.0.html","salp-fluffy-english-shukaido-reggae-v1.0.html","salp-fluffy-english-melampodium-v1.0.html","salp-fluffy-english-melampodium-night-v1.0.html","salp-fluffy-english-melampodium-reggae-v1.0.html","salp-fluffy-english-gloriosa-v1.0.html","salp-fluffy-english-gloriosa-night-v1.0.html","salp-fluffy-english-gloriosa-reggae-v1.0.html","salp-fluffy-english-protea-v1.0.html","salp-fluffy-english-protea-night-v1.0.html","salp-fluffy-english-protea-reggae-v1.0.html","salp-fluffy-english-calibrachoa-morning-v1.0.html","salp-fluffy-english-calibrachoa-night-v1.0.html","salp-fluffy-english-calibrachoa-reggae-v1.0.html","salp-fluffy-english-stonecrop-morning-v1.0.html","salp-fluffy-english-stonecrop-night-v1.0.html","salp-fluffy-english-lantana-v1.0.html","salp-fluffy-english-lantana-night-v1.0.html","salp-fluffy-english-lantana-reggae-v1.0.html","salp-fluffy-english-japanese-aster-v1.0.html","salp-fluffy-english-japanese-aster-reggae-v1.0.html","salp-fluffy-english-japanese-aster-night-v1.0.html","salp-fluffy-english-amethyst-sage-morning-v1.0.html","salp-fluffy-english-stock-morning-v1.0.html","salp-fluffy-english-pentas-morning-v1.0.html","salp-fluffy-english-japanese-silverleaf-morning-v1.0.html","salp-fluffy-english-japanese-aralia-morning-v1.0.html","salp-fluffy-english-pink-knotweed-morning-v1.0.html","salp-fluffy-english-pink-knotweed-night-v1.0.html","salp-fluffy-english-japanese-silverleaf-reggae-v1.0.html","salp-fluffy-english-japanese-silverleaf-night-v1.0.html"];
+          const rules = [["${s.level===1?`<p class=\"english\" lang=\"en\">見本：<span lang=\"en\">${escapeHTML(p.en)}</span></p>`:''}",""],["class=\"answer ${s.level===1&&x===p.en?'hint':''}\"","class=\"answer\""],["const correct=q.options[i]===(q.mode==='meaning'?q.p.en:q.p.word);","const correct=q.options[i]===(q.mode==='meaning'?q.p.en:q.p.word);const selected=el('choices').querySelector(`[data-answer=\"${i}\"]`);if(selected&&!correct)selected.classList.add('answer-wrong');"],["もう一度どうぞ。緑の枠が答えのヒント！","もう一度どうぞ。"],["el('choices').querySelectorAll('button').forEach(b=>b.disabled=true);","const q=s.deck[s.round];el('choices').querySelectorAll('[data-answer]').forEach(b=>{if(q.options[Number(b.dataset.answer)]===(q.mode==='meaning'?q.p.en:q.p.word))b.classList.add('answer-correct')});el('choices').querySelectorAll('button').forEach(b=>b.disabled=true);"],["答え付き・時間なし","10秒の見本・時間なし"],["その後も答えと緑の枠を見ながら練習できます。","その後は見本を隠し、同じ色の選択肢から答えを選びます。不正解ならもう一度挑戦できます。"],["</style>",".option>.answer.answer-correct{background:#d9f5e2;color:#12452a;border-color:#22804a;opacity:1}.option>.answer.answer-wrong{background:#fde8e8;color:#811f28;border-color:#b23f46;opacity:1}.option>.answer.answer-correct.answer-wrong{background:#d9f5e2;color:#12452a;border-color:#22804a}</style>"]];
+          const pending = [], errors = [];
+          for (const path of paths) {
+            try {
+              const bytes = fs.readFileSync(path), src = bytes.toString('utf8');
+              if (!Buffer.from(src).equals(bytes)) throw Error('non-UTF8 data');
+              let out = src;
+              if (src.includes('.option>.answer.answer-correct{')) {
+                for (let i=0; i<rules.length-1; i++) {
+                  const [oldText,newText]=rules[i];
+                  if (src.includes(oldText) || (newText && !src.includes(newText))) throw Error('inconsistent previous fix at rule '+i);
+                }
+                console.log('already fixed: '+path);
+              } else {
+                for (const [oldText,newText] of rules) {
+                  const n=out.split(oldText).length-1;
+                  if(n!==1) throw Error('expected one match, got '+n+' for '+oldText.slice(0,110));
+                  out=out.replace(oldText,newText);
+                }
+                pending.push([path,out]);
+                console.log('ready: '+path);
+              }
+              for(const m of out.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) new vm.Script(m[1],{filename:path});
+              if(out.includes('緑の枠が答えのヒント') || out.includes('答え付き・時間なし')) throw Error('stale hints');
+            } catch(e) {errors.push(path+': '+e.message);}
+          }
+          if(errors.length){console.error(errors.join('\n'));process.exit(1);}
+          for(const [path,out] of pending)fs.writeFileSync(path,out,'utf8');
+          console.log('Verified '+paths.length+' files; changed '+pending.length+'.');
+          
+          NODE
+          git diff --stat
+          git diff --check
+      - name: Commit verified quiz changes on repair branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- salp-fluffy-english-*-v1.0.html
+          if git diff --cached --quiet; then echo "Already repaired"; else git commit -m "Fix remaining Fluffy English quizzes and verify all 38"; git push origin HEAD:fix/fluffy-english-remaining-20261223; fi
