@@ -2429,11 +2429,27 @@ body:has(#salpFinderResults:not([hidden])) .wordHeroWrap,body:has(#salpFinderRes
   const applyLanguage=(lang)=>{
     const current=['ja','vi','en','tl','my','mni'].includes(lang)?lang:'ja';
     document.documentElement.lang=current==='mni'?'mni-Mtei':current;
+    // Index translation targets once instead of scanning the page for every key.
+    const targets=new Map();
+    document.querySelectorAll('[data-i18n],[data-i18n-html]').forEach(el=>{
+      for(const attr of ['data-i18n','data-i18n-html']){
+        const name=el.getAttribute(attr);
+        if(name===null) continue;
+        const key=attr+':'+name;
+        if(!targets.has(key)) targets.set(key,[]);
+        targets.get(key).push(el);
+      }
+    });
     Object.entries(translations).forEach(([name,item])=>{
-      const selector=item.html?'[data-i18n-html="'+name+'"]':'[data-i18n="'+name+'"]';
-      document.querySelectorAll(selector).forEach(el=>{
-        const value=item[current]??item.en??item.ja;
-        if(item.html) el.innerHTML=value; else el.textContent=value;
+      const key=(item.html?'data-i18n-html:':'data-i18n:')+name;
+      const value=item[current]??item.en??item.ja;
+      (targets.get(key)||[]).forEach(el=>{
+        if(!el.isConnected) return;
+        if(item.html){
+          if(el.innerHTML!==value) el.innerHTML=value;
+        }else if(el.textContent!==value){
+          el.textContent=value;
+        }
       });
     });
     const M=META[current]||META.en;
