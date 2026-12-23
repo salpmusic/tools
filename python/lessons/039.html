@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第39回 datetimeモジュール ～日付と時刻を扱おう～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第39回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第39回：datetimeモジュール ～日付と時刻を扱おう～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p>前回は、random モジュールを使って、乱数を作ったり、リストの中から値を選んだりする方法を学びました。</p>
+<p>Pythonには、計算や乱数だけでなく、日付や時刻を扱うための標準モジュールも用意されています。</p>
+<p>今回は、日付と時刻を扱う道具箱である <code>datetime</code> モジュールを使ってみましょう。</p>
+<p>誕生日や記念日を表示したり、旅行の出発時刻を表示したり、何日後が何月何日になるのかを計算したりすることができます。</p>
+<p><strong>目標</strong></p>
+<ul><li>datetime モジュールを使って、日付や時刻を扱えるようになる。</li><li>日付や時刻を好きな形の文字列にして表示できるようになる。</li><li>何日後の日付や、2つの日付の間の日数を計算できるようになる。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>昔のBASICでは、日付や時刻を調べるために、<code>DATE$</code> や <code>TIME$</code> を使ったことがあるかもしれません。</p>
+<p>たとえば、次のような書き方です。</p>
+<pre><code class="lang-text">10 PRINT DATE$
+20 PRINT TIME$</code></pre>
+<p>多くのBASICでは、日付や時刻を文字列として受け取っていました。ただし、BASICの種類によって、書き方や扱い方は異なります。</p>
+<p>Pythonの datetime モジュールでは、日付や時刻を単なる文字列ではなく、日付や時刻を表す専用の値として扱うことができます。</p>
+<p>そのため、何日後の日付を求めたり、2つの日付の間の日数を計算したりすることが簡単にできます。</p>
+<table><tr><th>内容</th><th>BASIC</th><th>Python</th></tr><tr><td>日付を扱う</td><td>DATE$ など</td><td>datetime.date()</td></tr><tr><td>時刻を含む日付を扱う</td><td>DATE$、TIME$ など</td><td>datetime.datetime()</td></tr><tr><td>何日後かを求める</td><td>日付の計算処理を書くなど</td><td>datetime.timedelta()</td></tr><tr><td>表示の形を変える</td><td>文字列の加工など</td><td>strftime()</td></tr></table>
+<p>今回は、実行する日や時刻によって結果が変わらないように、プログラムの中で日付や時刻を決めておきます。</p>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python">import datetime
+
+# 1. 日付を作る
+print("1. 日付を作る")
+
+birthday = datetime.date(2026, 12, 24)
+
+print(birthday)
+print(birthday.year, birthday.month, birthday.day)
+
+# 2. 日付と時刻を作る
+print("2. 日付と時刻を作る")
+
+meeting = datetime.datetime(2026, 12, 24, 10, 30)
+
+print(meeting)
+print(meeting.hour, meeting.minute)
+
+# 3. 表示の形を変える
+print("3. 表示の形を変える")
+
+print(birthday.strftime("%Y年%m月%d日"))
+print(meeting.strftime("%H時%M分"))
+
+# 4. 何日後かを求める
+print("4. 何日後かを求める")
+
+start = datetime.date(2026, 12, 24)
+
+print(start + datetime.timedelta(days=10))
+
+# 5. 日付の差を求める
+print("5. 日付の差を求める")
+
+event = datetime.date(2027, 1, 1)
+difference = event - start
+
+print(f"行事まであと{difference.days}日")</code></pre>
+<a class="run" href="../run.html?py=lessons/039.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/039.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/039.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. 日付を作る
+2026-12-24
+2026 12 24
+2. 日付と時刻を作る
+2026-12-24 10:30:00
+10 30
+3. 表示の形を変える
+2026年12月24日
+10時30分
+4. 何日後かを求める
+2027-01-03
+5. 日付の差を求める
+行事まであと8日</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li><code>import datetime</code> で日付と時刻の道具箱を読み込む</li></ul>
+<p>第37回では math モジュールを、第38回では random モジュールを読み込みました。</p>
+<p>今回も同じように、プログラムの最初に <code>import</code> を書きます。</p>
+<pre><code class="lang-text">import datetime</code></pre>
+<p>これで、datetime モジュールに用意されている機能を使うことができます。</p>
+<ul><li><code>datetime.date()</code> で日付を作る</li></ul>
+<p><code>datetime.date()</code> には、年、月、日の順番で数字を渡します。</p>
+<pre><code class="lang-text">birthday = datetime.date(2026, 12, 24)</code></pre>
+<p>これで、2026年12月24日を表す日付の値が作られます。</p>
+<p>そのまま <code>print()</code> で表示すると、<code>2026-12-24</code> と表示されます。</p>
+<p>また、年、月、日をそれぞれ取り出すこともできます。</p>
+<table><tr><th>書き方</th><th>取り出す内容</th><th>今回の値</th></tr><tr><td>birthday.year</td><td>年</td><td>2026</td></tr><tr><td>birthday.month</td><td>月</td><td>12</td></tr><tr><td>birthday.day</td><td>日</td><td>24</td></tr></table>
+<p><code>.year</code>、<code>.month</code>、<code>.day</code> の後ろには、丸かっこを付けないことに注意しましょう。</p>
+<ul><li><code>datetime.datetime()</code> で日付と時刻を作る</li></ul>
+<p>日付だけでなく、時刻も一緒に扱いたいときは、<code>datetime.datetime()</code> を使います。</p>
+<pre><code class="lang-text">meeting = datetime.datetime(2026, 12, 24, 10, 30)</code></pre>
+<p>年、月、日、時、分の順番で数字を渡しています。</p>
+<p>この場合は、2026年12月24日の午前10時30分を表します。</p>
+<p>秒を指定していないので、秒は0になります。</p>
+<table><tr><th>書き方</th><th>取り出す内容</th><th>今回の値</th></tr><tr><td>meeting.hour</td><td>時</td><td>10</td></tr><tr><td>meeting.minute</td><td>分</td><td>30</td></tr><tr><td>meeting.second</td><td>秒</td><td>0</td></tr></table>
+<p><code>datetime.datetime()</code> は、datetime という名前が2回続くので、少し不思議な書き方に見えるかもしれません。</p>
+<p>最初の datetime は道具箱の名前で、後ろの datetime は日付と時刻を作るための名前です。</p>
+<ul><li><code>strftime()</code> で表示の形を変える</li></ul>
+<p>日付をそのまま表示すると、<code>2026-12-24</code> のような形になります。</p>
+<p>これを「2026年12月24日」のように表示したいときは、<code>strftime()</code> を使います。</p>
+<pre><code class="lang-text">print(birthday.strftime("%Y年%m月%d日"))</code></pre>
+<p><code>strftime()</code> は、指定した形の日付や時刻を文字列として返します。</p>
+<p>よく使う指定方法を覚えておきましょう。</p>
+<table><tr><th>書き方</th><th>内容</th><th>表示例</th></tr><tr><td>%Y</td><td>4けたの年</td><td>2026</td></tr><tr><td>%m</td><td>2けたの月</td><td>12</td></tr><tr><td>%d</td><td>2けたの日</td><td>24</td></tr><tr><td>%H</td><td>2けたの時（24時間表記）</td><td>10</td></tr><tr><td>%M</td><td>2けたの分</td><td>30</td></tr></table>
+<p>月や日、時や分が1けたの場合は、先頭に0が付きます。</p>
+<p>また、月を表す <code>%m</code> は小文字、分を表す <code>%M</code> は大文字です。間違えないようにしましょう。</p>
+<p><code>strftime()</code> を使っても、元の日付や時刻の値が変わるわけではありません。表示などに使うための新しい文字列が作られます。</p>
+<ul><li><code>datetime.timedelta()</code> で何日後かを求める</li></ul>
+<p><code>datetime.timedelta()</code> は、何日間という時間の長さなどを表すために使います。</p>
+<pre><code class="lang-text">datetime.timedelta(days=10)</code></pre>
+<p>これは、10日間という長さを表しています。</p>
+<p>この値を日付に足すと、10日後の日付を求めることができます。</p>
+<pre><code class="lang-text">start + datetime.timedelta(days=10)</code></pre>
+<p>今回の start は2026年12月24日なので、10日後は2027年1月3日になります。</p>
+<p>月や年をまたぐ場合でも、Pythonが正しく日付を計算してくれます。</p>
+<p>また、足し算の代わりに引き算を使えば、何日前の日付かを求めることもできます。</p>
+<ul><li>日付どうしを引き算する</li></ul>
+<p>2つの日付の間に何日あるのかを調べたいときは、日付どうしを引き算します。</p>
+<pre><code class="lang-text">difference = event - start</code></pre>
+<p>日付どうしを引き算すると、その間の長さを表す timedelta の値が得られます。</p>
+<p>そこから <code>.days</code> を使って、日数を整数として取り出すことができます。</p>
+<pre><code class="lang-text">print(difference.days)</code></pre>
+<p>2026年12月24日から2027年1月1日までは、8日間です。</p>
+<p>取り出した日数は整数なので、これまで学んだ計算や if 文などにも使うことができます。</p>
+<ul><li>今日の日付や今の時刻を調べる</li></ul>
+<p>今日の日付を調べたいときは <code>datetime.date.today()</code> を、今の日付と時刻を調べたいときは <code>datetime.datetime.now()</code> を使うことができます。</p>
+<p>ただし、これらは実行する日や時刻によって結果が変わるため、今回は固定の日付と時刻を使っています。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li>2026年12月25日という日付を作り、「2026年12月25日」と表示してみましょう。</li></ol>
+<p>ヒント：<code>datetime.date()</code> と <code>strftime()</code> を使います。</p>
+<ol><li>2026年12月28日の午前9時5分を表す日付と時刻を作り、「09時05分」と表示してみましょう。</li></ol>
+<p>ヒント：<code>datetime.datetime()</code> を使って日付と時刻を作り、<code>strftime("%H時%M分")</code> で表示します。</p>
+<ol><li>2026年12月28日から7日後の日付を求めて表示しましょう。また、求めた日付から元の日付を引いて、何日間あるのかを表示してみましょう。</li></ol>
+<p>ヒント：<code>datetime.timedelta(days=7)</code> を使います。日付どうしを引き算した結果から、<code>.days</code> で日数を取り出すことができます。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python">import datetime
+
+# 1. 記念日を好きな形で表示する
+anniversary = datetime.date(2026, 12, 25)
+
+print(anniversary.strftime("%Y年%m月%d日"))
+
+# 2. 旅行の出発時刻を表示する
+departure = datetime.datetime(2026, 12, 28, 9, 5)
+
+print(departure.strftime("%H時%M分"))
+
+# 3. 7日後の日付と日数を求める
+start = datetime.date(2026, 12, 28)
+end = start + datetime.timedelta(days=7)
+
+print(end)
+print((end - start).days)</code></pre>
+<a class="run" href="../run.html#py=aW1wb3J0IGRhdGV0aW1lCgojIDEuIOiomOW_teaXpeOCkuWlveOBjeOBquW9ouOBp-ihqOekuuOBmeOCiwphbm5pdmVyc2FyeSA9IGRhdGV0aW1lLmRhdGUoMjAyNiwgMTIsIDI1KQoKcHJpbnQoYW5uaXZlcnNhcnkuc3RyZnRpbWUoIiVZ5bm0JW3mnIglZOaXpSIpKQoKIyAyLiDml4XooYzjga7lh7rnmbrmmYLliLvjgpLooajnpLrjgZnjgosKZGVwYXJ0dXJlID0gZGF0ZXRpbWUuZGF0ZXRpbWUoMjAyNiwgMTIsIDI4LCA5LCA1KQoKcHJpbnQoZGVwYXJ0dXJlLnN0cmZ0aW1lKCIlSOaZgiVN5YiGIikpCgojIDMuIDfml6Xlvozjga7ml6Xku5jjgajml6XmlbDjgpLmsYLjgoHjgosKc3RhcnQgPSBkYXRldGltZS5kYXRlKDIwMjYsIDEyLCAyOCkKZW5kID0gc3RhcnQgKyBkYXRldGltZS50aW1lZGVsdGEoZGF5cz03KQoKcHJpbnQoZW5kKQpwcmludCgoZW5kIC0gc3RhcnQpLmRheXMpCg">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=aW1wb3J0IGRhdGV0aW1lCgojIDEuIOiomOW_teaXpeOCkuWlveOBjeOBquW9ouOBp-ihqOekuuOBmeOCiwphbm5pdmVyc2FyeSA9IGRhdGV0aW1lLmRhdGUoMjAyNiwgMTIsIDI1KQoKcHJpbnQoYW5uaXZlcnNhcnkuc3RyZnRpbWUoIiVZ5bm0JW3mnIglZOaXpSIpKQoKIyAyLiDml4XooYzjga7lh7rnmbrmmYLliLvjgpLooajnpLrjgZnjgosKZGVwYXJ0dXJlID0gZGF0ZXRpbWUuZGF0ZXRpbWUoMjAyNiwgMTIsIDI4LCA5LCA1KQoKcHJpbnQoZGVwYXJ0dXJlLnN0cmZ0aW1lKCIlSOaZgiVN5YiGIikpCgojIDMuIDfml6Xlvozjga7ml6Xku5jjgajml6XmlbDjgpLmsYLjgoHjgosKc3RhcnQgPSBkYXRldGltZS5kYXRlKDIwMjYsIDEyLCAyOCkKZW5kID0gc3RhcnQgKyBkYXRldGltZS50aW1lZGVsdGEoZGF5cz03KQoKcHJpbnQoZW5kKQpwcmludCgoZW5kIC0gc3RhcnQpLmRheXMpCg">🐧 PC向け Linux Lite</a>
+<p>実行結果</p>
+<pre><code class="lang-text">2026年12月25日
+09時05分
+2027-01-04
+7</code></pre>
+<p><strong>まとめ</strong></p>
+<p>今回は、datetime モジュールを使って、日付や時刻を扱う方法を学びました。</p>
+<p>日付だけを扱いたいときは <code>datetime.date()</code> を、日付と時刻を一緒に扱いたいときは <code>datetime.datetime()</code> を使いましょう。</p>
+<p>また、<code>strftime()</code> を使うと好きな形の文字列にすることができ、<code>datetime.timedelta()</code> を使うと何日後か、何日前かを計算することができます。2つの日付の間の日数を調べたいときは、日付どうしを引き算して <code>.days</code> で取り出しましょう。</p>
+<p>日付や時刻を扱えるようになると、予定表や日記、記念日までの日数を表示するプログラムなど、身近な生活に役立つプログラムも作れるようになります。</p>
+<p class="panel"><a href="../lessons/038.html">◀ 第38回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
