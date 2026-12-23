@@ -1,0 +1,119 @@
+name: Temporary site quality audit
+on:
+  push:
+    branches: [audit/site-links-20261223]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            *.html
+            *.htm
+            /.github/workflows/site-quality-audit.yml
+      - name: Audit local links, resources, anchors and inline scripts
+        run: |
+          python3 <<'PY'
+          import os, re, json, subprocess
+          from collections import Counter
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin, urlsplit, unquote
+          from pathlib import PurePosixPath
+          
+          BASE='https://salpmusic.github.io/tools/'
+          tracked=set(subprocess.check_output(['git','ls-tree','-r','--name-only','HEAD'],text=True).splitlines())
+          fold={}
+          for f in tracked: fold.setdefault(f.casefold(),[]).append(f)
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True); self.refs=[];self.ids=set();self.scripts=[];self.cur=None;self.base=None
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if a.get('id'):self.ids.add(a['id'])
+                  if tag=='a' and a.get('name'):self.ids.add(a['name'])
+                  if tag=='base' and a.get('href'):self.base=a['href']
+                  for attr in ('href','src','poster'):
+                      if a.get(attr) and tag in ('a','link','img','script','source','audio','video','iframe','track','embed','input','image'):
+                          self.refs.append((tag,attr,a[attr],self.getpos()[0]))
+                  if tag=='script':
+                      t=(a.get('type') or '').lower().strip()
+                      if not a.get('src') and t in ('','text/javascript','application/javascript','module'):
+                          self.cur=(t,self.getpos()[0],[])
+              def handle_data(self,data):
+                  if self.cur is not None:self.cur[2].append(data)
+              def handle_endtag(self,tag):
+                  if tag=='script' and self.cur is not None:
+                      t,line,data=self.cur;self.scripts.append((t,line,''.join(data)));self.cur=None
+          
+          cache={}
+          def parse(path):
+              if path not in cache:
+                  p=Page();p.feed(open(path,encoding='utf-8-sig',errors='replace').read());cache[path]=p
+              return cache[path]
+          
+          def resolve(page,ref,base=None):
+              start=urljoin(BASE,page)
+              if base:start=urljoin(start,base)
+              u=urlsplit(urljoin(start,ref))
+              if u.scheme not in ('http','https') or u.hostname!='salpmusic.github.io' or not (u.path.startswith('/tools/') or u.path=='/tools'):return None
+              path=unquote(u.path).removeprefix('/tools/').lstrip('/') if u.path!='/tools' else ''
+              opts=[path+'index.html'] if not path or path.endswith('/') else [path,path+'/index.html']
+              for q in opts:
+                  if q in tracked:return ('ok',q,unquote(u.fragment))
+              for q in opts:
+                  matches=fold.get(q.casefold(),[])
+                  if len(matches)==1:return ('case',matches[0],unquote(u.fragment))
+              return ('missing',path,unquote(u.fragment))
+          
+          home=parse('index.html')
+          top_links=[r for r in home.refs if r[0]=='a']
+          target_pages={'index.html'}
+          top_issues=[]
+          external=set()
+          for tag,attr,ref,line in top_links:
+              result=resolve('index.html',ref,home.base)
+              if result is None:
+                  if ref.startswith(('http:','https:','//')):external.add(ref)
+                  continue
+              state,target,fragment=result
+              if state!='ok':top_issues.append({'line':line,'ref':ref,'state':state,'target':target})
+              elif target.lower().endswith(('.html','.htm')):target_pages.add(target)
+          print('AUDIT TOP LINKS',len(top_links),'unique internal HTML pages',len(target_pages),'external URLs',len(external))
+          issues=[];scripts=[];stats=Counter()
+          for path in sorted(target_pages):
+              if not os.path.isfile(path):
+                  issues.append({'page':path,'state':'not_checked_out'});continue
+              p=parse(path)
+              for tag,attr,ref,line in p.refs:
+                  result=resolve(path,ref,p.base)
+                  if result is None:continue
+                  state,target,fragment=result;stats['refs']+=1
+                  if state=='ok' and fragment and tag=='a' and target.lower().endswith(('.html','.htm')) and os.path.isfile(target):
+                      if fragment not in parse(target).ids and not fragment.startswith(':~:text='):
+                          state='anchor_unverified'
+                  if state!='ok':
+                      issues.append({'page':path,'line':line,'tag':tag,'attr':attr,'ref':ref,'state':state,'target':target})
+              for kind,line,source in p.scripts:
+                  if source.strip():scripts.append({'page':path,'line':line,'kind':kind,'source':source})
+          print('AUDIT SCANNED',len(target_pages),'pages;',stats['refs'],'same-site references;',len(scripts),'inline JS scripts')
+          print('AUDIT TOP ISSUES',json.dumps(top_issues,ensure_ascii=False))
+          counts=Counter(x['state'] for x in issues);print('AUDIT ISSUE COUNTS',json.dumps(counts))
+          for x in issues[:150]:print('AUDIT ISSUE',json.dumps(x,ensure_ascii=False))
+          if len(issues)>150:print('AUDIT MORE',len(issues)-150)
+          open('/tmp/salp-audit-scripts.json','w',encoding='utf8').write(json.dumps(scripts,ensure_ascii=False))
+          
+          PY
+          node --experimental-vm-modules <<'JS'
+          const fs=require('fs'),vm=require('vm');
+          const scripts=JSON.parse(fs.readFileSync('/tmp/salp-audit-scripts.json','utf8'));
+          let bad=0;
+          for(const x of scripts){try{if(x.kind==='module')new vm.SourceTextModule(x.source,{identifier:x.page+':'+x.line});else new vm.Script(x.source,{filename:x.page+':'+x.line})}catch(e){bad++;console.log('AUDIT JS ERROR '+JSON.stringify({page:x.page,line:x.line,error:e.message}))}}
+          console.log('AUDIT JS SUMMARY '+scripts.length+' checked, '+bad+' syntax errors');
+          
+          JS
