@@ -178,7 +178,10 @@ jobs:
               raw=Path(path).read_bytes()
               text=raw.decode("utf-8")
               end=re.search(r"</head\s*>",text,re.I)
-              assert end,path+" missing head"
+              if not end:
+                  stats["skipped_no_head"]+=1
+                  print("SKIP no explicit head",path,"LFS pointer" if text.startswith("version https://git-lfs.github.com/spec/") else "headless HTML")
+                  continue
               before,rest=text[:end.start()],text[end.start():]
               h=Head(before)
               title=h.title
