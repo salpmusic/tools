@@ -658,8 +658,37 @@ body:has(#salpFinderResults:not([hidden])) .wordHeroWrap,body:has(#salpFinderRes
 </style>
 <link href="./manifest.webmanifest" rel="manifest"/><link href="./icons/icon-192.png" rel="apple-touch-icon"/><meta content="salp Tools" name="application-name"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="salp Tools" name="apple-mobile-web-app-title"/><meta content="yes" name="mobile-web-app-capable"/><link href="./swipe.css?v=2" rel="stylesheet"/>
 <style id="salp-shortcut-links">.salpTopLinks{display:flex;gap:10px;justify-content:center;max-width:1052px;margin:10px auto 4px;padding:0 14px}.salpTopLinks a{flex:1;max-width:250px;text-align:center;text-decoration:none;font-weight:800;font-size:16px;color:#3d2b1f;background:#fff;border:2px solid #f0d9c6;border-radius:14px;padding:11px 8px;box-shadow:0 3px 10px #3d2b1f12}.salpTopLinks a:focus-visible{outline:3px solid #16a34a;outline-offset:2px}@media(max-width:480px){.salpTopLinks a{font-size:14px;padding:10px 5px}}</style>
+<style id="salp-mobile-usability">
+/* Mobile: keep the reading controls available without pinning all six languages. */
+.viewControls{display:contents}
+@media(max-width:760px){
+  .accessBar{display:contents}
+  .accessBar .languageSwitch{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+    padding:calc(env(safe-area-inset-top) + 8px) max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));
+    background:#fffaf3;border-bottom:1px solid #efd9c7;
+  }
+  .accessBar .langButton{width:100%;min-height:46px;white-space:normal;overflow-wrap:anywhere}
+  .viewControls{
+    position:sticky;top:env(safe-area-inset-top);z-index:500;
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:6px;
+    padding:6px max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left));
+    background:#fffaf3;border-bottom:1px solid #efd9c7;
+  }
+  .viewControls button{min-width:0;min-height:46px;padding:8px 5px;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation}
+  html{scroll-padding-top:calc(env(safe-area-inset-top) + 96px)}
+  .card .open{display:flex;align-items:center;justify-content:center;align-self:stretch;min-height:48px;text-align:center;overflow-wrap:anywhere;touch-action:manipulation}
+  .cardTop>div:not(.icon),.sectionHead>div{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:480px){
+  .salpTopLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .salpTopLinks a{display:flex;align-items:center;justify-content:center;min-height:46px;max-width:none;overflow-wrap:anywhere}
+  .salpTopLinks a:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-<body><div class="accessBar"><div aria-label="Language / Ngôn ngữ / Wika / ဘာသာစကား / ꯃꯤꯇꯩꯂꯣꯟ" class="languageSwitch" role="group"><button class="langButton active" id="langJa" lang="ja" type="button">日本語</button><button class="langButton" id="langVi" lang="vi" type="button">Tiếng Việt</button><button class="langButton" id="langEn" lang="en" type="button">English</button><button class="langButton" id="langTl" lang="tl" type="button">Tagalog</button><button class="langButton" id="langMy" lang="my" type="button">မြန်မာ</button><button class="langButton" id="langMni" lang="mni-Mtei" type="button">ꯃꯤꯇꯩꯂꯣꯟ</button></div><button class="active" data-i18n="viewNormal" id="viewNormal" type="button">標準</button><button data-i18n="viewLarge" id="viewLarge" type="button">文字を大きく A+</button><button data-i18n="backTop" id="backTop" type="button">上へ戻る ↑</button></div>
+<body><div class="accessBar"><div aria-label="Language / Ngôn ngữ / Wika / ဘာသာစကား / ꯃꯤꯇꯩꯂꯣꯟ" class="languageSwitch" role="group"><button class="langButton active" id="langJa" lang="ja" type="button">日本語</button><button class="langButton" id="langVi" lang="vi" type="button">Tiếng Việt</button><button class="langButton" id="langEn" lang="en" type="button">English</button><button class="langButton" id="langTl" lang="tl" type="button">Tagalog</button><button class="langButton" id="langMy" lang="my" type="button">မြန်မာ</button><button class="langButton" id="langMni" lang="mni-Mtei" type="button">ꯃꯤꯇꯩꯂꯣꯟ</button></div><div class="viewControls"><button class="active" data-i18n="viewNormal" id="viewNormal" type="button">標準</button><button data-i18n="viewLarge" id="viewLarge" type="button">文字を大きく A+</button><button data-i18n="backTop" id="backTop" type="button">上へ戻る ↑</button></div></div>
 <nav class="salpTopLinks" aria-label="Quick tools"><a href="./mv/">▶ ミュージックビデオを再生</a><a href="./video.html">🎬 Video</a><a href="./salp-novel-editor-v1.0.html">✍️ 小説エディタ</a></nav>
 <a class="skip" data-i18n="skip" href="#main">本文へ移動</a>
 <div class="swipeEntryWrap" hidden><button class="swipeEntry" id="swipeEntryBtn" type="button" aria-haspopup="dialog"><span aria-hidden="true" class="swipeEntryIcon">📱</span><span class="swipeEntryText"><strong class="swipeEntryTitle">スワイプモードへ切り替え</strong><span class="swipeEntrySub">アプリ・ゲーム・ツールをスワイプで次々に切り替え</span></span><span aria-hidden="true" class="swipeEntryArrow">⇆</span></button><p class="swipeEntryNote" id="swipeEntryNote">👆 左右にスワイプでアプリを次々切替</p></div>
