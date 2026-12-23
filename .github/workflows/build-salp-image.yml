@@ -30,6 +30,8 @@ jobs:
           touch .nojekyll
           test -f index.html
           test -f salp-linux/salp-linux.html
+          python3 .github/scripts/generate-sitemap.py
+          test -s sitemap.xml
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
