@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kaggle入門 第1回 Kaggleって何だろう？ | salp Tools</title><meta name="description" content="Kaggleとは？ ブラウザーからPythonやAI開発に使える無料のクラウド計算環境を初心者向けに日本語で解説します。"><link rel="canonical" href="https://salpmusic.github.io/tools/kaggle/lessons/001.html"><link rel="stylesheet" href="../style.css"></head>
+<body><main class="wrap"><nav class="crumb"><a href="../../">salp Tools</a> › <a href="../">Kaggle入門</a> › 第1回</nav>
+<header class="hero"><p class="series">Kaggle入門 · 第1回</p><h1>Kaggleって何だろう？</h1><p>無料のクラウド計算環境で始めるPython・AI開発</p></header>
+<article>
+<p class="intro">高性能なパソコンがなくても、Pythonを動かしたり、AIの開発に挑戦したりできたら便利ですよね。</p>
+<p>今回から、Kaggle（カグル）というオンラインサービスを使って、少しずつ学んでいきましょう。パソコンが苦手な方でも、最初から専門的な知識は必要ありません。</p>
+<div class="goals"><p><strong>今回の目標</strong></p><ul><li>Kaggleがどんなサービスかを知る。</li><li>クラウドでプログラムを実行する仕組みを理解する。</li><li>無料でできることと、利用時の注意点を知る。</li></ul></div>
+<h2>1. Kaggleとは</h2>
+<p>Kaggleは、データ分析や機械学習・AIの学習や実験に使えるオンラインサービスです。データを使ったコンテストも開催されており、世界中の利用者がプログラムやデータ、AIモデルを共有しています。</p>
+<p>コンテストに参加する必要はありません。私たちは、まず自分の学習や開発に使える計算環境として利用してみましょう。</p>
+<h2>2. クラウドでPythonを実行する</h2>
+<p>昔のBASICでは、自分のパソコンにプログラムを入力し、そのパソコンで計算していました。Kaggleの場合は、ブラウザーを通して別の場所にあるコンピューターを利用できます。このような仕組みを<strong>クラウド</strong>と呼びます。</p>
+<div class="diagram" role="img" aria-label="手元のブラウザーからインターネットを通じ、Kaggleの計算環境にコードを送り、結果を受け取る仕組み"><div class="node"><span class="icon" aria-hidden="true">💻</span><b>手元の端末</b><small>ブラウザーでコードを書く<br>実行結果を見る</small></div><span class="arrow" aria-hidden="true">⇄</span><div class="node"><span class="icon" aria-hidden="true">☁️</span><b>Kaggleの計算環境</b><small>Pythonのプログラムを実行<br>データやAIモデルを処理</small></div></div>
+<p>言い換えると、インターネットの向こう側にあるコンピューターを、決められた条件の中で借りて使うイメージです。ただし、自由に使える一般的なリモートデスクトップではなく、主にプログラムの実行・分析・実験に向けた環境です。</p>
+<h2>3. まず覚えたい4つの名前</h2>
+<p>英語の画面でよく見かける名前を、ここで覚えておきましょう。</p>
+<div class="terms"><div class="term"><strong>Notebooks（ノートブック）</strong><p>コードや説明を書き、ブラウザー上で実行する作業場所です。画面ではCodeと表示されることもあります。</p></div><div class="term"><strong>Datasets（データセット）</strong><p>分析に使う表、画像などのデータを探したり、共有したりする場所です。</p></div><div class="term"><strong>Models（モデル）</strong><p>すでに学習されたAIモデルなどを探す場所です。モデルに合う実行環境が必要です。</p></div><div class="term"><strong>Competitions（コンテスト）</strong><p>決められた課題に対し、データ分析やAIの技術を競う場所です。</p></div></div>
+<h2>4. 無料の計算環境とGPU</h2>
+<p>通常のプログラムではCPU（中央処理装置）を使用します。一方、一部の機械学習や生成AIでは、たくさんの計算を並行して行うGPU（画像処理装置）が役立ちます。</p>
+<div class="tableframe"><table><thead><tr><th>種類</th><th>主な使い道</th></tr></thead><tbody><tr><td>CPU</td><td>Pythonの基礎、CSVの読み込み、通常のデータ分析など</td></tr><tr><td>GPU</td><td>対応するライブラリを使った機械学習や画像生成・動画生成など</td></tr></tbody></table></div>
+<p>Kaggleでは、条件を満たせば、無料の利用枠の中でGPU付きの計算環境を使うこともできます。手元の端末に高性能なGPUがなくても、クラウド側のGPUを利用して実験できます。ただし、すべての処理がGPUで速くなるわけではありません。</p>
+<h2>5. Kaggleでできること</h2>
+<ul><li>Pythonの練習や、CSVファイルのデータ分析</li><li>表やグラフを作り、データの特徴を調べる</li><li>機械学習のプログラムを試す</li><li>対応するAIモデルを使った画像生成や動画生成の実験</li><li>作成したプログラムや資料の保存・共有</li></ul>
+<p>salpでも、Kaggleを使った画像生成AIの開発や、Wan2.2というモデルを使った動画生成の実験に取り組んでいます。今後は、この講座でも実践的な使い方を紹介していきます。</p>
+<h2>6. 無料で使うときの注意点</h2>
+<div class="note"><p><strong>無料でも、無制限ではありません。</strong></p><ul><li>GPUの利用枠、1回の実行時間や同時実行などに制限があります。</li><li>混雑などによって、希望する計算環境がすぐに利用できないことがあります。</li><li>GPUの種類や利用可能時間は変わることがあるため、実際の画面の表示を確認しましょう。</li><li>一時領域のファイルが残らない場合があります。必要なコードや結果は、適切な方法で保存・ダウンロードしましょう。</li><li>共有設定と、データ・AIモデルのライセンスを確認し、個人情報や秘密のキーを公開しないようにしましょう。</li></ul></div>
+<p>この講座では、有料の契約を行わず、無料枠の範囲で学ぶことを基本とします。</p>
+<h2>7. 今回のミニ確認</h2>
+<details><summary>Q1. Kaggleで実行するPythonの計算は、必ず手元のPCで行われる？</summary><p>いいえ。KaggleのNotebookを使うと、インターネットの向こう側にある計算環境で実行できます。</p></details>
+<details><summary>Q2. 無料のGPUは無制限に利用できる？</summary><p>いいえ。利用枠や利用条件があり、使える環境は変わることがあります。</p></details>
+<details><summary>Q3. コードを書いて実行する作業場所は何と呼ばれる？</summary><p>Notebook（ノートブック）です。</p></details>
+<h2>まとめ</h2>
+<p>Kaggleは、データ分析や機械学習、AI開発などを学べるオンラインサービスです。Notebookを使うことで、ブラウザーからクラウドの計算環境を利用できます。</p>
+<p>まずは公式サイトを開いて、どのようなサービスなのかを眺めてみましょう。まだアカウントを作ったり、プログラムを実行したりする必要はありません。</p>
+<p><a class="btn" href="https://www.kaggle.com/" target="_blank" rel="noopener noreferrer">Kaggle公式サイトを開く</a></p>
+<div class="takeaway"><p><strong>次回予定：第2回　無料で利用できるコンピューターの性能</strong></p><p>CPUやメモリ、GPU、ストレージについて、一つずつ説明していきます。</p></div>
+<h2>参考資料</h2><p class="sources">Kaggle公式資料を参照して作成（確認日：2026年12月24日）。サービスの仕様は変更されることがあります。</p><ul class="sources"><li><a href="https://www.kaggle.com/docs/notebooks" target="_blank" rel="noopener noreferrer">Kaggle Notebooks（公式ガイド）</a></li><li><a href="https://www.kaggle.com/docs/efficient-gpu-usage" target="_blank" rel="noopener noreferrer">効率的なGPUの利用（公式ガイド）</a></li><li><a href="https://www.kaggle.com/docs/models" target="_blank" rel="noopener noreferrer">Kaggle Models（公式ガイド）</a></li></ul><p class="sources">本講座はsalpによる独立した日本語教材です。</p>
+</article>
+<nav class="nav"><a class="btn secondary" href="../">← レッスン一覧</a><a class="btn secondary" href="../../">salp Tools</a></nav><footer>salp Tools · Kaggle入門</footer></main></body></html>
