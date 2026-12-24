@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第40回 変数の有効範囲（ローカルとグローバル） ～関数の中と外の変数を区別しよう～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第40回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第40回：変数の有効範囲（ローカルとグローバル） ～関数の中と外の変数を区別しよう～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li>変数には、使うことのできる範囲があることを理解する。</li><li>ローカル変数とグローバル変数の違いを知る。</li><li>関数の中と外で、変数の値を受け渡す方法を学ぶ。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>前回は、datetime モジュールを使って、日付や時刻を扱う方法を学びました。</p>
+<p>今回は、第13回から第17回までに学んだ関数の話に戻り、関数の中と外で変数がどのように扱われるのかを見てみましょう。</p>
+<p>昔のBASICでは、GOSUB で呼び出したサブルーチンの中でも、プログラムのほかの部分と同じ変数を使うことがよくありました。</p>
+<p>たとえば、サブルーチンの中で変数 A の値を変えると、サブルーチンから戻ったあとも、その値が変わっていることがありました。</p>
+<p>もちろん、BASICの種類によって変数の扱いは異なります。</p>
+<p>Pythonでは、関数の中で代入して作った変数は、通常、その関数の中だけで使う変数になります。</p>
+<p>このように、変数を使うことのできる範囲を「有効範囲（スコープ）」と呼びます。</p>
+<table><tr><th>変数の種類</th><th>Pythonでの扱い</th></tr><tr><td>ローカル変数</td><td>関数の中だけで使える変数</td></tr><tr><td>グローバル変数</td><td>関数の外で作られ、関数の中からも値を読むことができる変数</td></tr></table>
+<p>関数ごとに変数を分けて扱うことで、同じ名前の変数を使っても、ほかの関数に影響しにくくなります。</p>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python"># 1. ローカル変数
+print("1. ローカル変数")
+
+def show_cat():
+    cat = "たま"
+    print(cat)
+
+show_cat()
+
+# 2. グローバル変数を読む
+print("2. グローバル変数を読む")
+
+name = "みけ"
+
+def show_name():
+    print(name)
+
+show_name()
+
+# 3. 同じ名前の変数
+print("3. 同じ名前の変数")
+
+def another_cat():
+    name = "しろ"
+    print("関数の中:", name)
+
+another_cat()
+print("関数の外:", name)
+
+# 4. global を使う
+print("4. global を使う")
+
+score = 10
+
+def add_score():
+    global score
+    score = score + 5
+
+add_score()
+print(score)
+
+# 5. 引数と戻り値を使う
+print("5. 引数と戻り値を使う")
+
+def add_points(points):
+    return points + 5
+
+score = 10
+score = add_points(score)
+print(score)</code></pre>
+<a class="run" href="../run.html?py=lessons/040.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/040.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/040.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. ローカル変数
+たま
+2. グローバル変数を読む
+みけ
+3. 同じ名前の変数
+関数の中: しろ
+関数の外: みけ
+4. global を使う
+15
+5. 引数と戻り値を使う
+15</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li><strong>ローカル変数</strong></li></ul>
+<p>関数の中で代入して作った変数は、通常、その関数の中だけで使うことができます。</p>
+<p>このような変数を「ローカル変数」と呼びます。</p>
+<p>コードの1番では、cat は show_cat() の中で作ったローカル変数です。</p>
+<p>この例では、関数の外から cat を使おうとすると、NameError というエラーになります。</p>
+<p>また、別々の関数の中で同じ名前のローカル変数を作っても、それぞれ別の変数として扱われます。</p>
+<ul><li><strong>グローバル変数</strong></li></ul>
+<p>今回のコードのように、関数の外で作った変数を「グローバル変数」と呼びます。</p>
+<p>コードの2番では、関数の外で name に「みけ」という文字列を入れています。</p>
+<p>関数の中から、この name の値を読むことができます。</p>
+<p>値を読むだけであれば、特別な書き方は必要ありません。</p>
+<ul><li><strong>関数の中と外で同じ名前を使う</strong></li></ul>
+<p>コードの3番では、関数の外にある name に「みけ」が入っています。</p>
+<p>しかし、another_cat() の中では、同じ名前の name に「しろ」を代入しています。</p>
+<p>このとき、外の name が変わるのではなく、関数の中に別のローカル変数 name が作られます。</p>
+<p>そのため、関数の中では「しろ」、関数の外では「みけ」と表示されます。</p>
+<p>同じ名前でも、別々の変数であることを覚えておきましょう。</p>
+<ul><li><strong>global を使う</strong></li></ul>
+<p>関数の中からグローバル変数そのものに代入して、値を変えたいときは、global を使います。</p>
+<p>書き方は、関数の中に「global 変数名」と書きます。</p>
+<p>コードの4番では、global score と書くことで、関数の外にある score を使うことを指定しています。</p>
+<p>そのため、関数を呼び出したあと、外の score も 10 から 15 に変わっています。</p>
+<ul><li><strong>引数と戻り値を使う</strong></li></ul>
+<p>global を使うと便利な場合もありますが、プログラムが長くなると、どの関数で変数の値が変わったのか分かりにくくなることがあります。</p>
+<p>そこで、第14回で学んだ引数と戻り値を使ってみましょう。</p>
+<p>コードの5番では、score の値を引数として関数に渡し、5を足した結果を return で返しています。</p>
+<p>その結果を、関数の外で score に代入しています。</p>
+<p>この書き方なら、どこで score の値を変えているのかが分かりやすくなります。</p>
+<p>まずは、引数で値を受け取り、結果を return で返す書き方を使う方が安全です。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li>関数の外で name に「みけ」を入れましょう。greet() という関数を作り、その中で name に「くろ」を代入して、「こんにちは、くろ」と表示してください。関数を呼び出したあと、外の name も表示してみましょう。</li></ol>
+<p>ヒント：関数の中と外で、同じ名前の変数を使ってみましょう。</p>
+<ol><li>点数を受け取り、2倍にした値を返す double_score() という関数を作りましょう。最初の点数を20として、関数から返された結果を score に入れ、表示してください。</li></ol>
+<p>ヒント：global は使わず、引数と return を使いましょう。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python"># 1. 関数の中と外の変数
+name = "みけ"
+
+def greet():
+    name = "くろ"
+    print("こんにちは、" + name)
+
+greet()
+print(name)
+
+# 2. 引数と戻り値を使う
+def double_score(points):
+    return points * 2
+
+score = 20
+score = double_score(score)
+print(score)</code></pre>
+<a class="run" href="../run.html#py=IyAxLiDplqLmlbDjga7kuK3jgajlpJbjga7lpInmlbAKbmFtZSA9ICLjgb_jgZEiCgpkZWYgZ3JlZXQoKToKICAgIG5hbWUgPSAi44GP44KNIgogICAgcHJpbnQoIuOBk-OCk-OBq-OBoeOBr-OAgSIgKyBuYW1lKQoKZ3JlZXQoKQpwcmludChuYW1lKQoKIyAyLiDlvJXmlbDjgajmiLvjgorlgKTjgpLkvb_jgYYKZGVmIGRvdWJsZV9zY29yZShwb2ludHMpOgogICAgcmV0dXJuIHBvaW50cyAqIDIKCnNjb3JlID0gMjAKc2NvcmUgPSBkb3VibGVfc2NvcmUoc2NvcmUpCnByaW50KHNjb3JlKQo">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=IyAxLiDplqLmlbDjga7kuK3jgajlpJbjga7lpInmlbAKbmFtZSA9ICLjgb_jgZEiCgpkZWYgZ3JlZXQoKToKICAgIG5hbWUgPSAi44GP44KNIgogICAgcHJpbnQoIuOBk-OCk-OBq-OBoeOBr-OAgSIgKyBuYW1lKQoKZ3JlZXQoKQpwcmludChuYW1lKQoKIyAyLiDlvJXmlbDjgajmiLvjgorlgKTjgpLkvb_jgYYKZGVmIGRvdWJsZV9zY29yZShwb2ludHMpOgogICAgcmV0dXJuIHBvaW50cyAqIDIKCnNjb3JlID0gMjAKc2NvcmUgPSBkb3VibGVfc2NvcmUoc2NvcmUpCnByaW50KHNjb3JlKQo">🐧 PC向け Linux Lite</a>
+<p>実行結果</p>
+<pre><code class="lang-text">こんにちは、くろ
+みけ
+40</code></pre>
+<p><strong>まとめ</strong></p>
+<p>今回は、変数の有効範囲について学びました。</p>
+<p>関数の中で代入して作った変数は、通常、その関数の中だけで使うローカル変数になります。</p>
+<p>関数の外で作ったグローバル変数は、関数の中から値を読むことができます。また、global を使うことで、関数の中からその変数の値を変えることもできます。</p>
+<p>ただし、まずは引数と戻り値を使って、関数の中と外で値を受け渡す方法に慣れておきましょう。</p>
+<p>変数を使うことのできる範囲を意識すると、プログラムが長くなっても、分かりやすく整理して書くことができるようになります。</p>
+<p class="panel"><a href="../lessons/039.html">◀ 第39回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
