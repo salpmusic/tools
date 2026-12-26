@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>年齢・性別ごとの生存確率（70歳〜100歳）｜気になったこと｜salp Tools</title>
+<meta name="description" content="厚生労働省の令和7年簡易生命表から、70歳〜100歳の男女別生存確率と平均余命をグラフ・一覧表で紹介。2026年12月更新。">
+<link rel="canonical" href="https://salpmusic.github.io/tools/curiosity/">
+<meta property="og:title" content="年齢・性別ごとの生存確率（70歳〜100歳）｜salp Tools">
+<meta property="og:description" content="2026年12月更新。公的統計で知る年齢別の生存確率と平均余命。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://salpmusic.github.io/tools/curiosity/">
+<style>
+:root{color-scheme:light;--ink:#3d2b1f;--muted:#725e50;--line:#ead8c6;--male:#176d9b;--female:#ae3761}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#f0f9f9,#fffaf3 36%,#fff0e7);color:var(--ink);font:17px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}a{color:#175e83;text-underline-offset:3px}a:focus-visible{outline:3px solid #78451c;outline-offset:4px}main{max-width:920px;margin:auto;padding:24px 16px 48px}nav{margin:0 0 26px;font-size:15px}.back{display:inline-block;padding:10px 15px;border:1px solid var(--line);background:#fff;border-radius:12px;text-decoration:none;font-weight:700}.category{font-weight:800;color:#89552f;margin:0 0 8px;font-size:20px}.updated{font-size:15px;color:var(--muted);margin:8px 0 20px}h1{font-size:clamp(27px,5vw,43px);line-height:1.3;margin:0;letter-spacing:-.025em}h2{font-size:clamp(22px,4vw,28px);line-height:1.4;margin:0 0 14px}p{margin:0 0 16px}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px);box-shadow:0 8px 24px #7856380e;margin:22px 0}.intro{padding:0 2px;color:var(--muted)}.statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stat{padding:14px;border-radius:12px;background:#fff8f0;border:1px solid var(--line)}.stat b{display:block;font-size:19px}.stat span{display:block;font-size:clamp(17px,3vw,23px);font-weight:800}.male{color:var(--male)}.female{color:var(--female)}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;font-weight:700}.legend span:before{content:"";display:inline-block;width:22px;height:4px;border-radius:6px;background:currentColor;vertical-align:middle;margin-right:6px}.legend .half{color:#8b7566}.legend .half:before{height:0;border-top:3px dashed currentColor;background:none}figure{margin:8px 0}svg{display:block;width:100%;max-width:690px;height:auto;margin:12px auto}svg text{fill:#59473a;font-size:11px;font-family:inherit}figcaption,.small{color:var(--muted);font-size:14px}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;max-width:100%}table{width:100%;min-width:570px;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;text-align:right}th,td{padding:9px 12px;border-bottom:1px solid #eee3d8;white-space:nowrap}thead th{background:#f9ede0;font-weight:800;vertical-align:bottom}th:first-child{text-align:left;position:sticky;left:0;background:#fff;box-shadow:1px 0 #eee3d8}thead th:first-child{background:#f9ede0}tr.milestone th,tr.milestone td{background:#fff8ef;font-weight:800}tr:last-child>*{border-bottom:0}.tip{border-left:4px solid #bf8959;background:#fff5e7;padding:14px 16px;border-radius:8px;margin:14px 0}.tip p:last-child{margin:0}footer{text-align:center;padding:24px 12px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}@media(max-width:600px){.statgrid{grid-template-columns:1fr}.stat{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center}.stat b{font-size:16px}.stat span{font-size:16px}th,td{padding:9px}main{padding:18px 12px 36px}}@media print{body{background:white}nav,footer{display:none}.panel{box-shadow:none}.table-wrap{overflow:visible}table{min-width:0}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="ナビゲーション"><a class="back" href="../#curiosity">← salp Tools トップへ</a></nav>
+<header>
+<p class="category">🔎 気になったこと</p>
+<h1>年齢・性別ごとの生存確率<br>（70歳〜100歳）</h1>
+<p class="updated"><time datetime="2026-12">2026年12月更新</time>　｜　日本の公的統計</p>
+<p class="intro">70歳、80歳、90歳、そして100歳。どのくらいの人がその年齢まで生きるのでしょうか。厚生労働省の「令和7（2025）年簡易生命表」をもとに、男女別の生存確率と平均余命をまとめました。</p>
+</header>
+<section class="panel" aria-labelledby="overview">
+<h2 id="overview">主な年齢まで生存する割合</h2>
+<div class="statgrid">
+<div class="stat"><b>80歳</b><span class="male">男性 63.7%</span><span class="female">女性 81.5%</span></div><div class="stat"><b>90歳</b><span class="male">男性 26.7%</span><span class="female">女性 50.8%</span></div><div class="stat"><b>100歳</b><span class="male">男性 1.8%</span><span class="female">女性 7.2%</span></div>
+</div>
+<p class="small" style="margin:14px 0 0">出生時を100%とした、生命表上の割合です。</p>
+</section>
+<section class="panel" aria-labelledby="graph">
+<h2 id="graph">生存確率の推移</h2>
+<div class="legend"><span class="male">男性</span><span class="female">女性</span><span class="half">50%ライン</span></div>
+<figure>
+<svg viewBox="0 0 376 270" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">70歳から100歳の男女別生存確率</title><desc id="chart-desc">男女とも年齢とともに減少し、各年齢で女性が男性を上回る。詳細値は下の表に掲載。</desc>
+<line x1="52" x2="352" y1="226" y2="226" stroke="#e7d8ca" /><text x="44" y="230" text-anchor="end">0%</text><line x1="52" x2="352" y1="173.5" y2="173.5" stroke="#e7d8ca" /><text x="44" y="177.5" text-anchor="end">25%</text><line x1="52" x2="352" y1="121" y2="121" stroke="#8b7566" stroke-dasharray="5 4"/><text x="44" y="125" text-anchor="end">50%</text><line x1="52" x2="352" y1="68.5" y2="68.5" stroke="#e7d8ca" /><text x="44" y="72.5" text-anchor="end">75%</text><line x1="52" x2="352" y1="16" y2="16" stroke="#e7d8ca" /><text x="44" y="20" text-anchor="end">100%</text><text x="52" y="247" text-anchor="middle">70</text><text x="102" y="247" text-anchor="middle">75</text><text x="152" y="247" text-anchor="middle">80</text><text x="202" y="247" text-anchor="middle">85</text><text x="252" y="247" text-anchor="middle">90</text><text x="302" y="247" text-anchor="middle">95</text><text x="352" y="247" text-anchor="middle">100</text>
+<polyline fill="none" stroke="#176d9b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="52,48.65 62,51.59 72,54.83 82,58.37 92,62.23 102,66.42 112,70.94 122,75.78 132,80.93 142,86.43 152,92.33 162,98.67 172,105.45 182,112.59 192,120.02 202,127.73 212,135.76 222,144.09 232,152.67 242,161.34 252,169.92 262,178.23 272,185.94 282,193.06 292,199.51 302,205.22 312,210.15 322,214.30 332,217.67 342,220.30 352,222.28"/>
+<polyline fill="none" stroke="#ae3761" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="52,32.63 62,33.98 72,35.46 82,37.09 92,38.89 102,40.89 112,43.12 122,45.60 132,48.35 142,51.41 152,54.82 162,58.65 172,62.94 182,67.76 192,73.13 202,79.10 212,85.75 222,93.10 232,101.17 242,109.91 252,119.28 262,129.22 272,139.58 282,150.14 292,160.61 302,170.66 312,180.29 322,189.29 332,197.49 342,204.73 352,210.85"/>
+<circle cx="52" cy="48.65" r="2.7" fill="#176d9b"/><circle cx="52" cy="32.63" r="2.7" fill="#ae3761"/><circle cx="102" cy="66.42" r="2.7" fill="#176d9b"/><circle cx="102" cy="40.89" r="2.7" fill="#ae3761"/><circle cx="152" cy="92.33" r="2.7" fill="#176d9b"/><circle cx="152" cy="54.82" r="2.7" fill="#ae3761"/><circle cx="202" cy="127.73" r="2.7" fill="#176d9b"/><circle cx="202" cy="79.10" r="2.7" fill="#ae3761"/><circle cx="252" cy="169.92" r="2.7" fill="#176d9b"/><circle cx="252" cy="119.28" r="2.7" fill="#ae3761"/><circle cx="302" cy="205.22" r="2.7" fill="#176d9b"/><circle cx="302" cy="170.66" r="2.7" fill="#ae3761"/><circle cx="352" cy="222.28" r="2.7" fill="#176d9b"/><circle cx="352" cy="210.85" r="2.7" fill="#ae3761"/>
+<text x="202" y="265" text-anchor="middle">年齢（歳）</text>
+</svg>
+<figcaption>2025年の死亡状況が将来も続くと仮定した生命表の値です。</figcaption>
+</figure>
+<p>出生者の半数が生存するとされる「寿命中位数」は、男性84.13年、女性90.17年です。70〜100歳の範囲では、生存割合の男女差は88〜89歳頃に約24.5ポイントとなります。</p>
+</section>
+<section class="panel" aria-labelledby="details">
+<h2 id="details">1歳ごとの生存確率・平均余命</h2>
+<p class="small" id="table-note">スマートフォンでは表を横にスクロールできます。男女差は女性から男性を引いた値（パーセントポイント）です。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="年齢別生存確率・平均余命の表" aria-describedby="table-note">
+<table><thead><tr><th scope="col">年齢</th><th scope="col" class="male">男性<br>生存確率</th><th scope="col">男性<br>平均余命</th><th scope="col" class="female">女性<br>生存確率</th><th scope="col">女性<br>平均余命</th><th scope="col">男女差<br>(pt)</th></tr></thead><tbody>
+<tr class="milestone"><th scope="row">70歳</th><td class="male">84.5%</td><td>15.78年</td><td class="female">92.1%</td><td>20.10年</td><td>+7.6</td></tr>
+<tr><th scope="row">71歳</th><td class="male">83.1%</td><td>15.04年</td><td class="female">91.4%</td><td>19.24年</td><td>+8.4</td></tr>
+<tr><th scope="row">72歳</th><td class="male">81.5%</td><td>14.31年</td><td class="female">90.7%</td><td>18.39年</td><td>+9.2</td></tr>
+<tr><th scope="row">73歳</th><td class="male">79.8%</td><td>13.60年</td><td class="female">90.0%</td><td>17.54年</td><td>+10.1</td></tr>
+<tr><th scope="row">74歳</th><td class="male">78.0%</td><td>12.91年</td><td class="female">89.1%</td><td>16.70年</td><td>+11.1</td></tr>
+<tr class="milestone"><th scope="row">75歳</th><td class="male">76.0%</td><td>12.24年</td><td class="female">88.1%</td><td>15.88年</td><td>+12.2</td></tr>
+<tr><th scope="row">76歳</th><td class="male">73.8%</td><td>11.58年</td><td class="female">87.1%</td><td>15.07年</td><td>+13.3</td></tr>
+<tr><th scope="row">77歳</th><td class="male">71.5%</td><td>10.94年</td><td class="female">85.9%</td><td>14.27年</td><td>+14.4</td></tr>
+<tr><th scope="row">78歳</th><td class="male">69.1%</td><td>10.31年</td><td class="female">84.6%</td><td>13.48年</td><td>+15.5</td></tr>
+<tr><th scope="row">79歳</th><td class="male">66.5%</td><td>9.69年</td><td class="female">83.1%</td><td>12.71年</td><td>+16.7</td></tr>
+<tr class="milestone"><th scope="row">80歳</th><td class="male">63.7%</td><td>9.10年</td><td class="female">81.5%</td><td>11.95年</td><td>+17.9</td></tr>
+<tr><th scope="row">81歳</th><td class="male">60.6%</td><td>8.53年</td><td class="female">79.7%</td><td>11.21年</td><td>+19.1</td></tr>
+<tr><th scope="row">82歳</th><td class="male">57.4%</td><td>7.98年</td><td class="female">77.6%</td><td>10.49年</td><td>+20.2</td></tr>
+<tr><th scope="row">83歳</th><td class="male">54.0%</td><td>7.45年</td><td class="female">75.4%</td><td>9.80年</td><td>+21.3</td></tr>
+<tr><th scope="row">84歳</th><td class="male">50.5%</td><td>6.94年</td><td class="female">72.8%</td><td>9.12年</td><td>+22.3</td></tr>
+<tr class="milestone"><th scope="row">85歳</th><td class="male">46.8%</td><td>6.44年</td><td class="female">70.0%</td><td>8.47年</td><td>+23.2</td></tr>
+<tr><th scope="row">86歳</th><td class="male">43.0%</td><td>5.97年</td><td class="female">66.8%</td><td>7.85年</td><td>+23.8</td></tr>
+<tr><th scope="row">87歳</th><td class="male">39.0%</td><td>5.53年</td><td class="female">63.3%</td><td>7.26年</td><td>+24.3</td></tr>
+<tr><th scope="row">88歳</th><td class="male">34.9%</td><td>5.11年</td><td class="female">59.4%</td><td>6.69年</td><td>+24.5</td></tr>
+<tr><th scope="row">89歳</th><td class="male">30.8%</td><td>4.73年</td><td class="female">55.3%</td><td>6.16年</td><td>+24.5</td></tr>
+<tr class="milestone"><th scope="row">90歳</th><td class="male">26.7%</td><td>4.38年</td><td class="female">50.8%</td><td>5.66年</td><td>+24.1</td></tr>
+<tr><th scope="row">91歳</th><td class="male">22.7%</td><td>4.06年</td><td class="female">46.1%</td><td>5.18年</td><td>+23.3</td></tr>
+<tr><th scope="row">92歳</th><td class="male">19.1%</td><td>3.74年</td><td class="female">41.2%</td><td>4.75年</td><td>+22.1</td></tr>
+<tr><th scope="row">93歳</th><td class="male">15.7%</td><td>3.45年</td><td class="female">36.1%</td><td>4.34年</td><td>+20.4</td></tr>
+<tr><th scope="row">94歳</th><td class="male">12.6%</td><td>3.16年</td><td class="female">31.1%</td><td>3.95年</td><td>+18.5</td></tr>
+<tr class="milestone"><th scope="row">95歳</th><td class="male">9.9%</td><td>2.90年</td><td class="female">26.4%</td><td>3.58年</td><td>+16.5</td></tr>
+<tr><th scope="row">96歳</th><td class="male">7.5%</td><td>2.65年</td><td class="female">21.8%</td><td>3.23年</td><td>+14.2</td></tr>
+<tr><th scope="row">97歳</th><td class="male">5.6%</td><td>2.42年</td><td class="female">17.5%</td><td>2.90年</td><td>+11.9</td></tr>
+<tr><th scope="row">98歳</th><td class="male">4.0%</td><td>2.20年</td><td class="female">13.6%</td><td>2.59年</td><td>+9.6</td></tr>
+<tr><th scope="row">99歳</th><td class="male">2.7%</td><td>2.00年</td><td class="female">10.1%</td><td>2.31年</td><td>+7.4</td></tr>
+<tr class="milestone"><th scope="row">100歳</th><td class="male">1.8%</td><td>1.81年</td><td class="female">7.2%</td><td>2.05年</td><td>+5.4</td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="panel">
+<h2>生存確率と平均余命の違い</h2>
+<p><strong>生存確率：</strong>出生時の10万人が各年齢まで生存すると期待される割合です。</p>
+<p><strong>平均余命：</strong>すでにその年齢に達した人が、平均してあと何年生きられるかを表します。</p>
+<div class="tip"><p><strong>例えば、すでに70歳の男性が90歳まで生きる割合は？</strong></p><p>生命表上では、90歳の生存数26,705人を70歳の生存数84,453人で割るので、約31.6%です。出生時を基準にした26.7%とは異なります。</p></div>
+<p class="small">これらは日本の人口全体の統計に基づく推計であり、個人の寿命や将来の生存を予言するものではありません。</p>
+</section>
+<section class="panel">
+<h2>出典・計算方法</h2>
+<p><a href="https://www.mhlw.go.jp/toukei/saikin/hw/life/life25/index.html">厚生労働省「令和7（2025）年簡易生命表の概況」</a>（2026年7月24日公表）</p>
+<p><a href="https://www.mhlw.go.jp/content/12602000/001749652.pdf">生命表の原資料（PDF）</a>の生存数と平均余命を参照しました。生存確率は「生存数 ÷ 100,000 × 100」で計算し、小数第1位まで表示。男女差は丸める前の生存数から計算しています。</p>
+<p class="small">資料作成：salp（Geminiで作成した資料をもとに、公式統計で確認・Web用に再構成）</p>
+</section>
+<a class="back" href="../#curiosity">← 気になったことへ戻る</a>
+</main>
+<footer>© salp Tools</footer>
+<script data-goatcounter="https://salpmusic.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
