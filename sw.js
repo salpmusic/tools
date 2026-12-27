@@ -1,5 +1,5 @@
-/* salp Tools Service Worker v2.7.3 — S26 Edition */
-const CACHE_NAME = 'salp-tools-v2.7.3-s26';
+/* salp Tools Service Worker v2.7.4 — S26 Edition */
+const CACHE_NAME = 'salp-tools-v2.7.4-s26';
 
 // 実在する主要ファイルだけを対象にする。
 // 1つ欠けてもService Worker全体が失敗しないよう個別に保存する。
@@ -51,6 +51,9 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // メディアの Range リクエストはキャッシュせず、ブラウザのネイティブ再生に任せる。
+  if (request.headers.has('range') || request.destination === 'video' || request.destination === 'audio' || /\.(mp4|m4a|webm|mp3)$/i.test(url.pathname)) return;
 
   // HTML・画面遷移・manifestはネット優先。
   // 更新版を最優先し、オフライン時だけキャッシュへ戻る。
