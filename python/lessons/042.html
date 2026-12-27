@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第42回 クラスの基本（class・インスタンス） ～データと処理をまとめる「設計図」を知ろう～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第42回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第42回：クラスの基本（class・インスタンス） ～データと処理をまとめる「設計図」を知ろう～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li>クラス（class）とインスタンスの基本的な考え方を理解する。</li><li>インスタンスを作り、属性に値を入れたり、取り出したりできるようになる。</li><li>同じクラスから作った複数のインスタンスを、それぞれ独立したデータとして扱えるようになる。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>前回は、lambda と sorted() の key= を組み合わせて、並べ替えの基準を指定する方法を学びました。</p>
+<p>今回は、Pythonの「クラス」という新しい書き方を学びます。</p>
+<p>昔のBASICでは、ねこの名前や年齢などのデータを扱うとき、それぞれの変数や配列に値を入れていました。</p>
+<p>たとえば、2匹のねこの名前と年齢を扱う場合、次のような書き方が考えられます。</p>
+<pre><code class="lang-text">DIM N$(2), A(2)
+N$(1) = "たま"
+A(1) = 3
+N$(2) = "みけ"
+A(2) = 5</code></pre>
+<p>名前と年齢を別々の配列に入れ、同じ番号で対応させています。</p>
+<p>Pythonでも、これまで学んだリストや辞書を使って、このようなデータを扱うことができます。</p>
+<p>さらにPythonには、関係のあるデータと処理をひとまとめにして扱うための「クラス」という仕組みがあります。</p>
+<p>昔のBASICには、クラスにあたる機能はふつうありませんでした。ただし、BASICの種類によっては、クラスを使えるものもあります。</p>
+<p>クラスは、ものを作るための「設計図」のようなものです。</p>
+<p>たとえば、ねこのクラスを作っておけば、そのクラスから「たま」や「みけ」といった、それぞれ別のねこのデータを作ることができます。</p>
+<p>この設計図から作った実体のことを「インスタンス」と呼びます。</p>
+<table><tr><th>内容</th><th>BASIC</th><th>Python</th></tr><tr><td>複数のデータを扱う</td><td>変数や配列</td><td>リストや辞書、クラスなど</td></tr><tr><td>設計図を作る</td><td>昔のBASICには通常ない</td><td>class</td></tr><tr><td>設計図から実体を作る</td><td>昔のBASICには通常ない</td><td>クラス名()</td></tr><tr><td>実体が持つデータを扱う</td><td>変数名や配列の番号など</td><td>インスタンス名.属性名</td></tr></table>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python"># ねこのクラスを作る
+class Cat:
+    pass
+
+
+# 1. インスタンスを作る
+print("1. インスタンスを作る")
+
+tama = Cat()
+mike = Cat()
+
+# 2つは同じインスタンスか
+print(tama is mike)
+
+# 2. 属性を持たせる
+print("2. 属性を持たせる")
+
+tama.name = "たま"
+tama.age = 3
+
+mike.name = "みけ"
+mike.age = 5
+
+print(tama.name, tama.age)
+print(mike.name, mike.age)
+
+# 3. 属性を変更する
+print("3. 属性を変更する")
+
+tama.age = 4
+
+print(tama.name, tama.age)
+print(mike.name, mike.age)
+
+# 4. 関数とリストを使う
+print("4. 関数とリストを使う")
+
+
+def show_cat(cat):
+    print(f"{cat.name}は{cat.age}歳です。")
+
+
+cats = [tama, mike]
+
+for cat in cats:
+    show_cat(cat)</code></pre>
+<a class="run" href="../run.html?py=lessons/042.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/042.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/042.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. インスタンスを作る
+False
+2. 属性を持たせる
+たま 3
+みけ 5
+3. 属性を変更する
+たま 4
+みけ 5
+4. 関数とリストを使う
+たまは4歳です。
+みけは5歳です。</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li>クラスを作るには、<code>class</code> を使います。</li></ul>
+<pre><code class="lang-text">class Cat:
+    pass</code></pre>
+<p>  この例では、<code>Cat</code> という名前のクラスを作っています。</p>
+<p>  クラス名は、ふつう大文字で始めます。</p>
+<p>  <code>pass</code> は「何もしない」という意味です。今回は、クラスの中にまだ処理を書かないため、<code>pass</code> を書いています。</p>
+<ul><li>クラス名に <code>()</code> を付けると、そのクラスからインスタンスを作ることができます。</li></ul>
+<pre><code class="lang-text">tama = Cat()
+mike = Cat()</code></pre>
+<p>  <code>Cat</code> が設計図で、<code>tama</code> と <code>mike</code> が、その設計図から作ったインスタンスを指す変数です。</p>
+<p>  同じ設計図から作っても、それぞれは別のインスタンスです。</p>
+<p>  <code>is</code> を使うと、2つが同じ実体を指しているかどうかを調べることができます。</p>
+<p>  今回の <code>tama is mike</code> の結果は <code>False</code> になります。</p>
+<ul><li>インスタンスが持っているデータのことを「属性」と呼びます。</li></ul>
+<pre><code class="lang-text">tama.name = "たま"
+tama.age = 3</code></pre>
+<p>  インスタンス名のあとにピリオド（<code>.</code>）を書き、そのあとに属性名を書きます。</p>
+<p>  この例では、<code>name</code> に名前を、<code>age</code> に年齢を入れています。</p>
+<p>  属性の値を取り出すときも、同じように書きます。</p>
+<pre><code class="lang-text">print(tama.name)
+print(tama.age)</code></pre>
+<p>  まだ持たせていない属性を取り出そうとすると、<code>AttributeError</code> というエラーになります。</p>
+<ul><li>同じクラスから作ったインスタンスでも、それぞれ別々の属性を持たせることができます。</li></ul>
+<pre><code class="lang-text">tama.age = 4</code></pre>
+<p>  このように「たま」の年齢を変更しても、「みけ」の年齢は5歳のままです。</p>
+<p>  今回のように、それぞれのインスタンスに持たせた名前や年齢は、互いに独立しています。</p>
+<ul><li>インスタンスも、数値や文字列と同じように、関数の引数として渡すことができます。</li></ul>
+<pre><code class="lang-text">def show_cat(cat):
+    print(f"{cat.name}は{cat.age}歳です。")
+
+show_cat(tama)
+show_cat(mike)</code></pre>
+<p>  同じ関数を使って、それぞれのねこの名前と年齢を表示することができます。</p>
+<ul><li>インスタンスをリストに入れることもできます。</li></ul>
+<pre><code class="lang-text">cats = [tama, mike]
+
+for cat in cats:
+    show_cat(cat)</code></pre>
+<p>  これまで学んだリストや for 文の書き方を、そのまま使うことができます。</p>
+<p>  クラスを使うことで、名前と年齢をひとまとまりのデータとして扱いやすくなります。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li><code>Book</code> という名前のクラスを作り、2冊の本を表すインスタンス <code>book1</code> と <code>book2</code> を作ってみましょう。</li></ol>
+<p>   それぞれに、タイトル（<code>title</code>）と値段（<code>price</code>）を持たせてください。</p>
+<p>   1冊目は「星の話」で800円、2冊目は「花の話」で1200円とします。</p>
+<p>   ヒント：クラスの中には <code>pass</code> と書き、<code>Book()</code> でインスタンスを作ります。</p>
+<ol><li>1冊目の本の値段を900円に変更してみましょう。</li></ol>
+<p>   ヒント：<code>book1.price</code> に新しい値を代入します。</p>
+<ol><li>2冊の本をリストに入れ、for 文を使って、それぞれのタイトルと値段を表示してみましょう。</li></ol>
+<p>   2冊目の本の値段が変わっていないことも確かめてください。</p>
+<p>   ヒント：<code>books = [book1, book2]</code> と書くと、2冊の本をリストにまとめることができます。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python"># 1. 本のクラスとインスタンスを作る
+class Book:
+    pass
+
+
+book1 = Book()
+book1.title = "星の話"
+book1.price = 800
+
+book2 = Book()
+book2.title = "花の話"
+book2.price = 1200
+
+# 2. 1冊目の本の値段を変更する
+book1.price = 900
+
+# 3. リストに入れて順番に表示する
+books = [book1, book2]
+
+for book in books:
+    print(f"{book.title}：{book.price}円")</code></pre>
+<a class="run" href="../run.html#py=IyAxLiDmnKzjga7jgq_jg6njgrnjgajjgqTjg7Pjgrnjgr_jg7PjgrnjgpLkvZzjgosKY2xhc3MgQm9vazoKICAgIHBhc3MKCgpib29rMSA9IEJvb2soKQpib29rMS50aXRsZSA9ICLmmJ_jga7oqbEiCmJvb2sxLnByaWNlID0gODAwCgpib29rMiA9IEJvb2soKQpib29rMi50aXRsZSA9ICLoirHjga7oqbEiCmJvb2syLnByaWNlID0gMTIwMAoKIyAyLiAx5YaK55uu44Gu5pys44Gu5YCk5q6144KS5aSJ5pu044GZ44KLCmJvb2sxLnByaWNlID0gOTAwCgojIDMuIOODquOCueODiOOBq-WFpeOCjOOBpumghueVquOBq-ihqOekuuOBmeOCiwpib29rcyA9IFtib29rMSwgYm9vazJdCgpmb3IgYm9vayBpbiBib29rczoKICAgIHByaW50KGYie2Jvb2sudGl0bGV977yae2Jvb2sucHJpY2V95YaGIikK">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=IyAxLiDmnKzjga7jgq_jg6njgrnjgajjgqTjg7Pjgrnjgr_jg7PjgrnjgpLkvZzjgosKY2xhc3MgQm9vazoKICAgIHBhc3MKCgpib29rMSA9IEJvb2soKQpib29rMS50aXRsZSA9ICLmmJ_jga7oqbEiCmJvb2sxLnByaWNlID0gODAwCgpib29rMiA9IEJvb2soKQpib29rMi50aXRsZSA9ICLoirHjga7oqbEiCmJvb2syLnByaWNlID0gMTIwMAoKIyAyLiAx5YaK55uu44Gu5pys44Gu5YCk5q6144KS5aSJ5pu044GZ44KLCmJvb2sxLnByaWNlID0gOTAwCgojIDMuIOODquOCueODiOOBq-WFpeOCjOOBpumghueVquOBq-ihqOekuuOBmeOCiwpib29rcyA9IFtib29rMSwgYm9vazJdCgpmb3IgYm9vayBpbiBib29rczoKICAgIHByaW50KGYie2Jvb2sudGl0bGV977yae2Jvb2sucHJpY2V95YaGIikK">🐧 PC向け Linux Lite</a>
+<p>実行結果</p>
+<pre><code class="lang-text">星の話：900円
+花の話：1200円</code></pre>
+<p><strong>まとめ</strong></p>
+<p>今回は、class を使ってクラスを作り、そのクラスからインスタンスを作る方法を学びました。</p>
+<p>クラスは「設計図」、インスタンスは「設計図から作った実体」、属性は「インスタンスが持っているデータ」と考えると分かりやすくなります。</p>
+<p>同じクラスから複数のインスタンスを作り、それぞれに別々の属性を持たせることができます。</p>
+<p>また、インスタンスも、これまで学んだ関数やリスト、for 文と組み合わせて使うことができます。</p>
+<p>クラスという仕組みを使うことで、関係のあるデータや処理をまとめ、プログラムを分かりやすく整理できるようになります。</p>
+<p class="panel"><a href="../lessons/041.html">◀ 第41回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
