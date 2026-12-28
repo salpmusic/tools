@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第43回 __init__とメソッド ～インスタンスを作るときに初期値を設定しよう～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第43回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第43回：__init__とメソッド ～インスタンスを作るときに初期値を設定しよう～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li><code>__init__</code> を使って、インスタンスを作るときに初期値を設定できるようになる。</li><li><code>self</code> の意味を理解し、インスタンス自身の属性を扱えるようになる。</li><li>クラスの中にメソッドを定義し、属性の表示や変更ができるようになる。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>前回は、class を使ってクラスを作り、そのクラスからインスタンスを作る方法を学びました。</p>
+<p>ねこの名前や年齢を扱う例では、インスタンスを作ってから、それぞれの属性に値を入れていました。</p>
+<pre><code class="lang-text">tama = Cat()
+tama.name = "たま"
+tama.age = 3</code></pre>
+<p>このように、インスタンスを作ったあとから属性に値を入れることもできますが、インスタンスを作るときに、名前や年齢をまとめて設定できたら便利ですね。</p>
+<p>今回は、そのための <code>__init__</code> という書き方と、クラスの中に処理をまとめる「メソッド」について学びます。</p>
+<p>昔のBASICでは、プログラムの最初に変数へ初期値を入れ、必要な処理を GOSUB で呼び出し、RETURN で戻るという書き方がよく使われていました。</p>
+<p>たとえば、次のような書き方です。</p>
+<pre><code class="lang-text">10 N$ = "たま"
+20 A = 3
+30 GOSUB 100
+40 END
+100 PRINT N$; "は"; A; "歳です。"
+110 RETURN</code></pre>
+<p>最初に名前と年齢を変数に入れ、その値を使う処理をサブルーチンにまとめています。</p>
+<p>Pythonでは、<code>__init__</code> を使ってインスタンスごとに最初の値を設定することができます。</p>
+<p>さらに、そのデータを使う処理をメソッドとして、同じクラスの中にまとめることができます。</p>
+<p>BASICの種類によって使える機能は異なりますが、データを準備してから処理を行うという考え方は、Pythonでも同じです。</p>
+<table><tr><th>内容</th><th>BASIC</th><th>Python</th></tr><tr><td>初期値を設定する</td><td>変数に値を代入する</td><td><code>__init__</code> で属性に値を入れる</td></tr><tr><td>処理をまとめる</td><td>サブルーチンなど</td><td>クラスの中のメソッド</td></tr><tr><td>処理を呼び出す</td><td>GOSUB</td><td>インスタンス名.メソッド名()</td></tr><tr><td>データを変更する</td><td>変数に新しい値を代入する</td><td>属性に新しい値を代入する</td></tr></table>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python"># ねこのクラスを作る
+class Cat:
+    # 名前と年齢の初期値を設定する
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    # 名前と年齢を表示する
+    def show(self):
+        print(f"{self.name}は{self.age}歳です。")
+
+    # 受け取った言葉を表示する
+    def greet(self, message):
+        print(f"{self.name}：{message}")
+
+    # 年齢を1つ増やす
+    def birthday(self):
+        self.age += 1
+
+
+# 1. 初期値を設定する
+print("1. 初期値を設定する")
+
+tama = Cat("たま", 3)
+mike = Cat("みけ", 5)
+
+print(tama.name, tama.age)
+print(mike.name, mike.age)
+
+# 2. メソッドを呼び出す
+print("2. メソッドを呼び出す")
+
+tama.show()
+mike.show()
+
+# 3. メソッドに値を渡す
+print("3. メソッドに値を渡す")
+
+tama.greet("こんにちは")
+mike.greet("おはよう")
+
+# 4. メソッドで属性を変更する
+print("4. メソッドで属性を変更する")
+
+tama.birthday()
+
+tama.show()
+mike.show()</code></pre>
+<a class="run" href="../run.html?py=lessons/043.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/043.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/043.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. 初期値を設定する
+たま 3
+みけ 5
+2. メソッドを呼び出す
+たまは3歳です。
+みけは5歳です。
+3. メソッドに値を渡す
+たま：こんにちは
+みけ：おはよう
+4. メソッドで属性を変更する
+たまは4歳です。
+みけは5歳です。</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li>インスタンスを作るときに初期値を設定するには、<code>__init__</code> を使います。</li></ul>
+<pre><code class="lang-text">class Cat:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age</code></pre>
+<p>  <code>__init__</code> は、クラスの中に書く、インスタンスを作ったときに自動で実行される初期化用のメソッドです。</p>
+<p>  <code>init</code> の前と後ろには、アンダースコア（<code>_</code>）を2つずつ書きます。</p>
+<pre><code class="lang-text">tama = Cat("たま", 3)
+mike = Cat("みけ", 5)</code></pre>
+<p>  このように書くと、インスタンスを作るときに渡した名前と年齢が、それぞれの属性の初期値になります。</p>
+<p>  前回のように、インスタンスを作ってから1つずつ属性に値を入れる必要がなくなります。</p>
+<ul><li><code>self</code> は「いま扱っている、このインスタンス自身」を表します。</li></ul>
+<pre><code class="lang-text">self.name = name
+self.age = age</code></pre>
+<p>  <code>self.name</code> は、そのインスタンスが持つ名前の属性です。</p>
+<p>  右側の <code>name</code> は、引数として受け取った値です。</p>
+<p>  <code>self.name = name</code> と書くことで、受け取った名前を、そのインスタンス自身の属性に入れています。</p>
+<p>  年齢についても同じです。</p>
+<p>  <code>tama = Cat("たま", 3)</code> の場合は、作られた「たま」のインスタンス自身が <code>self</code> になります。</p>
+<p>  <code>mike = Cat("みけ", 5)</code> の場合は、作られた「みけ」のインスタンス自身が <code>self</code> になります。</p>
+<p>  Pythonがインスタンス自身を自動で渡してくれるため、呼び出す側では <code>self</code> を渡す必要はありません。</p>
+<ul><li>クラスの中に <code>def</code> で書いた関数を「メソッド」と呼びます。</li></ul>
+<pre><code class="lang-text">def show(self):
+    print(f"{self.name}は{self.age}歳です。")</code></pre>
+<p>  この例では、インスタンス自身の名前と年齢を表示する <code>show</code> というメソッドを定義しています。</p>
+<p>  今回のようにインスタンス自身を扱うメソッドでは、最初の引数に <code>self</code> を書きます。</p>
+<p>  メソッドを呼び出すときは、インスタンス名のあとにピリオド（<code>.</code>）を書き、そのあとにメソッド名と <code>()</code> を書きます。</p>
+<pre><code class="lang-text">tama.show()
+mike.show()</code></pre>
+<p>  <code>tama.show()</code> では「たま」の名前と年齢が、<code>mike.show()</code> では「みけ」の名前と年齢が表示されます。</p>
+<p>  同じメソッドでも、どのインスタンスから呼び出すかによって、扱うデータが変わります。</p>
+<p>  <code>show</code> は、<code>self</code> 以外の引数を受け取らないため、呼び出すときの <code>()</code> の中には何も書きません。</p>
+<ul><li>メソッドにも、これまで学んだ関数と同じように、引数を使って値を渡すことができます。</li></ul>
+<pre><code class="lang-text">def greet(self, message):
+    print(f"{self.name}：{message}")</code></pre>
+<p>  この例では、<code>message</code> という引数で言葉を受け取っています。</p>
+<pre><code class="lang-text">tama.greet("こんにちは")
+mike.greet("おはよう")</code></pre>
+<p>  インスタンス自身が持つ名前と、引数として受け取った言葉を組み合わせて表示しています。</p>
+<p>  この場合も、呼び出す側では <code>self</code> を渡さず、<code>message</code> に渡したい値だけを書きます。</p>
+<ul><li>メソッドの中で、インスタンス自身の属性を変更することもできます。</li></ul>
+<pre><code class="lang-text">def birthday(self):
+    self.age += 1</code></pre>
+<p>  このメソッドを呼び出すと、そのインスタンスの年齢が1つ増えます。</p>
+<pre><code class="lang-text">tama.birthday()
+
+tama.show()
+mike.show()</code></pre>
+<p>  今回は「たま」の <code>birthday</code> メソッドだけを呼び出しているため、「たま」の年齢は3歳から4歳になります。</p>
+<p>  「みけ」の年齢は5歳のままです。</p>
+<p>  同じクラスから作ったインスタンスでも、それぞれが持つ名前や年齢は独立しています。</p>
+<p>  このように、データを表示する処理や変更する処理を、クラスの中にまとめることができます。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li><code>Book</code> という名前のクラスを作り、<code>__init__</code> を使って、タイトル（<code>title</code>）と値段（<code>price</code>）の初期値を設定できるようにしてみましょう。</li></ol>
+<p>   1冊目は「星の話」で800円、2冊目は「花の話」で1200円とします。</p>
+<p>   ヒント：<code>def __init__(self, title, price):</code> と書き、受け取った値を <code>self.title</code> と <code>self.price</code> に入れます。</p>
+<ol><li>本のタイトルと値段を表示する <code>show</code> メソッドと、値段を変更する <code>change_price</code> メソッドを作ってみましょう。</li></ol>
+<p>   ヒント：表示するメソッドは <code>def show(self):</code>、値段を変更するメソッドは <code>def change_price(self, price):</code> と書きます。</p>
+<p>   値段を変更するときは、<code>self.price</code> に受け取った値を代入します。</p>
+<ol><li>1冊目の本の値段を900円に変更し、2冊の本のタイトルと値段を表示してみましょう。</li></ol>
+<p>   2冊目の本の値段が変わっていないことも確かめてください。</p>
+<p>   ヒント：<code>book1.change_price(900)</code> と書くと、1冊目の本の値段を変更できます。表示するときは、それぞれの <code>show</code> メソッドを呼び出します。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python"># 1. 本のクラスを作る
+class Book:
+    def __init__(self, title, price):
+        self.title = title
+        self.price = price
+
+    # 2. タイトルと値段を表示する
+    def show(self):
+        print(f"{self.title}：{self.price}円")
+
+    # 値段を変更する
+    def change_price(self, price):
+        self.price = price
+
+
+# 2冊の本のインスタンスを作る
+book1 = Book("星の話", 800)
+book2 = Book("花の話", 1200)
+
+# 3. 1冊目の本の値段を変更する
+book1.change_price(900)
+
+# それぞれの本の情報を表示する
+book1.show()
+book2.show()</code></pre>
+<a class="run" href="../run.html#py=IyAxLiDmnKzjga7jgq_jg6njgrnjgpLkvZzjgosKY2xhc3MgQm9vazoKICAgIGRlZiBfX2luaXRfXyhzZWxmLCB0aXRsZSwgcHJpY2UpOgogICAgICAgIHNlbGYudGl0bGUgPSB0aXRsZQogICAgICAgIHNlbGYucHJpY2UgPSBwcmljZQoKICAgICMgMi4g44K_44Kk44OI44Or44Go5YCk5q6144KS6KGo56S644GZ44KLCiAgICBkZWYgc2hvdyhzZWxmKToKICAgICAgICBwcmludChmIntzZWxmLnRpdGxlfe-8mntzZWxmLnByaWNlfeWGhiIpCgogICAgIyDlgKTmrrXjgpLlpInmm7TjgZnjgosKICAgIGRlZiBjaGFuZ2VfcHJpY2Uoc2VsZiwgcHJpY2UpOgogICAgICAgIHNlbGYucHJpY2UgPSBwcmljZQoKCiMgMuWGiuOBruacrOOBruOCpOODs-OCueOCv-ODs-OCueOCkuS9nOOCiwpib29rMSA9IEJvb2soIuaYn-OBruipsSIsIDgwMCkKYm9vazIgPSBCb29rKCLoirHjga7oqbEiLCAxMjAwKQoKIyAzLiAx5YaK55uu44Gu5pys44Gu5YCk5q6144KS5aSJ5pu044GZ44KLCmJvb2sxLmNoYW5nZV9wcmljZSg5MDApCgojIOOBneOCjOOBnuOCjOOBruacrOOBruaDheWgseOCkuihqOekuuOBmeOCiwpib29rMS5zaG93KCkKYm9vazIuc2hvdygpCg">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=IyAxLiDmnKzjga7jgq_jg6njgrnjgpLkvZzjgosKY2xhc3MgQm9vazoKICAgIGRlZiBfX2luaXRfXyhzZWxmLCB0aXRsZSwgcHJpY2UpOgogICAgICAgIHNlbGYudGl0bGUgPSB0aXRsZQogICAgICAgIHNlbGYucHJpY2UgPSBwcmljZQoKICAgICMgMi4g44K_44Kk44OI44Or44Go5YCk5q6144KS6KGo56S644GZ44KLCiAgICBkZWYgc2hvdyhzZWxmKToKICAgICAgICBwcmludChmIntzZWxmLnRpdGxlfe-8mntzZWxmLnByaWNlfeWGhiIpCgogICAgIyDlgKTmrrXjgpLlpInmm7TjgZnjgosKICAgIGRlZiBjaGFuZ2VfcHJpY2Uoc2VsZiwgcHJpY2UpOgogICAgICAgIHNlbGYucHJpY2UgPSBwcmljZQoKCiMgMuWGiuOBruacrOOBruOCpOODs-OCueOCv-ODs-OCueOCkuS9nOOCiwpib29rMSA9IEJvb2soIuaYn-OBruipsSIsIDgwMCkKYm9vazIgPSBCb29rKCLoirHjga7oqbEiLCAxMjAwKQoKIyAzLiAx5YaK55uu44Gu5pys44Gu5YCk5q6144KS5aSJ5pu044GZ44KLCmJvb2sxLmNoYW5nZV9wcmljZSg5MDApCgojIOOBneOCjOOBnuOCjOOBruacrOOBruaDheWgseOCkuihqOekuuOBmeOCiwpib29rMS5zaG93KCkKYm9vazIuc2hvdygpCg">🐧 PC向け Linux Lite</a>
+<p>実行結果</p>
+<pre><code class="lang-text">星の話：900円
+花の話：1200円</code></pre>
+<p><strong>まとめ</strong></p>
+<p>今回は、<code>__init__</code> を使って、インスタンスを作るときに属性の初期値を設定する方法を学びました。</p>
+<p><code>self</code> は「いま扱っている、このインスタンス自身」を表します。<code>self.name</code> や <code>self.age</code> のように書くことで、そのインスタンス自身の属性を扱うことができます。</p>
+<p>また、クラスの中に <code>def</code> でメソッドを定義することで、データを表示したり、引数として値を受け取ったり、属性の値を変更したりすることができます。</p>
+<p>同じメソッドを使っても、それぞれのインスタンスが持つデータに対して処理が行われます。</p>
+<p>データの初期値を設定する処理と、そのデータを使う処理を同じクラスの中にまとめることで、プログラムを分かりやすく整理できるようになります。</p>
+<p class="panel"><a href="../lessons/042.html">◀ 第42回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
