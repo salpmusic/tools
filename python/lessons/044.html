@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第44回 継承の入り口 ～クラスをもとに新しいクラスを作ろう～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第44回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第44回：継承の入り口 ～クラスをもとに新しいクラスを作ろう～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li>継承の意味を理解し、すでにあるクラスをもとに新しいクラスを作れるようになる。</li><li>親クラスの初期化やメソッドを引き継ぎ、子クラスに新しいメソッドを追加できるようになる。</li><li>オーバーライドを使って、引き継いだメソッドの動きを変更できるようになる。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>第42回では、class を使ってクラスを作り、そのクラスからインスタンスを作る方法を学びました。</p>
+<p>前回は、ねこのクラスを作り、<code>__init__</code> を使って名前や年齢の初期値を設定したり、メソッドを使って名前や年齢を表示したりしました。</p>
+<p>では、ねこだけでなく、いぬのクラスも作りたいときはどうすればよいでしょうか。</p>
+<p>ねこにも、いぬにも、名前や年齢があります。</p>
+<p>名前や年齢を設定する処理や、それらを表示する処理は、どちらのクラスでも同じように書くことができます。</p>
+<p>しかし、動物の種類が増えるたびに、同じ処理を何度も書くのは少し大変ですね。</p>
+<p>Pythonには、すでにあるクラスをもとにして、その機能を引き継いだ新しいクラスを作る「継承」という仕組みがあります。</p>
+<p>昔のBASICでは、共通する処理をサブルーチンにまとめ、GOSUB で呼び出して、RETURN で戻るという書き方がよく使われていました。</p>
+<p>たとえば、次のような書き方です。</p>
+<pre><code class="lang-text">10 N$ = "たま"
+20 A = 3
+30 GOSUB 100
+40 N$ = "ポチ"
+50 A = 5
+60 GOSUB 100
+70 END
+100 PRINT N$; "は"; A; "歳です。"
+110 RETURN</code></pre>
+<p>名前や年齢が変わっても、表示する処理は同じサブルーチンを使っています。</p>
+<p>Pythonでも、共通する処理をまとめて再利用することができます。</p>
+<p>継承では、共通する初期化やメソッドをもとになるクラスにまとめ、それを引き継いだクラスで使うことができます。</p>
+<p>もとになるクラスを「親クラス」、その機能を引き継いだクラスを「子クラス」と呼びます。</p>
+<p>子クラスには、新しいメソッドを追加したり、引き継いだメソッドの動きを変更したりすることもできます。</p>
+<p>BASICの種類によって使える機能は異なりますが、共通する処理をまとめて、何度も利用するという考え方は、Pythonでも同じです。</p>
+<table><tr><th>内容</th><th>BASIC</th><th>Python</th></tr><tr><td>共通する処理をまとめる</td><td>サブルーチンなど</td><td>親クラスのメソッド</td></tr><tr><td>共通する処理を再利用する</td><td>GOSUB で呼び出す</td><td>引き継いだメソッドを呼び出す</td></tr><tr><td>種類ごとの処理を追加する</td><td>別のサブルーチンなどを作る</td><td>子クラスにメソッドを追加する</td></tr><tr><td>種類ごとに処理を変える</td><td>IF 文などで処理を分ける</td><td>メソッドをオーバーライドする</td></tr></table>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python"># 動物に共通するクラスを作る
+class Animal:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def show(self):
+        print(f"{self.name}は{self.age}歳です。")
+
+    def speak(self):
+        print(f"{self.name}が鳴きます。")
+
+
+# Animalを引き継ぐねこのクラス
+class Cat(Animal):
+    pass
+
+
+# Animalを引き継ぐいぬのクラス
+class Dog(Animal):
+    # いぬのメソッドを追加する
+    def walk(self):
+        print(f"{self.name}は散歩に行きます。")
+
+    # 鳴き方を変更する
+    def speak(self):
+        print(f"{self.name}：ワンワン")
+
+
+# 1. 親クラスの初期化を引き継ぐ
+print("1. 親クラスの初期化を引き継ぐ")
+
+tama = Cat("たま", 3)
+pochi = Dog("ポチ", 5)
+
+print(tama.name, tama.age)
+print(pochi.name, pochi.age)
+
+# 2. 親クラスのメソッドを使う
+print("2. 親クラスのメソッドを使う")
+
+tama.show()
+pochi.show()
+
+# 3. 追加したメソッドを使う
+print("3. 追加したメソッドを使う")
+
+pochi.walk()
+
+# 4. オーバーライドしたメソッドを使う
+print("4. オーバーライドしたメソッドを使う")
+
+animal = Animal("動物", 2)
+
+animal.speak()
+tama.speak()
+pochi.speak()</code></pre>
+<a class="run" href="../run.html?py=lessons/044.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/044.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/044.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. 親クラスの初期化を引き継ぐ
+たま 3
+ポチ 5
+2. 親クラスのメソッドを使う
+たまは3歳です。
+ポチは5歳です。
+3. 追加したメソッドを使う
+ポチは散歩に行きます。
+4. オーバーライドしたメソッドを使う
+動物が鳴きます。
+たまが鳴きます。
+ポチ：ワンワン</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li>継承とは、すでにあるクラスをもとにして、その機能を引き継いだ新しいクラスを作る仕組みです。</li></ul>
+<pre><code class="lang-text">class Cat(Animal):
+    pass</code></pre>
+<p>  クラスを定義するときに、クラス名のあとの <code>()</code> の中に、もとになるクラスの名前を書きます。</p>
+<p>  一般的には、<code>class Child(Parent):</code> という形になります。</p>
+<p>  今回の例では、<code>Animal</code> が親クラス、<code>Cat</code> が子クラスです。</p>
+<p>  <code>Dog</code> も同じように、<code>Animal</code> を引き継いだ子クラスです。</p>
+<p>  第42回で学んだ <code>pass</code> は、何も処理を行わないという意味です。</p>
+<p>  <code>Cat</code> クラスには新しい処理を書いていませんが、親クラスである <code>Animal</code> のメソッドを使うことができます。</p>
+<ul><li>子クラスに <code>__init__</code> を書かなければ、親クラスの <code>__init__</code> がそのまま使われます。</li></ul>
+<pre><code class="lang-text">tama = Cat("たま", 3)
+pochi = Dog("ポチ", 5)</code></pre>
+<p>  今回は、<code>Cat</code> クラスにも <code>Dog</code> クラスにも、<code>__init__</code> を書いていません。</p>
+<p>  そのため、親クラスである <code>Animal</code> の <code>__init__</code> が使われ、名前と年齢の初期値が設定されます。</p>
+<pre><code class="lang-text">print(tama.name, tama.age)
+print(pochi.name, pochi.age)</code></pre>
+<p>  前回と同じように、インスタンス名のあとにピリオド（<code>.</code>）と属性名を書くことで、それぞれの属性の値を取り出すことができます。</p>
+<p>  同じ初期化の処理を引き継いでいても、それぞれのインスタンスが持つ名前や年齢は独立しています。</p>
+<ul><li>子クラスのインスタンスから、親クラスのメソッドを呼び出すことができます。</li></ul>
+<pre><code class="lang-text">tama.show()
+pochi.show()</code></pre>
+<p>  <code>show</code> メソッドは、親クラスである <code>Animal</code> の中に定義されています。</p>
+<p>  <code>Cat</code> クラスや <code>Dog</code> クラスの中には、<code>show</code> メソッドを書いていません。</p>
+<p>  それでも、親クラスから引き継いでいるため、そのまま呼び出すことができます。</p>
+<p>  前回学んだ <code>self</code> は、ここでも「いま扱っている、このインスタンス自身」を表します。</p>
+<p>  <code>tama.show()</code> では「たま」の名前と年齢が、<code>pochi.show()</code> では「ポチ」の名前と年齢が表示されます。</p>
+<p>  このように、共通するメソッドを親クラスにまとめておくことで、同じ処理を何度も書く必要がなくなります。</p>
+<ul><li>子クラスには、新しいメソッドを追加することができます。</li></ul>
+<pre><code class="lang-text">def walk(self):
+    print(f"{self.name}は散歩に行きます。")</code></pre>
+<p>  今回は、<code>Dog</code> クラスの中に、散歩に行くことを表示する <code>walk</code> メソッドを追加しました。</p>
+<pre><code class="lang-text">pochi.show()
+pochi.walk()</code></pre>
+<p>  <code>pochi.show()</code> は、親クラスから引き継いだメソッドを呼び出しています。</p>
+<p>  <code>pochi.walk()</code> は、子クラスに追加したメソッドを呼び出しています。</p>
+<p>  子クラスでは、引き継いだメソッドと、新しく追加したメソッドの両方を使うことができます。</p>
+<p>  なお、今回の <code>walk</code> メソッドは <code>Dog</code> クラスにだけ定義しているため、<code>Animal</code> クラスや <code>Cat</code> クラスのインスタンスからは呼び出せません。</p>
+<ul><li>親クラスと同じ名前のメソッドを子クラスに定義することで、メソッドの動きを変更できます。</li></ul>
+<p>  このような書き方を「オーバーライド」と呼びます。</p>
+<p>  親クラスである <code>Animal</code> には、次のような <code>speak</code> メソッドがあります。</p>
+<pre><code class="lang-text">def speak(self):
+    print(f"{self.name}が鳴きます。")</code></pre>
+<p>  子クラスである <code>Dog</code> には、同じ名前の <code>speak</code> メソッドを定義しています。</p>
+<pre><code class="lang-text">def speak(self):
+    print(f"{self.name}：ワンワン")</code></pre>
+<p>  <code>Dog</code> クラスのインスタンスから <code>speak</code> メソッドを呼び出すと、子クラスに定義したほうのメソッドが使われます。</p>
+<pre><code class="lang-text">animal.speak()
+tama.speak()
+pochi.speak()</code></pre>
+<p>  <code>animal.speak()</code> と <code>tama.speak()</code> では、<code>Animal</code> クラスに定義したメソッドが使われます。</p>
+<p>  <code>pochi.speak()</code> では、<code>Dog</code> クラスに定義したメソッドが使われます。</p>
+<p>  子クラスでメソッドをオーバーライドしても、親クラス自体のメソッドが変更されるわけではありません。</p>
+<p>  このように、共通する処理は親クラスから引き継ぎ、動物の種類によって異なる処理だけを子クラスに書くことができます。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li><code>Animal</code> という名前のクラスを作り、<code>__init__</code> を使って名前（<code>name</code>）の初期値を設定できるようにしてみましょう。</li></ol>
+<p>   名前を「名前：ぴょん」のように表示する <code>show</code> メソッドと、「ぴょんが鳴きます。」のように表示する <code>speak</code> メソッドも作ってください。</p>
+<p>   ヒント：<code>def __init__(self, name):</code> と書き、受け取った名前を <code>self.name</code> に入れます。</p>
+<ol><li><code>Animal</code> を引き継いだ <code>Rabbit</code> という名前のクラスを作り、うさぎがジャンプすることを表示する <code>jump</code> メソッドを追加してみましょう。</li></ol>
+<p>   名前は「ぴょん」とします。</p>
+<p>   <code>show</code>、<code>jump</code>、<code>speak</code> の順にメソッドを呼び出してみましょう。</p>
+<p>   ヒント：<code>class Rabbit(Animal):</code> と書くと、<code>Animal</code> の初期化やメソッドを引き継ぐことができます。</p>
+<p>   <code>jump</code> メソッドでは、「ぴょんはジャンプします。」と表示するようにします。</p>
+<ol><li><code>Animal</code> を引き継いだ <code>Cat</code> という名前のクラスを作り、<code>speak</code> メソッドをオーバーライドしてみましょう。</li></ol>
+<p>   名前は「みけ」とし、鳴き声は「ニャー」とします。</p>
+<p>   <code>show</code> と <code>speak</code> のメソッドを呼び出し、名前と鳴き声を表示してみましょう。</p>
+<p>   ヒント：<code>Cat</code> クラスの中に <code>def speak(self):</code> と書き、「みけ：ニャー」と表示するようにします。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python"># 1. 動物に共通するクラスを作る
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def show(self):
+        print(f"名前：{self.name}")
+
+    def speak(self):
+        print(f"{self.name}が鳴きます。")
+
+
+# 2. うさぎのクラスを作る
+class Rabbit(Animal):
+    def jump(self):
+        print(f"{self.name}はジャンプします。")
+
+
+# 3. ねこのクラスを作る
+class Cat(Animal):
+    def speak(self):
+        print(f"{self.name}：ニャー")
+
+
+rabbit = Rabbit("ぴょん")
+cat = Cat("みけ")
+
+rabbit.show()
+rabbit.jump()
+rabbit.speak()
+cat.show()
+cat.speak()</code></pre>
+<a class="run" href="../run.html#py=IyAxLiDli5XnianjgavlhbHpgJrjgZnjgovjgq_jg6njgrnjgpLkvZzjgosKY2xhc3MgQW5pbWFsOgogICAgZGVmIF9faW5pdF9fKHNlbGYsIG5hbWUpOgogICAgICAgIHNlbGYubmFtZSA9IG5hbWUKCiAgICBkZWYgc2hvdyhzZWxmKToKICAgICAgICBwcmludChmIuWQjeWJje-8mntzZWxmLm5hbWV9IikKCiAgICBkZWYgc3BlYWsoc2VsZik6CiAgICAgICAgcHJpbnQoZiJ7c2VsZi5uYW1lfeOBjOmztOOBjeOBvuOBmeOAgiIpCgoKIyAyLiDjgYbjgZXjgY7jga7jgq_jg6njgrnjgpLkvZzjgosKY2xhc3MgUmFiYml0KEFuaW1hbCk6CiAgICBkZWYganVtcChzZWxmKToKICAgICAgICBwcmludChmIntzZWxmLm5hbWV944Gv44K444Oj44Oz44OX44GX44G-44GZ44CCIikKCgojIDMuIOOBreOBk-OBruOCr-ODqeOCueOCkuS9nOOCiwpjbGFzcyBDYXQoQW5pbWFsKToKICAgIGRlZiBzcGVhayhzZWxmKToKICAgICAgICBwcmludChmIntzZWxmLm5hbWV977ya44OL44Oj44O8IikKCgpyYWJiaXQgPSBSYWJiaXQoIuOBtOOCh-OCkyIpCmNhdCA9IENhdCgi44G_44GRIikKCnJhYmJpdC5zaG93KCkKcmFiYml0Lmp1bXAoKQpyYWJiaXQuc3BlYWsoKQpjYXQuc2hvdygpCmNhdC5zcGVhaygpCg">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=IyAxLiDli5XnianjgavlhbHpgJrjgZnjgovjgq_jg6njgrnjgpLkvZzjgosKY2xhc3MgQW5pbWFsOgogICAgZGVmIF9faW5pdF9fKHNlbGYsIG5hbWUpOgogICAgICAgIHNlbGYubmFtZSA9IG5hbWUKCiAgICBkZWYgc2hvdyhzZWxmKToKICAgICAgICBwcmludChmIuWQjeWJje-8mntzZWxmLm5hbWV9IikKCiAgICBkZWYgc3BlYWsoc2VsZik6CiAgICAgICAgcHJpbnQoZiJ7c2VsZi5uYW1lfeOBjOmztOOBjeOBvuOBmeOAgiIpCgoKIyAyLiDjgYbjgZXjgY7jga7jgq_jg6njgrnjgpLkvZzjgosKY2xhc3MgUmFiYml0KEFuaW1hbCk6CiAgICBkZWYganVtcChzZWxmKToKICAgICAgICBwcmludChmIntzZWxmLm5hbWV944Gv44K444Oj44Oz44OX44GX44G-44GZ44CCIikKCgojIDMuIOOBreOBk-OBruOCr-ODqeOCueOCkuS9nOOCiwpjbGFzcyBDYXQoQW5pbWFsKToKICAgIGRlZiBzcGVhayhzZWxmKToKICAgICAgICBwcmludChmIntzZWxmLm5hbWV977ya44OL44Oj44O8IikKCgpyYWJiaXQgPSBSYWJiaXQoIuOBtOOCh-OCkyIpCmNhdCA9IENhdCgi44G_44GRIikKCnJhYmJpdC5zaG93KCkKcmFiYml0Lmp1bXAoKQpyYWJiaXQuc3BlYWsoKQpjYXQuc2hvdygpCmNhdC5zcGVhaygpCg">🐧 PC向け Linux Lite</a>
+<p>実行結果</p>
+<pre><code class="lang-text">名前：ぴょん
+ぴょんはジャンプします。
+ぴょんが鳴きます。
+名前：みけ
+みけ：ニャー</code></pre>
+<p><strong>まとめ</strong></p>
+<p>今回は、すでにあるクラスをもとにして、新しいクラスを作る「継承」について学びました。</p>
+<p><code>class Cat(Animal):</code> のように書くことで、親クラスの機能を引き継いだ子クラスを作ることができます。</p>
+<p>子クラスに <code>__init__</code> を書かなければ、親クラスの <code>__init__</code> がそのまま使われます。また、親クラスに定義したメソッドも、子クラスのインスタンスから呼び出すことができます。</p>
+<p>子クラスには、新しいメソッドを追加することもできます。親クラスと同じ名前のメソッドを定義して、その動きを変更する書き方を「オーバーライド」と呼びます。</p>
+<p>共通する処理を親クラスにまとめ、それぞれの種類に必要な処理を子クラスに書くことで、同じ処理を何度も書かずに、プログラムを分かりやすく整理できるようになります。</p>
+<p class="panel"><a href="../lessons/043.html">◀ 第43回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
