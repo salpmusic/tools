@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第45回 入門卒業：ミニアプリを作ろう ～これまで学んだことを組み合わせよう～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第45回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第45回：入門卒業：ミニアプリを作ろう ～これまで学んだことを組み合わせよう～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li>これまで学んだ変数、リスト、辞書、関数、クラスなどを組み合わせて、小さなアプリを作れるようになる。</li><li>繰り返しや条件分岐を使って、複数のデータを集計し、その結果を表示できるようになる。</li><li>プログラムの処理の流れを理解し、自分でデータを追加したり、変更したりできるようになる。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>第42回では、class を使ってクラスを作り、インスタンスや属性を扱う方法を学びました。</p>
+<p>第43回では、<code>__init__</code> を使った初期化とメソッドについて学び、前回は、すでにあるクラスの機能を引き継ぐ「継承」について学びました。</p>
+<p>ここまで、変数や計算から始まり、繰り返し、条件分岐、関数、リスト、辞書、クラスなど、いろいろな書き方を学んできました。</p>
+<p>今回は、これまで学んだことを組み合わせて、ねこのおやつ代を集計する小さなアプリを作ってみましょう。</p>
+<p>このアプリでは、次のような処理を行います。</p>
+<ul><li>おやつの名前、値段、個数を管理する。</li><li>おやつごとの金額と、すべてのおやつ代の合計を表示する。</li><li>合計金額を予算と比べて、残りの金額や予算を超えた金額を表示する。</li></ul>
+<p>昔のBASICでも、変数や配列にデータを入れ、FOR...NEXT で繰り返し処理を行い、IF...THEN で条件によって処理を分けていました。</p>
+<p>また、共通する処理を GOSUB/RETURN のサブルーチンにまとめ、それらを組み合わせて1つのプログラムを作っていました。</p>
+<p>Pythonでも、いくつかの処理を組み合わせてプログラムを作るという考え方は同じです。</p>
+<p>Pythonでは、クラスを使ってデータと処理をまとめたり、リストや辞書を使って複数のデータを管理したりすることができます。</p>
+<p>BASICの種類によって使える機能は異なりますが、これまで学んだ書き方を比べてみましょう。</p>
+<table><tr><th>内容</th><th>BASIC</th><th>Python</th></tr><tr><td>データを保存する</td><td>変数・配列（DIM）など</td><td>変数・リスト・辞書</td></tr><tr><td>処理を繰り返す</td><td>FOR...NEXT など</td><td>for 文など</td></tr><tr><td>条件によって処理を分ける</td><td>IF...THEN...ELSE</td><td>if・else</td></tr><tr><td>共通する処理をまとめる</td><td>GOSUB/RETURN</td><td>関数・メソッド</td></tr><tr><td>データと処理をまとめる</td><td>変数やサブルーチンなどを組み合わせる</td><td>クラス</td></tr></table>
+<p>今回は、新しい書き方を覚えるのではなく、これまで学んだ書き方をどのように組み合わせるかを考えていきましょう。</p>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python"># おやつのデータと計算をまとめる
+class Snack:
+    def __init__(self, name, price, count):
+        self.name = name
+        self.price = price
+        self.count = count
+
+    def cost(self):
+        return self.price * self.count
+
+
+# おやつ代の合計を求める関数
+def total_cost(snacks):
+    total = 0
+    for snack in snacks:
+        total += snack.cost()
+    return total
+
+
+# おやつのリストと予算の辞書を作る
+snacks = [Snack("かつお", 120, 2), Snack("ささみ", 150, 3)]
+settings = {"budget": 1000}
+budget = settings["budget"]
+
+# 1. おやつの一覧を表示する
+print("1. おやつの一覧")
+for snack in snacks:
+    print(f"{snack.name}：{snack.price}円 × {snack.count}個 = {snack.cost()}円")
+
+# 2. 合計と予算を表示する
+print("2. おやつ代の集計")
+total = total_cost(snacks)
+print(f"合計：{total}円")
+print(f"予算：{budget}円")
+
+# 3. 予算と比べる
+print("3. 予算の確認")
+if total &lt;= budget:
+    print(f"残り：{budget - total}円")
+else:
+    print(f"予算を{total - budget}円超えています。")</code></pre>
+<a class="run" href="../run.html?py=lessons/045.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/045.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/045.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. おやつの一覧
+かつお：120円 × 2個 = 240円
+ささみ：150円 × 3個 = 450円
+2. おやつ代の集計
+合計：690円
+予算：1000円
+3. 予算の確認
+残り：310円</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li>クラスを使って、おやつのデータと計算する処理をまとめています。</li></ul>
+<pre><code class="lang-text">class Snack:
+    def __init__(self, name, price, count):
+        self.name = name
+        self.price = price
+        self.count = count
+
+    def cost(self):
+        return self.price * self.count</code></pre>
+<p>  第42回と第43回で学んだクラスとメソッドの書き方です。</p>
+<p>  <code>__init__</code> を使って、おやつの名前（<code>name</code>）、1個あたりの値段（<code>price</code>）、個数（<code>count</code>）の初期値を設定しています。</p>
+<p>  <code>cost</code> メソッドでは、値段と個数を掛け合わせ、そのおやつの金額を求めています。</p>
+<p>  計算した結果は、<code>return</code> を使って呼び出したところへ返しています。</p>
+<p>  このように、データと、そのデータを使う処理を1つのクラスにまとめることができます。</p>
+<ul><li>リストと辞書を使って、アプリで扱うデータを管理しています。</li></ul>
+<pre><code class="lang-text">snacks = [Snack("かつお", 120, 2), Snack("ささみ", 150, 3)]
+settings = {"budget": 1000}
+budget = settings["budget"]</code></pre>
+<p>  第8回で学んだリストには、数字や文字列だけでなく、クラスから作ったインスタンスを入れることもできます。</p>
+<p>  今回は、120円のかつおを2個、150円のささみを3個という、2つのおやつのデータをリストに入れています。</p>
+<p>  それぞれのインスタンスは、名前、値段、個数を独立して持っています。</p>
+<p>  また、第12回で学んだ辞書を使って、アプリの予算を管理しています。</p>
+<p>  <code>settings["budget"]</code> で予算を取り出し、変数 <code>budget</code> に入れています。</p>
+<p>  おやつのデータや予算を変更したいときは、この部分を変更すればよいですね。</p>
+<ul><li>for 文を使って、おやつの一覧を表示しています。</li></ul>
+<pre><code class="lang-text">for snack in snacks:
+    print(f"{snack.name}：{snack.price}円 × {snack.count}個 = {snack.cost()}円")</code></pre>
+<p>  第11回で学んだように、for 文を使うと、リストの中のデータを1つずつ取り出すことができます。</p>
+<p>  今回は、取り出したインスタンスを変数 <code>snack</code> に入れています。</p>
+<p>  <code>snack.name</code> で名前を、<code>snack.price</code> で値段を、<code>snack.count</code> で個数を取り出しています。</p>
+<p>  また、<code>snack.cost()</code> でメソッドを呼び出し、そのおやつの金額を求めています。</p>
+<p>  第3回で学んだ f-string を使って、それらの値を分かりやすく表示しています。</p>
+<p>  リストにおやつを追加しても、for 文の中の処理を書き直す必要はありません。</p>
+<ul><li>関数を使って、すべてのおやつ代の合計を求めています。</li></ul>
+<pre><code class="lang-text">def total_cost(snacks):
+    total = 0
+    for snack in snacks:
+        total += snack.cost()
+    return total</code></pre>
+<p>  第13回と第14回で学んだ関数の書き方です。</p>
+<p>  この関数は、おやつのリストを引数として受け取ります。</p>
+<p>  最初に変数 <code>total</code> に 0 を入れ、for 文でおやつを1つずつ取り出し、金額を足していきます。</p>
+<p>  <code>total += snack.cost()</code> は、次の書き方と同じ意味です。</p>
+<pre><code class="lang-text">total = total + snack.cost()</code></pre>
+<p>  すべてのおやつの金額を足し終えたら、<code>return total</code> で合計金額を返します。</p>
+<pre><code class="lang-text">total = total_cost(snacks)</code></pre>
+<p>  関数から返された合計金額を、変数 <code>total</code> に入れています。</p>
+<p>  なお、関数の中の <code>total</code> は、第40回で学んだローカル変数です。</p>
+<p>  関数の外にある同じ名前の変数とは別のものです。</p>
+<p>  今回は、1つのおやつの金額を求める処理をメソッドに、すべてのおやつ代の合計を求める処理を関数にまとめています。</p>
+<ul><li>if 文を使って、合計金額と予算を比べています。</li></ul>
+<pre><code class="lang-text">if total &lt;= budget:
+    print(f"残り：{budget - total}円")
+else:
+    print(f"予算を{total - budget}円超えています。")</code></pre>
+<p>  第5回で学んだ条件分岐の書き方です。</p>
+<p>  合計金額が予算以下であれば、予算から合計金額を引いて、残りの金額を表示します。</p>
+<p>  合計金額が予算を超えていれば、合計金額から予算を引いて、超えた金額を表示します。</p>
+<p>  今回は、合計金額が690円、予算が1000円なので、残りの金額は310円になります。</p>
+<p>  おやつの個数や値段を変更すると、計算結果に合わせて表示する内容も変わります。</p>
+<p>  このように、データを用意し、計算を行い、その結果によって処理を分けることで、小さなアプリを作ることができます。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li>おやつのリストに、1個180円の「まぐろ」を2個追加してみましょう。</li></ol>
+<p>   ヒント：第9回で学んだ <code>append()</code> を使って、リストに新しいインスタンスを追加することができます。</p>
+<pre><code class="lang-text">snacks.append(Snack("まぐろ", 180, 2))</code></pre>
+<p>   この処理は、おやつの一覧を表示する前に書いてください。</p>
+<ol><li>予算は1000円のままにして、おやつの一覧、合計金額、予算を確認してみましょう。</li></ol>
+<p>   まぐろを追加したことで、合計金額はいくらになるでしょうか。</p>
+<p>   また、予算を超えた場合には、超えた金額が表示されることを確認してみましょう。</p>
+<p>   ヒント：おやつを追加しても、合計を求める関数や if 文を書き直す必要はありません。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python"># おやつのデータと計算をまとめる
+class Snack:
+    def __init__(self, name, price, count):
+        self.name = name
+        self.price = price
+        self.count = count
+
+    def cost(self):
+        return self.price * self.count
+
+
+# おやつ代の合計を求める関数
+def total_cost(snacks):
+    total = 0
+    for snack in snacks:
+        total += snack.cost()
+    return total
+
+
+# おやつのリストと予算の辞書を作る
+snacks = [Snack("かつお", 120, 2), Snack("ささみ", 150, 3)]
+snacks.append(Snack("まぐろ", 180, 2))
+settings = {"budget": 1000}
+budget = settings["budget"]
+
+# 1. おやつの一覧を表示する
+print("1. おやつの一覧")
+for snack in snacks:
+    print(f"{snack.name}：{snack.price}円 × {snack.count}個 = {snack.cost()}円")
+
+# 2. 合計と予算を表示する
+print("2. おやつ代の集計")
+total = total_cost(snacks)
+print(f"合計：{total}円")
+print(f"予算：{budget}円")
+
+# 3. 予算と比べる
+print("3. 予算の確認")
+if total &lt;= budget:
+    print(f"残り：{budget - total}円")
+else:
+    print(f"予算を{total - budget}円超えています。")</code></pre>
+<a class="run" href="../run.html#py=IyDjgYrjgoTjgaTjga7jg4fjg7zjgr_jgajoqIjnrpfjgpLjgb7jgajjgoHjgosKY2xhc3MgU25hY2s6CiAgICBkZWYgX19pbml0X18oc2VsZiwgbmFtZSwgcHJpY2UsIGNvdW50KToKICAgICAgICBzZWxmLm5hbWUgPSBuYW1lCiAgICAgICAgc2VsZi5wcmljZSA9IHByaWNlCiAgICAgICAgc2VsZi5jb3VudCA9IGNvdW50CgogICAgZGVmIGNvc3Qoc2VsZik6CiAgICAgICAgcmV0dXJuIHNlbGYucHJpY2UgKiBzZWxmLmNvdW50CgoKIyDjgYrjgoTjgaTku6Pjga7lkIjoqIjjgpLmsYLjgoHjgovplqLmlbAKZGVmIHRvdGFsX2Nvc3Qoc25hY2tzKToKICAgIHRvdGFsID0gMAogICAgZm9yIHNuYWNrIGluIHNuYWNrczoKICAgICAgICB0b3RhbCArPSBzbmFjay5jb3N0KCkKICAgIHJldHVybiB0b3RhbAoKCiMg44GK44KE44Gk44Gu44Oq44K544OI44Go5LqI566X44Gu6L6e5pu444KS5L2c44KLCnNuYWNrcyA9IFtTbmFjaygi44GL44Gk44GKIiwgMTIwLCAyKSwgU25hY2soIuOBleOBleOBvyIsIDE1MCwgMyldCnNuYWNrcy5hcHBlbmQoU25hY2soIuOBvuOBkOOCjSIsIDE4MCwgMikpCnNldHRpbmdzID0geyJidWRnZXQiOiAxMDAwfQpidWRnZXQgPSBzZXR0aW5nc1siYnVkZ2V0Il0KCiMgMS4g44GK44KE44Gk44Gu5LiA6Kan44KS6KGo56S644GZ44KLCnByaW50KCIxLiDjgYrjgoTjgaTjga7kuIDopqciKQpmb3Igc25hY2sgaW4gc25hY2tzOgogICAgcHJpbnQoZiJ7c25hY2submFtZX3vvJp7c25hY2sucHJpY2V95YaGIMOXIHtzbmFjay5jb3VudH3lgIsgPSB7c25hY2suY29zdCgpfeWGhiIpCgojIDIuIOWQiOioiOOBqOS6iOeul-OCkuihqOekuuOBmeOCiwpwcmludCgiMi4g44GK44KE44Gk5Luj44Gu6ZuG6KiIIikKdG90YWwgPSB0b3RhbF9jb3N0KHNuYWNrcykKcHJpbnQoZiLlkIjoqIjvvJp7dG90YWx95YaGIikKcHJpbnQoZiLkuojnrpfvvJp7YnVkZ2V0feWGhiIpCgojIDMuIOS6iOeul-OBqOavlOOBueOCiwpwcmludCgiMy4g5LqI566X44Gu56K66KqNIikKaWYgdG90YWwgPD0gYnVkZ2V0OgogICAgcHJpbnQoZiLmrovjgorvvJp7YnVkZ2V0IC0gdG90YWx95YaGIikKZWxzZToKICAgIHByaW50KGYi5LqI566X44KSe3RvdGFsIC0gYnVkZ2V0feWGhui2heOBiOOBpuOBhOOBvuOBmeOAgiIpCg">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=IyDjgYrjgoTjgaTjga7jg4fjg7zjgr_jgajoqIjnrpfjgpLjgb7jgajjgoHjgosKY2xhc3MgU25hY2s6CiAgICBkZWYgX19pbml0X18oc2VsZiwgbmFtZSwgcHJpY2UsIGNvdW50KToKICAgICAgICBzZWxmLm5hbWUgPSBuYW1lCiAgICAgICAgc2VsZi5wcmljZSA9IHByaWNlCiAgICAgICAgc2VsZi5jb3VudCA9IGNvdW50CgogICAgZGVmIGNvc3Qoc2VsZik6CiAgICAgICAgcmV0dXJuIHNlbGYucHJpY2UgKiBzZWxmLmNvdW50CgoKIyDjgYrjgoTjgaTku6Pjga7lkIjoqIjjgpLmsYLjgoHjgovplqLmlbAKZGVmIHRvdGFsX2Nvc3Qoc25hY2tzKToKICAgIHRvdGFsID0gMAogICAgZm9yIHNuYWNrIGluIHNuYWNrczoKICAgICAgICB0b3RhbCArPSBzbmFjay5jb3N0KCkKICAgIHJldHVybiB0b3RhbAoKCiMg44GK44KE44Gk44Gu44Oq44K544OI44Go5LqI566X44Gu6L6e5pu444KS5L2c44KLCnNuYWNrcyA9IFtTbmFjaygi44GL44Gk44GKIiwgMTIwLCAyKSwgU25hY2soIuOBleOBleOBvyIsIDE1MCwgMyldCnNuYWNrcy5hcHBlbmQoU25hY2soIuOBvuOBkOOCjSIsIDE4MCwgMikpCnNldHRpbmdzID0geyJidWRnZXQiOiAxMDAwfQpidWRnZXQgPSBzZXR0aW5nc1siYnVkZ2V0Il0KCiMgMS4g44GK44KE44Gk44Gu5LiA6Kan44KS6KGo56S644GZ44KLCnByaW50KCIxLiDjgYrjgoTjgaTjga7kuIDopqciKQpmb3Igc25hY2sgaW4gc25hY2tzOgogICAgcHJpbnQoZiJ7c25hY2submFtZX3vvJp7c25hY2sucHJpY2V95YaGIMOXIHtzbmFjay5jb3VudH3lgIsgPSB7c25hY2suY29zdCgpfeWGhiIpCgojIDIuIOWQiOioiOOBqOS6iOeul-OCkuihqOekuuOBmeOCiwpwcmludCgiMi4g44GK44KE44Gk5Luj44Gu6ZuG6KiIIikKdG90YWwgPSB0b3RhbF9jb3N0KHNuYWNrcykKcHJpbnQoZiLlkIjoqIjvvJp7dG90YWx95YaGIikKcHJpbnQoZiLkuojnrpfvvJp7YnVkZ2V0feWGhiIpCgojIDMuIOS6iOeul-OBqOavlOOBueOCiwpwcmludCgiMy4g5LqI566X44Gu56K66KqNIikKaWYgdG90YWwgPD0gYnVkZ2V0OgogICAgcHJpbnQoZiLmrovjgorvvJp7YnVkZ2V0IC0gdG90YWx95YaGIikKZWxzZToKICAgIHByaW50KGYi5LqI566X44KSe3RvdGFsIC0gYnVkZ2V0feWGhui2heOBiOOBpuOBhOOBvuOBmeOAgiIpCg">🐧 PC向け Linux Lite</a>
+<p>実行結果</p>
+<pre><code class="lang-text">1. おやつの一覧
+かつお：120円 × 2個 = 240円
+ささみ：150円 × 3個 = 450円
+まぐろ：180円 × 2個 = 360円
+2. おやつ代の集計
+合計：1050円
+予算：1000円
+3. 予算の確認
+予算を50円超えています。</code></pre>
+<p><strong>まとめ</strong></p>
+<p>今回は、これまで学んだ変数、リスト、辞書、関数、クラス、メソッド、繰り返し、条件分岐を組み合わせて、ねこのおやつ代を集計する小さなアプリを作りました。</p>
+<p>クラスを使ってデータと処理をまとめ、リストで複数のデータを管理し、関数やメソッドを使って計算することで、プログラムを分かりやすく整理することができます。</p>
+<p>また、データを追加したり、変更したりしても、同じ処理を繰り返し利用することができます。</p>
+<p>第1回では、print() を使って文字を表示するところから始めました。</p>
+<p>そこから少しずつ学び、今回は、いくつもの処理を組み合わせて1つのアプリを作ることができました。</p>
+<p>これで、全45回のPython入門は終了です。</p>
+<p>ここまで学んできたみなさん、本当にお疲れさまでした。</p>
+<p>すべての書き方を覚えていなくても大丈夫です。分からないことがあれば、これまでのレッスンを振り返りながら、少しずつ試してみましょう。</p>
+<p>昔BASICでプログラムを作ったときのように、自分で考えたことをプログラムにして、実際に動かす楽しさを、Pythonでも味わっていただければうれしいです。</p>
+<p>身近な生活の中から題材を見つけて、ぜひ自分なりのプログラムを作って楽しんでください。</p>
+<p class="panel"><a href="../lessons/044.html">◀ 第44回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
