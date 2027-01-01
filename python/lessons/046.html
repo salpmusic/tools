@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第46回 f文字列の書式指定（桁数・小数点・そろえ） ～数字や文字を見やすく整えよう～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第46回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第46回：f文字列の書式指定（桁数・小数点・そろえ） ～数字や文字を見やすく整えよう～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li>f文字列の中で書式を指定し、小数点以下の桁数や整数を表示する幅を整えられるようになる。</li><li>文字列の左そろえ、右そろえ、中央そろえができるようになる。</li><li>0埋めや3桁区切りを使って、数字を見やすく表示できるようになる。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>前回の第45回で、Pythonの入門編が終了しました。</p>
+<p>今回からは、第46回から第75回までの中級編が始まります。</p>
+<p>中級編といっても、急に難しいことを覚える必要はありません。これまで学んだことを土台にして、焦らず、少しずつ進めていきましょう。</p>
+<p>第3回では、f文字列（f-string）を使って、文字列の中に変数の値を入れる方法を学びました。</p>
+<p>また、第4回では、計算結果を表示するときに、小数点以下の桁数を指定する方法にも少し触れました。</p>
+<p>今回は、このf文字列をもう少し詳しく学び、数字や文字を見やすく整えてみましょう。</p>
+<p>昔のBASICでは、PRINT USING を使って、数字を表示する桁数や、小数点以下の桁数を指定することができました。</p>
+<p>たとえば、次のような書き方です。</p>
+<pre><code class="lang-text">X = 12.375
+PRINT USING "###.##"; X</code></pre>
+<p>このように、数字をどのような形で表示するかを指定していました。</p>
+<p>なお、BASICの種類によって、PRINT USING が使えるかどうかや、書き方は異なります。</p>
+<p>Pythonでは、f文字列の中で、変数のあとにコロン（:）を書き、そのあとに表示の形を指定することができます。</p>
+<pre><code class="lang-text">x = 12.375
+print(f"{x:.2f}")</code></pre>
+<p>このように書くと、小数点以下2桁で数字を表示することができます。</p>
+<p>BASICとPythonの書き方を比べてみましょう。</p>
+<table><tr><th>内容</th><th>BASIC</th><th>Python</th></tr><tr><td>数字や文字を表示する</td><td>PRINT</td><td>print()</td></tr><tr><td>数字の表示形式を指定する</td><td>PRINT USING など</td><td>f文字列の書式指定</td></tr><tr><td>小数点以下の桁数を指定する</td><td>PRINT USING "###.##" など</td><td>{x:.2f}</td></tr><tr><td>表示する幅を指定する</td><td>PRINT USING など</td><td>{n:5d}</td></tr><tr><td>文字の位置をそろえる</td><td>空白や表示位置を調整する</td><td>{s:&lt;10} など</td></tr></table>
+<p>数字や文字の表示を整えることができると、買い物の明細や集計結果なども見やすくなります。</p>
+<p>今回は、ねこのおやつの量や個数、名前、金額などを例にして、書式指定の基本を学んでいきましょう。</p>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python"># 表示するデータを用意する
+x = 12.375
+n = 7
+s = "Tama"
+total = 1234567
+
+# 1. 小数点以下の桁数を指定する
+print("1. 小数点以下の桁数")
+print(f"{x:.2f} g")
+print(f"元の値：{x}")
+
+# 2. 整数を表示する幅を指定する
+print("2. 整数の幅")
+print(f"[{n:5d}]")
+
+# 3. 文字列の位置をそろえる
+print("3. 文字列のそろえ")
+print(f"[{s:&lt;10}]")
+print(f"[{s:&gt;10}]")
+print(f"[{s:^10}]")
+
+# 4. 足りない桁を0で埋める
+print("4. 0埋め")
+print(f"{n:03d}")
+
+# 5. 数字を3桁ずつ区切る
+print("5. 3桁区切り")
+print(f"{total:,}円")</code></pre>
+<a class="run" href="../run.html?py=lessons/046.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/046.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/046.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. 小数点以下の桁数
+12.38 g
+元の値：12.375
+2. 整数の幅
+[    7]
+3. 文字列のそろえ
+[Tama      ]
+[      Tama]
+[   Tama   ]
+4. 0埋め
+007
+5. 3桁区切り
+1,234,567円</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li>f文字列では、コロン（:）のあとに書式を指定することができます。</li></ul>
+<pre><code class="lang-text">f"{変数:書式}"</code></pre>
+<p>  第3回で学んだf文字列では、波かっこ（{}）の中に変数を書き、その値を文字列の中に入れていました。</p>
+<p>  波かっこの中で、変数のあとにコロン（:）を書くと、その値をどのような形で表示するかを指定することができます。</p>
+<p>  このような書き方を「書式指定」といいます。</p>
+<ul><li>小数点以下の桁数を指定するには、<code>.2f</code> などを使います。</li></ul>
+<pre><code class="lang-text">x = 12.375
+print(f"{x:.2f} g")</code></pre>
+<p>  <code>.2f</code> は、小数点以下2桁で表示するという意味です。</p>
+<p>  今回は、12.375 が丸められ、12.38 と表示されます。</p>
+<p>  小数点以下1桁で表示したいときは <code>.1f</code>、3桁で表示したいときは <code>.3f</code> と書きます。</p>
+<p>  また、8.5 を <code>.2f</code> で表示すると、8.50 のように、足りない桁には0が付きます。</p>
+<p>  おやつの重さや平均値などを表示するときに便利ですね。</p>
+<p>  なお、書式指定によって変わるのは、表示するための文字列です。元の変数の値が変わるわけではありません。</p>
+<pre><code class="lang-text">print(f"元の値：{x}")</code></pre>
+<p>  このように、書式を指定せずに表示すると、元の値である12.375が表示されます。</p>
+<ul><li>整数を表示する幅を指定するには、<code>5d</code> などを使います。</li></ul>
+<pre><code class="lang-text">n = 7
+print(f"[{n:5d}]")</code></pre>
+<p>  <code>d</code> は、整数を10進数で表示するための指定です。</p>
+<p>  <code>5d</code> と書くと、全体を最低5文字分の幅で表示します。</p>
+<p>  今回は、数字の7の左側に4つの空白が入ります。</p>
+<pre><code class="lang-text">[    7]</code></pre>
+<p>  空白の位置が分かりやすいように、今回は角かっこ（[ ]）で囲んで表示しています。</p>
+<p>  なお、5文字分という指定は、表示する幅の最小値です。</p>
+<p>  数字が6桁以上ある場合でも、数字が途中で切り取られることはありません。</p>
+<p>  桁数の異なる数字を縦に並べるときなどに便利です。</p>
+<ul><li>文字列は、左そろえ、右そろえ、中央そろえで表示することができます。</li></ul>
+<pre><code class="lang-text">s = "Tama"
+print(f"[{s:&lt;10}]")
+print(f"[{s:&gt;10}]")
+print(f"[{s:^10}]")</code></pre>
+<p>  今回は、ねこの名前である Tama を、10文字分の幅で表示しています。</p>
+<p>  そろえる位置は、次の記号で指定します。</p>
+<table><tr><th>書式</th><th>意味</th></tr><tr><td>&lt;10</td><td>10文字分の幅で左そろえ</td></tr><tr><td>&gt;10</td><td>10文字分の幅で右そろえ</td></tr><tr><td>^10</td><td>10文字分の幅で中央そろえ</td></tr></table>
+<p>  実行すると、次のように表示されます。</p>
+<pre><code class="lang-text">[Tama      ]
+[      Tama]
+[   Tama   ]</code></pre>
+<p>  左そろえでは右側に、右そろえでは左側に空白が入ります。</p>
+<p>  中央そろえでは、文字列の両側に空白が入ります。</p>
+<p>  なお、漢字やひらがななどの全角文字は、画面上で半角文字より広く表示されることがあります。</p>
+<p>  そのため、今回は位置の違いが分かりやすいように、半角の英字を使っています。</p>
+<ul><li>足りない桁を0で埋めるには、<code>03d</code> などを使います。</li></ul>
+<pre><code class="lang-text">n = 7
+print(f"{n:03d}")</code></pre>
+<p>  <code>03d</code> は、整数を最低3文字分の幅で表示し、足りない部分を0で埋めるという意味です。</p>
+<p>  今回は、7の左側に2つの0が付き、007と表示されます。</p>
+<p>  たとえば、商品の番号や整理番号などを、001、002、003のようにそろえて表示したいときに便利です。</p>
+<p>  数字が指定した幅より長い場合でも、数字が途中で切り取られることはありません。</p>
+<ul><li>大きな数字を3桁ずつ区切るには、カンマ（,）を使います。</li></ul>
+<pre><code class="lang-text">total = 1234567
+print(f"{total:,}円")</code></pre>
+<p>  コロンのあとにカンマを書くと、整数を右から3桁ずつ区切って表示することができます。</p>
+<pre><code class="lang-text">1,234,567円</code></pre>
+<p>  大きな数字でも、3桁ずつ区切ることで、金額などが読みやすくなりますね。</p>
+<p>  買い物の合計金額や、売上の集計結果などを表示するときに便利です。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li>ねこのおやつの重さを8.5グラムとして、小数点以下2桁で表示してみましょう。</li></ol>
+<p>   ヒント：変数 <code>x</code> に 8.5 を入れ、<code>.2f</code> を使って表示してみましょう。</p>
+<ol><li>ねこのおやつの個数を12個として、5文字分の幅で表示してみましょう。また、0埋めを使って3桁で表示してみましょう。</li></ol>
+<p>   ヒント：変数 <code>n</code> に 12 を入れ、<code>5d</code> と <code>03d</code> を使ってみましょう。空白が分かるように、5文字分の幅で表示するときは角かっこで囲んでください。</p>
+<ol><li>ねこの名前を Momo、おやつ代の合計を12500円として表示してみましょう。名前は10文字分の幅で中央そろえにし、合計金額は3桁ずつ区切って表示してください。</li></ol>
+<p>   ヒント：中央そろえには <code>^10</code>、3桁区切りにはカンマ（,）を使います。名前は角かっこで囲んで表示してみましょう。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python"># 表示するデータを用意する
+x = 8.5
+n = 12
+s = "Momo"
+total = 12500
+
+# 1. 小数点以下2桁で表示する
+print(f"{x:.2f} g")
+
+# 2. 整数の幅と0埋め
+print(f"[{n:5d}]")
+print(f"{n:03d}")
+
+# 3. 中央そろえと3桁区切り
+print(f"[{s:^10}]")
+print(f"{total:,}円")</code></pre>
+<a class="run" href="../run.html#py=IyDooajnpLrjgZnjgovjg4fjg7zjgr_jgpLnlKjmhI_jgZnjgosKeCA9IDguNQpuID0gMTIKcyA9ICJNb21vIgp0b3RhbCA9IDEyNTAwCgojIDEuIOWwj-aVsOeCueS7peS4izLmoYHjgafooajnpLrjgZnjgosKcHJpbnQoZiJ7eDouMmZ9IGciKQoKIyAyLiDmlbTmlbDjga7luYXjgagw5Z-L44KBCnByaW50KGYiW3tuOjVkfV0iKQpwcmludChmIntuOjAzZH0iKQoKIyAzLiDkuK3lpK7jgZ3jgo3jgYjjgagz5qGB5Yy65YiH44KKCnByaW50KGYiW3tzOl4xMH1dIikKcHJpbnQoZiJ7dG90YWw6LH3lhoYiKQo">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=IyDooajnpLrjgZnjgovjg4fjg7zjgr_jgpLnlKjmhI_jgZnjgosKeCA9IDguNQpuID0gMTIKcyA9ICJNb21vIgp0b3RhbCA9IDEyNTAwCgojIDEuIOWwj-aVsOeCueS7peS4izLmoYHjgafooajnpLrjgZnjgosKcHJpbnQoZiJ7eDouMmZ9IGciKQoKIyAyLiDmlbTmlbDjga7luYXjgagw5Z-L44KBCnByaW50KGYiW3tuOjVkfV0iKQpwcmludChmIntuOjAzZH0iKQoKIyAzLiDkuK3lpK7jgZ3jgo3jgYjjgagz5qGB5Yy65YiH44KKCnByaW50KGYiW3tzOl4xMH1dIikKcHJpbnQoZiJ7dG90YWw6LH3lhoYiKQo">🐧 PC向け Linux Lite</a>
+<p>実行結果</p>
+<pre><code class="lang-text">8.50 g
+[   12]
+012
+[   Momo   ]
+12,500円</code></pre>
+<p><strong>まとめ</strong></p>
+<p>今回は、f文字列の書式指定を使って、数字や文字を見やすく整える方法を学びました。</p>
+<p>f文字列の中で、変数のあとにコロン（:）を書き、そのあとに書式を指定することで、小数点以下の桁数や、表示する幅を整えることができます。</p>
+<p>また、左そろえ、右そろえ、中央そろえ、0埋め、3桁区切りなどを使うことで、表示する内容を読みやすくすることができます。</p>
+<p>書式指定によって変わるのは、表示するための文字列であり、元の変数の値は変わりません。</p>
+<p>昔のBASICで PRINT USING を使って計算結果を見やすく表示していたように、Pythonでも、表示の形を自由に整えることができます。</p>
+<p>すべての書式を一度に覚えなくても大丈夫です。実際に数字や文字を変えながら、少しずつ使い方に慣れていきましょう。</p>
+<p class="panel"><a href="../lessons/045.html">◀ 第45回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
