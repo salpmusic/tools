@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python入門 第47回 リスト内包表記 ～さまざまなデータからリストや辞書を作ろう～ | salp Tools</title><link rel="stylesheet" href="../style.css"></head>
+<body><div class="wrap"><div class="crumb"><a href="../../">salp Tools</a> › <a href="../">Python入門</a> › 第47回</div>
+<div class="hero"><p class="catch">今1番人気のプログラミング言語 Python入門</p><h1>第47回：リスト内包表記 ～さまざまなデータからリストや辞書を作ろう～</h1><p class="note">※<a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index 2026年10月</a></p></div>
+<p><strong>目標</strong></p>
+<ul><li>リスト内包表記の中で、条件によって新しいリストに入れる値を選べるようになる。</li><li>文字列やタプル、辞書からリストを作ったり、二重ループを使ってデータをひとまとめにしたりできるようになる。</li><li>辞書内包表記や集合内包表記との違いを知り、処理の内容に合わせて読みやすい書き方を選べるようになる。</li></ul>
+<p><strong>BASICとの比較</strong></p>
+<p>前回は、f文字列の書式指定を使って、数字や文字を見やすく整える方法を学びました。今回は、複数のデータを整理して、新しいリストや辞書を作る方法をもう少し詳しく学んでいきましょう。</p>
+<p>第21回では、for と append() を使って値を集める処理を、リスト内包表記で短く書く方法を学びました。また、for の後ろに if を書くことで、条件に合う値だけを集めることができました。</p>
+<p>たとえば、ねこのおやつの重さから、10グラム以上のものだけを集めるときは、次のように書くことができます。</p>
+<pre><code class="lang-text">weights = [5, 10, 15]
+result = [w for w in weights if w &gt;= 10]
+print(result)</code></pre>
+<p>今回は、条件に合う値だけを集める方法に加えて、条件によってリストに入れる値を変える方法も学びます。</p>
+<p>昔のBASICでは、FOR...NEXT と IF...THEN...ELSE を組み合わせて、条件によって配列に入れる値を変えることができました。</p>
+<p>たとえば、配列 A の値が0以上ならそのまま配列 B に入れ、負の数なら0を入れるという処理です。</p>
+<p>BASICでの考え方を、短い疑似例で見てみましょう。</p>
+<pre><code class="lang-text">FOR I = 1 TO 4
+  IF A(I) &gt;= 0 THEN B(I) = A(I) ELSE B(I) = 0
+NEXT I</code></pre>
+<p>この場合、元の配列と新しい配列のデータの個数は同じです。</p>
+<p>一方、0以上の値だけを別の配列に集める場合は、条件に合ったときだけ値を入れ、入れる位置を進めるという処理が必要になります。</p>
+<p>Pythonでは、この2つの処理を、内包表記の中で if を書く位置によって区別することができます。</p>
+<table><tr><th>やりたいこと</th><th>BASICでの考え方</th><th>Pythonの書き方</th></tr><tr><td>条件によって入れる値を変える</td><td>IF...THEN...ELSE で値を選ぶ</td><td><code>[x if x &gt;= 0 else 0 for x in numbers]</code></td></tr><tr><td>条件に合う値だけを集める</td><td>IF で調べ、条件に合うときだけ配列に入れる</td><td><code>[x for x in numbers if x &gt;= 0]</code></td></tr><tr><td>複数のデータの集まりをひとまとめにする</td><td>FOR...NEXT を二重に使う</td><td><code>[item for group in groups for item in group]</code></td></tr></table>
+<p>また、Pythonの内包表記では、リストだけでなく、文字列やタプル、辞書などからも値を取り出すことができます。</p>
+<p>今回は、ねこのおやつや買い物などの身近なデータを使って、一つずつ書き方を見ていきましょう。</p>
+<p><strong>コード</strong></p>
+<pre><code class="lang-python"># 1. 条件によって値を選ぶ・絞り込む
+print("1. 値の選択と絞り込み")
+numbers = [10, -3, 5, -2]
+selected = [x if x &gt;= 0 else 0 for x in numbers]
+filtered = [x for x in numbers if x &gt;= 0]
+print(selected)
+print(filtered)
+print(numbers)
+
+# 2. 文字列・タプル・辞書からリストを作る
+print("2. さまざまなデータ")
+name = "Tama"
+print([c.upper() for c in name])
+weights = (5, 10, 15)
+print([w * 2 for w in weights])
+prices = {"クッキー": 120, "ジャーキー": 200}
+print([f"{name}: {price}円" for name, price in prices.items()])
+
+# 3. 二重ループでひとまとめにする
+print("3. 二重ループ")
+groups = [[5, 10], [15, 20]]
+items = []
+for group in groups:
+    for item in group:
+        items.append(item)
+print(items)
+flat = [item for group in groups for item in group]
+print(flat)
+
+# 4. 辞書内包表記と集合内包表記
+print("4. 辞書と集合")
+print({name: price * 2 for name, price in prices.items()})
+snacks = ["魚", "肉", "魚"]
+unique = {snack for snack in snacks}
+print(sorted(unique))
+
+# 5. 表示だけが目的なら通常のfor文を使う
+print("5. 表示だけならfor文")
+for snack in snacks:
+    print(snack)</code></pre>
+<a class="run" href="../run.html?py=lessons/047.py">🐍 ブラウザで実行（軽量版）</a>
+<a class="run colab" href="https://colab.research.google.com/github/salpmusic/tools/blob/main/python/lessons/047.ipynb" target="_blank" rel="noopener">📒 Colabで開く</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html?py=../python/lessons/047.py">🐧 PC向け Linux Lite</a>
+<p><strong>実行結果の例</strong></p>
+<pre><code class="lang-text">1. 値の選択と絞り込み
+[10, 0, 5, 0]
+[10, 5]
+[10, -3, 5, -2]
+2. さまざまなデータ
+['T', 'A', 'M', 'A']
+[10, 20, 30]
+['クッキー: 120円', 'ジャーキー: 200円']
+3. 二重ループ
+[5, 10, 15, 20]
+[5, 10, 15, 20]
+4. 辞書と集合
+{'クッキー': 240, 'ジャーキー': 400}
+['肉', '魚']
+5. 表示だけならfor文
+魚
+肉
+魚</code></pre>
+<p><strong>ポイント</strong></p>
+<ul><li>条件によってリストに入れる値を変えるには、for の前に if と else を書きます。</li></ul>
+<pre><code class="lang-text">selected = [x if x &gt;= 0 else 0 for x in numbers]</code></pre>
+<p>  <code>x if x &gt;= 0 else 0</code> の部分は、x が0以上なら x を、そうでなければ0を使うという意味です。</p>
+<p>  このように、条件によって値を選ぶ書き方を「条件式」といいます。</p>
+<p>  条件式の基本の形は、次のようになります。</p>
+<pre><code class="lang-text">条件が成り立つときの値 if 条件 else 条件が成り立たないときの値</code></pre>
+<p>  第23回では、辞書内包表記の中で、条件によって値を選ぶ方法を学びました。同じ考え方をリスト内包表記でも使うことができます。</p>
+<p>  今回は、元のリストにある負の数を0に置き換えた新しいリストを作っています。</p>
+<pre><code class="lang-text">[10, 0, 5, 0]</code></pre>
+<p>  元のリストに4個の値があるので、新しいリストにも4個の値が入ります。</p>
+<ul><li>値を選ぶ条件式と、絞り込む if の違いを覚えておきましょう。</li></ul>
+<pre><code class="lang-text">selected = [x if x &gt;= 0 else 0 for x in numbers]
+filtered = [x for x in numbers if x &gt;= 0]</code></pre>
+<p>  1つ目は、すべての要素について、条件によって入れる値を選んでいます。</p>
+<p>  2つ目は、第21回で学んだように、条件に合う要素だけを新しいリストに入れています。</p>
+<table><tr><th>if を書く位置</th><th>意味</th><th>今回の結果</th></tr><tr><td>for の前（if と else）</td><td>条件によって入れる値を選ぶ</td><td>[10, 0, 5, 0]</td></tr><tr><td>for の後ろ（if）</td><td>条件に合う要素だけを入れる</td><td>[10, 5]</td></tr></table>
+<p>  for の前に条件式を書く場合は、else も必要です。</p>
+<p>  for の後ろに絞り込む条件を書く場合は、else は書きません。</p>
+<p>  どちらも新しいリストを作る処理なので、今回の書き方では元のリスト numbers の内容は変わりません。</p>
+<ul><li>文字列からもリストを作ることができます。</li></ul>
+<pre><code class="lang-text">name = "Tama"
+print([c.upper() for c in name])</code></pre>
+<p>  文字列を for でたどると、1文字ずつ取り出すことができます。</p>
+<p>  今回は、第34回で学んだ upper() を使って、それぞれの文字を大文字にしてから新しいリストに入れています。</p>
+<pre><code class="lang-text">['T', 'A', 'M', 'A']</code></pre>
+<p>  できあがるのは1つの文字列ではなく、1文字ずつ入ったリストです。</p>
+<ul><li>タプルからもリストを作ることができます。</li></ul>
+<pre><code class="lang-text">weights = (5, 10, 15)
+print([w * 2 for w in weights])</code></pre>
+<p>  第24回で学んだタプルも、リストと同じように for で値を取り出すことができます。</p>
+<p>  今回は、おやつの重さをそれぞれ2倍にしたリストを作っています。</p>
+<pre><code class="lang-text">[10, 20, 30]</code></pre>
+<p>  元のデータがタプルでも、角かっこ（[ ]）を使った内包表記で作られるのはリストです。</p>
+<ul><li>辞書の items() を使うと、キーと値を取り出してリストを作ることができます。</li></ul>
+<pre><code class="lang-text">prices = {"クッキー": 120, "ジャーキー": 200}
+print([f"{name}: {price}円" for name, price in prices.items()])</code></pre>
+<p>  第18回では、items() を使って、辞書のキーと値をいっしょに取り出す方法を学びました。</p>
+<p>  今回は、商品名を name に、金額を price に取り出しています。</p>
+<p>  そして、f文字列を使って、商品名と金額を1つの文字列にまとめています。</p>
+<pre><code class="lang-text">['クッキー: 120円', 'ジャーキー: 200円']</code></pre>
+<p>  買い物の明細など、表示するための文字列をあらかじめ集めておきたいときに便利です。</p>
+<ul><li>内包表記の中に for を2つ書くこともできます。</li></ul>
+<pre><code class="lang-text">groups = [[5, 10], [15, 20]]</code></pre>
+<p>  今回は、2つのリストに分かれているおやつの重さを、1つのリストにまとめてみましょう。</p>
+<p>  通常の for 文を使うと、次のように書くことができます。</p>
+<pre><code class="lang-text">items = []
+for group in groups:
+    for item in group:
+        items.append(item)</code></pre>
+<p>  外側の for でリストを1つずつ取り出し、内側の for でその中の値を1つずつ取り出しています。</p>
+<p>  これをリスト内包表記で書くと、次のようになります。</p>
+<pre><code class="lang-text">flat = [item for group in groups for item in group]</code></pre>
+<p>  for が2つある場合は、左から順に、外側のループ、内側のループとなります。</p>
+<p>  最初の group から5と10を取り出し、次の group から15と20を取り出します。</p>
+<p>  どちらの書き方でも、結果は同じになります。</p>
+<pre><code class="lang-text">[5, 10, 15, 20]</code></pre>
+<p>  このように、複数のリストに分かれている値を、1つの平らなリストにまとめることができます。</p>
+<ul><li>辞書内包表記や集合内包表記も、リスト内包表記と似た書き方をします。</li></ul>
+<p>  第22回では、辞書内包表記を学びました。</p>
+<pre><code class="lang-text">{name: price * 2 for name, price in prices.items()}</code></pre>
+<p>  波かっこ（{ }）の中に、キーと値をコロン（:）で区切って書くと、新しい辞書を作ることができます。</p>
+<p>  今回は、商品名はそのままにして、金額を2倍にした辞書を作っています。</p>
+<pre><code class="lang-text">{'クッキー': 240, 'ジャーキー': 400}</code></pre>
+<p>  また、波かっこの中に、キーと値の組ではなく、1つの値を作る式を書くと、集合内包表記になります。</p>
+<pre><code class="lang-text">snacks = ["魚", "肉", "魚"]
+unique = {snack for snack in snacks}
+print(sorted(unique))</code></pre>
+<p>  第33回で学んだように、集合（set）には同じ値が重複して入りません。</p>
+<p>  今回は、「魚」が2回ありますが、集合の中には1つだけ入ります。</p>
+<p>  集合には、リストのような決まった並び順がありません。そのため、今回は sorted() を使って、並べ替えたリストにしてから表示しています。</p>
+<pre><code class="lang-text">['肉', '魚']</code></pre>
+<p>  それぞれの内包表記の書き方を整理してみましょう。</p>
+<table><tr><th>種類</th><th>基本の書き方</th><th>作られるもの</th></tr><tr><td>リスト内包表記</td><td><code>[式 for 変数 in データ]</code></td><td>リスト</td></tr><tr><td>辞書内包表記</td><td><code>{キー: 値 for 変数 in データ}</code></td><td>辞書</td></tr><tr><td>集合内包表記</td><td><code>{式 for 変数 in データ}</code></td><td>集合</td></tr></table>
+<p>  かっこの種類や、キーと値を区切るコロンの有無によって、作られるデータの種類が異なります。</p>
+<ul><li>内包表記を使わないほうが読みやすい場合もあります。</li></ul>
+<p>  内包表記を使うと、短い処理を1行にまとめることができます。</p>
+<p>  しかし、条件やループが多くなり、1行では処理の内容が分かりにくくなることもあります。</p>
+<p>  また、途中で break を使って繰り返しを終えたいときや、try と except を使ってエラーに対応したいときは、通常の for 文を使いましょう。</p>
+<p>  今回のコードの5では、おやつの名前を1つずつ表示しています。</p>
+<pre><code class="lang-text">for snack in snacks:
+    print(snack)</code></pre>
+<p>  このように、表示することだけが目的なら、新しいリストを作る必要はありません。</p>
+<p>  内包表記は、新しいリストや辞書、集合を作るときに便利な書き方です。</p>
+<p>  プログラムを短く書くことだけを考えるのではなく、あとから読んだときに処理の内容が分かりやすい書き方を選びましょう。</p>
+<p><strong>ミニ課題</strong></p>
+<ol><li>数字のリストを <code>[8, -2, 0, 12]</code> として、負の数を0に置き換えた新しいリストを作り、表示してみましょう。</li></ol>
+<p>   ヒント：for の前に <code>x if x &gt;= 0 else 0</code> と書いてみましょう。</p>
+<ol><li>1と同じ数字のリストから、0以上の値だけを集めた新しいリストを作り、表示してみましょう。</li></ol>
+<p>   ヒント：for の後ろに <code>if x &gt;= 0</code> と書いてみましょう。1の結果と、リストに入っている値の個数を比べてみてください。</p>
+<ol><li>ねこのおやつのリストを <code>[["魚", "肉"], ["チーズ"]]</code> として、すべてのおやつの名前を1つのリストにまとめて表示してみましょう。</li></ol>
+<p>   ヒント：本編の3と同じように、内包表記の中に for を2つ書いてみましょう。</p>
+<p><strong>答え例</strong></p>
+<pre><code class="lang-python"># 1. 負の数を0に置き換える
+numbers = [8, -2, 0, 12]
+print([x if x &gt;= 0 else 0 for x in numbers])
+
+# 2. 0以上の値だけを集める
+print([x for x in numbers if x &gt;= 0])
+
+# 3. 複数のリストを1つにまとめる
+groups = [["魚", "肉"], ["チーズ"]]
+print([item for group in groups for item in group])</code></pre>
+<a class="run" href="../run.html#py=IyAxLiDosqDjga7mlbDjgpIw44Gr572u44GN5o-b44GI44KLCm51bWJlcnMgPSBbOCwgLTIsIDAsIDEyXQpwcmludChbeCBpZiB4ID49IDAgZWxzZSAwIGZvciB4IGluIG51bWJlcnNdKQoKIyAyLiAw5Lul5LiK44Gu5YCk44Gg44GR44KS6ZuG44KB44KLCnByaW50KFt4IGZvciB4IGluIG51bWJlcnMgaWYgeCA-PSAwXSkKCiMgMy4g6KSH5pWw44Gu44Oq44K544OI44KSMeOBpOOBq-OBvuOBqOOCgeOCiwpncm91cHMgPSBbWyLprZoiLCAi6IKJIl0sIFsi44OB44O844K6Il1dCnByaW50KFtpdGVtIGZvciBncm91cCBpbiBncm91cHMgZm9yIGl0ZW0gaW4gZ3JvdXBdKQo">▶ このコードを実行（軽量版）</a>
+<a class="run small" href="../../salp-linux/salp-linux-lite.html#py=IyAxLiDosqDjga7mlbDjgpIw44Gr572u44GN5o-b44GI44KLCm51bWJlcnMgPSBbOCwgLTIsIDAsIDEyXQpwcmludChbeCBpZiB4ID49IDAgZWxzZSAwIGZvciB4IGluIG51bWJlcnNdKQoKIyAyLiAw5Lul5LiK44Gu5YCk44Gg44GR44KS6ZuG44KB44KLCnByaW50KFt4IGZvciB4IGluIG51bWJlcnMgaWYgeCA-PSAwXSkKCiMgMy4g6KSH5pWw44Gu44Oq44K544OI44KSMeOBpOOBq-OBvuOBqOOCgeOCiwpncm91cHMgPSBbWyLprZoiLCAi6IKJIl0sIFsi44OB44O844K6Il1dCnByaW50KFtpdGVtIGZvciBncm91cCBpbiBncm91cHMgZm9yIGl0ZW0gaW4gZ3JvdXBdKQo">🐧 PC向け Linux Lite</a>
+<p>実行結果</p>
+<pre><code class="lang-text">[8, 0, 0, 12]
+[8, 0, 12]
+['魚', '肉', 'チーズ']</code></pre>
+<p><strong>まとめ</strong></p>
+<p>今回は、第21回で学んだリスト内包表記をもう少し詳しく学びました。</p>
+<p>for の前に if と else を使った条件式を書くと、条件によって新しいリストに入れる値を選ぶことができます。一方、for の後ろに if を書くと、条件に合う要素だけを集めることができます。</p>
+<p>また、リストだけでなく、文字列やタプル、辞書からも新しいリストを作ることができます。</p>
+<p>for を2つ組み合わせることで、複数のリストに分かれているデータを1つのリストにまとめることもできました。</p>
+<p>リスト内包表記、辞書内包表記、集合内包表記は、似た考え方で新しいデータの集まりを作ることができます。</p>
+<p>すべての処理を内包表記で書く必要はありません。通常の for 文も使いながら、処理の内容に合わせて、分かりやすい書き方を選んでいきましょう。</p>
+<p class="panel"><a href="../lessons/046.html">◀ 第46回</a> · <a href="../">レッスン一覧</a> · <a href="../manual.html">入門編マニュアル</a></p>
+<footer>salp Tools · Python入門コーナー · コードは <a href="../run.html">軽量版 Python実行</a>(スマホOK)で実行できます。PCでは <a href="../../salp-linux/salp-linux-lite.html">salp Linux Lite</a>(ブラウザ上のDebian 10 / Python 3.7・重い)でも動作確認しています。</footer>
+</div></body></html>
