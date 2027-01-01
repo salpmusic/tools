@@ -9018,7 +9018,426 @@ const SCENES = {
         }
       }
     ]
+  },
+
+  florist4: {
+    id: "florist4",
+    icon: "💐",
+    zoom: true,
+    title: {
+      ja: "💐 花屋さん4",
+      en: "💐 Flower Shop 4",
+      es: "💐 Floristería 4",
+      fr: "💐 Fleuriste 4",
+      de: "💐 Blumenladen 4",
+      zh: "💐 花店 4",
+      ko: "💐 꽃집 4"
+    },
+
+    background: "florist4.webp",
+    subtitle: "単語学習 花屋さん4編(拡大表示つき)",
+    documentTitle: "SALP WORDS | 単語学習 花屋さん4編",
+    alt: "秋から冬の花が並ぶ花屋さんの店内のイラスト",
+    ariaLabel: "花屋さん4の単語学習",
+    help: "花や道具をタッチすると名前を読み上げ、大きく拡大して解説も見られます。「🔊 解説を読む」で解説を読み上げます。もう一度タッチ(またはEsc)で戻ります。",
+    promptJa: "花屋さんの物を選んでください",
+
+    items: [
+      {
+        id: "luculia",
+        emoji: "🌸",
+        x: 2,
+        y: 20,
+        w: 13,
+        h: 26,
+        z: 40,
+        words: {
+          ja: { word: "ルクリア", reading: "るくりあ" },
+          en: { word: "Luculia", reading: "loo-KOO-lee-uh" },
+          es: { word: "Luculia", reading: "loo-KOO-lya" },
+          fr: { word: "Luculia", reading: "lü-kü-LYA" },
+          de: { word: "Luculia", reading: "loo-KOO-lya" },
+          zh: { word: "露克丽亚", reading: "lùkèlìyà" },
+          ko: { word: "루쿨리아", reading: "rukullia" }
+        },
+        desc: {
+          ja: "淡いピンクの花が丸く集まって咲きます。",
+          en: "Soft pink flowers bloom in clusters.",
+          es: "Las flores rosa pálido crecen en racimos.",
+          fr: "Les fleurs rose pâle poussent en bouquets.",
+          de: "Zartrosa Blüten wachsen in Büscheln.",
+          zh: "淡粉色的小花成簇开放。",
+          ko: "연분홍색 꽃들이 모여서 피어요."
+        }
+      },
+
+      {
+        id: "japaneseSwertia",
+        emoji: "💮",
+        x: 15,
+        y: 16,
+        w: 13,
+        h: 30,
+        z: 40,
+        words: {
+          ja: { word: "センブリ", reading: "せんぶり" },
+          en: { word: "Japanese swertia", reading: "jap-uh-NEEZ SWUR-tee-uh" },
+          es: { word: "Swertia japonesa", reading: "SWER-tya ha-po-NE-sa" },
+          fr: { word: "Swertia du Japon", reading: "SWER-tya dü zha-POHN" },
+          de: { word: "Japanische Swertia", reading: "ya-PA-ni-she SWER-tsya" },
+          zh: { word: "日本獐牙菜", reading: "rìběn zhāngyácài" },
+          ko: { word: "쓴풀", reading: "sseunpul" }
+        },
+        desc: {
+          ja: "白い花びらに細い紫の線があります。",
+          en: "White petals have thin purple lines.",
+          es: "Los pétalos blancos tienen finas líneas moradas.",
+          fr: "Les pétales blancs ont de fines lignes violettes.",
+          de: "Die weißen Blütenblätter haben feine violette Linien.",
+          zh: "白色花瓣上有细细的紫色条纹。",
+          ko: "하얀 꽃잎에 가느다란 보라색 줄무늬가 있어요."
+        }
+      },
+
+      {
+        id: "heath",
+        emoji: "🪴",
+        x: 28,
+        y: 10,
+        w: 13,
+        h: 34,
+        z: 40,
+        words: {
+          ja: { word: "エリカ", reading: "えりか" },
+          en: { word: "Heath", reading: "HEETH" },
+          es: { word: "Brezo", reading: "BRE-tho" },
+          fr: { word: "Bruyère", reading: "brü-YAIR" },
+          de: { word: "Erika", reading: "e-REE-ka" },
+          zh: { word: "欧石楠", reading: "ōushínán" },
+          ko: { word: "에리카", reading: "erika" }
+        },
+        desc: {
+          ja: "小さな釣鐘のような花が枝に並びます。",
+          en: "Tiny bell-shaped flowers grow along the branches.",
+          es: "Pequeñas flores en forma de campana cubren las ramas.",
+          fr: "De petites fleurs en cloche couvrent les branches.",
+          de: "Kleine glockenförmige Blüten wachsen an den Zweigen.",
+          zh: "小小的钟形花朵开在枝条上。",
+          ko: "작은 종 모양의 꽃들이 가지에 달려 있어요."
+        }
+      },
+
+      {
+        id: "flannelFlower",
+        emoji: "🤍",
+        x: 41,
+        y: 18,
+        w: 11,
+        h: 27,
+        z: 40,
+        words: {
+          ja: { word: "フランネルフラワー", reading: "ふらんねるふらわー" },
+          en: { word: "Flannel flower", reading: "FLAN-ul FLOW-er" },
+          es: { word: "Flor de franela", reading: "flor de fra-NE-la" },
+          fr: { word: "Fleur de flanelle", reading: "flur dü fla-NEL" },
+          de: { word: "Flanellblume", reading: "fla-NEL-bloo-muh" },
+          zh: { word: "绒毛花", reading: "róngmáohuā" },
+          ko: { word: "플란넬플라워", reading: "peullannelpeullawo" }
+        },
+        desc: {
+          ja: "白い星のような花は、ふわふわに見えます。",
+          en: "The white star-shaped flower looks soft and fuzzy.",
+          es: "La flor blanca en forma de estrella parece suave.",
+          fr: "La fleur blanche en forme d'étoile semble douce.",
+          de: "Die weiße sternförmige Blüte sieht weich und flauschig aus.",
+          zh: "白色的星形花朵看起来毛茸茸的。",
+          ko: "하얀 별 모양의 꽃이 보송보송해 보여요."
+        }
+      },
+
+      {
+        id: "pinkKnotweed",
+        emoji: "💗",
+        x: 52.5,
+        y: 30,
+        w: 9.5,
+        h: 15,
+        z: 48,
+        words: {
+          ja: { word: "ヒメツルソバ", reading: "ひめつるそば" },
+          en: { word: "Pink knotweed", reading: "PINGK NOT-weed" },
+          es: { word: "Persicaria de flores rosas", reading: "per-si-KA-rya de FLO-res RO-sas" },
+          fr: { word: "Persicaire à fleurs roses", reading: "per-si-KAIR a flur roz" },
+          de: { word: "Rosa Knöterich", reading: "RO-za KNÖ-tuh-rish" },
+          zh: { word: "头花蓼", reading: "tóuhuāliǎo" },
+          ko: { word: "분홍머리여뀌", reading: "bunhongmeoriyeokwi" }
+        },
+        desc: {
+          ja: "小さなピンクの花が丸く集まります。",
+          en: "Tiny pink flowers form round clusters.",
+          es: "Pequeñas flores rosas forman grupos redondos.",
+          fr: "De petites fleurs roses forment des boules.",
+          de: "Kleine rosa Blüten bilden runde Büschel.",
+          zh: "粉色小花聚成圆圆的花球。",
+          ko: "작은 분홍색 꽃들이 둥글게 모여 있어요."
+        }
+      },
+
+      {
+        id: "leopardPlant",
+        emoji: "🌼",
+        x: 63,
+        y: 14,
+        w: 12,
+        h: 32,
+        z: 40,
+        words: {
+          ja: { word: "ツワブキ", reading: "つわぶき" },
+          en: { word: "Leopard plant", reading: "LEP-erd plant" },
+          es: { word: "Farfugio japonés", reading: "far-FU-hyo ha-po-NES" },
+          fr: { word: "Farfugium du Japon", reading: "far-fü-ZHYOM dü zha-POHN" },
+          de: { word: "Japanische Leopardpflanze", reading: "ya-PA-ni-she le-o-PART-pflan-tse" },
+          zh: { word: "大吴风草", reading: "dàwúfēngcǎo" },
+          ko: { word: "털머위", reading: "teolmeowi" }
+        },
+        desc: {
+          ja: "黄色い花と大きな丸い葉が特徴です。",
+          en: "It has yellow flowers and large round leaves.",
+          es: "Tiene flores amarillas y grandes hojas redondas.",
+          fr: "Elle a des fleurs jaunes et de grandes feuilles rondes.",
+          de: "Die Pflanze hat gelbe Blüten und große runde Blätter.",
+          zh: "它有黄色的花和大大的圆形叶子。",
+          ko: "노란 꽃과 크고 둥근 잎이 특징이에요."
+        }
+      },
+
+      {
+        id: "pentas",
+        emoji: "⭐",
+        x: 76,
+        y: 15,
+        w: 9.5,
+        h: 28,
+        z: 50,
+        words: {
+          ja: { word: "ペンタス", reading: "ぺんたす" },
+          en: { word: "Egyptian star cluster", reading: "ee-JIP-shun STAR KLUS-ter" },
+          es: { word: "Pentas", reading: "PEN-tas" },
+          fr: { word: "Pentas", reading: "pen-TAS" },
+          de: { word: "Pentas", reading: "PEN-tas" },
+          zh: { word: "五星花", reading: "wǔxīnghuā" },
+          ko: { word: "펜타스", reading: "pentaseu" }
+        },
+        desc: {
+          ja: "小さな星形の花がたくさん集まります。",
+          en: "Many small star-shaped flowers grow together.",
+          es: "Muchas flores pequeñas en forma de estrella crecen juntas.",
+          fr: "De petites fleurs en étoile poussent en groupes.",
+          de: "Viele kleine sternförmige Blüten wachsen zusammen.",
+          zh: "许多小小的星形花聚在一起。",
+          ko: "작은 별 모양의 꽃들이 모여 있어요."
+        }
+      },
+
+      {
+        id: "mexicanBushSage",
+        emoji: "💜",
+        x: 86,
+        y: 6,
+        w: 13,
+        h: 40,
+        z: 40,
+        words: {
+          ja: { word: "アメジストセージ", reading: "あめじすとせーじ" },
+          en: { word: "Mexican bush sage", reading: "MEK-si-kun BUSH SAYJ" },
+          es: { word: "Salvia aterciopelada", reading: "SAL-vya a-ter-syo-pe-LA-da" },
+          fr: { word: "Sauge velours", reading: "sohzh vuh-LOOR" },
+          de: { word: "Mexikanischer Salbei", reading: "mek-si-KA-ni-sher ZAL-by" },
+          zh: { word: "墨西哥鼠尾草", reading: "mòxīgē shǔwěicǎo" },
+          ko: { word: "멕시코세이지", reading: "meksikoseiji" }
+        },
+        desc: {
+          ja: "紫の細長い花穂は、ビロードのように見えます。",
+          en: "Its long purple flower spikes look like velvet.",
+          es: "Sus largas espigas moradas parecen de terciopelo.",
+          fr: "Ses longs épis violets ressemblent à du velours.",
+          de: "Die langen violetten Blütenähren sehen samtig aus.",
+          zh: "细长的紫色花穗看起来像天鹅绒。",
+          ko: "길쭉한 보라색 꽃이 벨벳처럼 보여요."
+        }
+      },
+
+      {
+        id: "wateringCan",
+        emoji: "🚿",
+        x: 4,
+        y: 48,
+        w: 20,
+        h: 18,
+        z: 50,
+        words: {
+          ja: { word: "じょうろ", reading: "じょうろ" },
+          en: { word: "Watering Can", reading: "WAW-ter-ing KAN" },
+          es: { word: "regadera", reading: "rre-ga-DE-ra" },
+          fr: { word: "arrosoir", reading: "a-rro-ZWAR" },
+          de: { word: "Gießkanne", reading: "GEES-kan-ne" },
+          zh: { word: "洒水壶", reading: "sǎ shuǐ hú" },
+          ko: { word: "물뿌리개", reading: "mulppurigae" }
+        },
+        desc: {
+          ja: "植物に水をあげる道具です。",
+          en: "This is used to water plants.",
+          es: "Sirve para regar las plantas.",
+          fr: "Il sert à arroser les plantes.",
+          de: "Damit gießt man Pflanzen.",
+          zh: "这是给植物浇水的工具。",
+          ko: "식물에 물을 주는 도구예요."
+        }
+      },
+
+      {
+        id: "flowerShears",
+        emoji: "✂️",
+        x: 24,
+        y: 56,
+        w: 12,
+        h: 10,
+        z: 65,
+        words: {
+          ja: { word: "花ばさみ", reading: "はなばさみ" },
+          en: { word: "Flower Shears", reading: "FLOW-er SHEERZ" },
+          es: { word: "tijeras para flores", reading: "tee-HE-ras PA-ra FLO-res" },
+          fr: { word: "ciseaux à fleurs", reading: "see-ZOH ah FLUR" },
+          de: { word: "Blumenschere", reading: "BLOO-men-she-re" },
+          zh: { word: "花剪", reading: "huā jiǎn" },
+          ko: { word: "꽃가위", reading: "kkot-gawi" }
+        },
+        desc: {
+          ja: "花の茎を切るためのはさみです。",
+          en: "These shears cut flower stems.",
+          es: "Estas tijeras cortan los tallos de las flores.",
+          fr: "Ces ciseaux coupent les tiges des fleurs.",
+          de: "Mit dieser Schere schneidet man Blumenstiele.",
+          zh: "这把剪刀用来剪花茎。",
+          ko: "꽃줄기를 자르는 가위예요."
+        }
+      },
+
+      {
+        id: "ribbon",
+        emoji: "🎀",
+        x: 36,
+        y: 54,
+        w: 13,
+        h: 13,
+        z: 55,
+        words: {
+          ja: { word: "リボン", reading: "りぼん" },
+          en: { word: "Ribbon", reading: "RIB-un" },
+          es: { word: "cinta", reading: "SEEN-ta" },
+          fr: { word: "ruban", reading: "ru-BAHN" },
+          de: { word: "Band", reading: "BANT" },
+          zh: { word: "丝带", reading: "sī dài" },
+          ko: { word: "리본", reading: "ribon" }
+        },
+        desc: {
+          ja: "花束をきれいに飾ります。",
+          en: "A ribbon decorates a bouquet.",
+          es: "La cinta decora un ramo de flores.",
+          fr: "Le ruban décore un bouquet de fleurs.",
+          de: "Das Band schmückt einen Blumenstrauß.",
+          zh: "丝带可以装饰花束。",
+          ko: "꽃다발을 장식하는 리본이에요."
+        }
+      },
+
+      {
+        id: "wrappingPaper",
+        emoji: "📜",
+        x: 49,
+        y: 52,
+        w: 20,
+        h: 17,
+        z: 50,
+        words: {
+          ja: { word: "包装紙", reading: "ほうそうし" },
+          en: { word: "Wrapping Paper", reading: "RAP-ing PAY-per" },
+          es: { word: "papel de regalo", reading: "pa-PEL de rre-GA-lo" },
+          fr: { word: "papier cadeau", reading: "pa-PYAY ka-DOH" },
+          de: { word: "Geschenkpapier", reading: "ge-SHENK-pa-PEER" },
+          zh: { word: "包装纸", reading: "bāo zhuāng zhǐ" },
+          ko: { word: "포장지", reading: "pojangji" }
+        },
+        desc: {
+          ja: "花束を包むための紙です。",
+          en: "This paper wraps a bouquet.",
+          es: "Este papel sirve para envolver un ramo.",
+          fr: "Ce papier sert à emballer un bouquet.",
+          de: "Mit diesem Papier verpackt man einen Blumenstrauß.",
+          zh: "这种纸用来包花束。",
+          ko: "꽃다발을 포장하는 종이예요."
+        }
+      },
+
+      {
+        id: "sprayBottle",
+        emoji: "💦",
+        x: 70,
+        y: 50,
+        w: 10,
+        h: 16,
+        z: 55,
+        words: {
+          ja: { word: "霧吹き", reading: "きりふき" },
+          en: { word: "spray bottle", reading: "SPRAY BOT-ul" },
+          es: { word: "pulverizador", reading: "pul-ve-ri-sa-DOR" },
+          fr: { word: "vaporisateur", reading: "va-po-ri-za-TEUR" },
+          de: { word: "Sprühflasche", reading: "SHPRÜ-fla-she" },
+          zh: { word: "喷壶", reading: "pēnhú" },
+          ko: { word: "분무기", reading: "bunmugi" }
+        },
+        desc: {
+          ja: "細かい水のしぶきを出します。",
+          en: "This bottle sprays a fine mist of water.",
+          es: "Este pulverizador rocía una fina niebla de agua.",
+          fr: "Ce vaporisateur diffuse une fine brume d'eau.",
+          de: "Diese Flasche versprüht feinen Wassernebel.",
+          zh: "这个喷雾瓶能喷出细细的水雾。",
+          ko: "고운 물안개를 뿌리는 도구예요."
+        }
+      },
+
+      {
+        id: "flowerBucket",
+        emoji: "🪣",
+        x: 81,
+        y: 48,
+        w: 17,
+        h: 18,
+        z: 50,
+        words: {
+          ja: { word: "花桶", reading: "はなおけ" },
+          en: { word: "Flower bucket", reading: "FLOW-er BUK-it" },
+          es: { word: "Cubo para flores", reading: "KU-bo PA-ra FLO-res" },
+          fr: { word: "Seau à fleurs", reading: "so a flur" },
+          de: { word: "Blumeneimer", reading: "BLOO-men-eye-mer" },
+          zh: { word: "花桶", reading: "huātǒng" },
+          ko: { word: "꽃 양동이", reading: "kkot yangdongi" }
+        },
+        desc: {
+          ja: "切り花を水に入れて立てます。",
+          en: "This bucket holds cut flowers in water.",
+          es: "Este cubo mantiene las flores cortadas en agua.",
+          fr: "Ce seau garde les fleurs coupées dans l'eau.",
+          de: "In diesem Eimer stehen Schnittblumen im Wasser.",
+          zh: "花桶里装着水，可以放切花。",
+          ko: "자른 꽃을 물에 꽂아 두는 통이에요."
+        }
+      }
+    ]
   }
+
+
 };
 
 const app = document.getElementById("app");
