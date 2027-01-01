@@ -1,5 +1,9 @@
 {
   "note": "公開済みレッスンは lessons に1行ずつ追加。plan は予定(グレー表示)。",
+  "sections": [
+    {"start": 1, "title": "入門編（第1回〜第45回）"},
+    {"start": 46, "title": "中級編（第46回〜）"}
+  ],
   "lessons": [
     {
       "no": 1,

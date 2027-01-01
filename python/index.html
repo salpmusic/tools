@@ -10,7 +10,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="無料Python入門｜BASIC経験者向け・スマホで実行 | salp Tools">
 <meta name="twitter:description" content="BASIC経験者や初心者向けの無料Python入門。毎日5〜10分のレッスン、BASICとの比較、スマホでもログイン不要でコードを実行できる練習ページを用意。別売りの演習パックもあります。">
-<link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="style.css"><style>.list li.lesson-section{display:block;margin-top:24px;padding:10px 12px;background:#24346a;border-top:2px solid #ffd84a;border-radius:8px}.list li.lesson-section:first-child{margin-top:0}.list .lesson-section h3{margin:0}</style></head>
 <body><div class="wrap">
 <div class="crumb"><a href="../">salp Tools</a> › Python入門</div>
 <div class="hero">
@@ -41,6 +41,7 @@ fetch("lessons.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
   const pub=new Map(d.lessons.map(x=>[x.no,x])),ul=document.getElementById("lessonList");ul.textContent="";
   const all=new Map(d.plan.map(x=>[x.no,x]));d.lessons.forEach(x=>all.set(x.no,Object.assign({},all.get(x.no)||{},x)));
   [...all.keys()].sort((a,b)=>a-b).forEach(no=>{const x=all.get(no),p=pub.get(no),li=document.createElement("li");
+    const sec=(d.sections||[]).find(v=>v.start===no);if(sec){const divider=document.createElement("li"),heading=document.createElement("h3");divider.className="lesson-section";heading.textContent=sec.title;divider.append(heading);ul.append(divider)}
     const n=document.createElement("span");n.className="no";n.textContent="第"+no+"回";li.append(n);
     const s=document.createElement("span"),t=p?document.createElement("a"):document.createElement("span");t.textContent=x.title;if(p)t.href=p.html;else li.className="planned";s.append(t);
     if(p&&p.date){const b=document.createElement("span");b.className="badge";b.textContent=p.date;s.append(b)}
