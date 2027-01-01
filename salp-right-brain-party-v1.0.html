@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eef3fb">
+<meta name="description" content="列車の文字・瞬間カウント・図形の回転など右脳系ミニゲーム8種で合計点を競う脳トレ。1〜4人で交代プレイ、3段階の難易度、4言語UI、見やすいモード対応。">
+<title>右脳パーティ | salp Tools</title>
+<link rel="canonical" href="https://salpmusic.github.io/tools/salp-right-brain-party-v1.0.html">
+<style>
+:root{color-scheme:light;--bg:#eef3fb;--paper:#fff;--ink:#1f2a3d;--muted:#4d5b73;--line:#c9d4e6;--accent:#3b4fc4;--ok:#1d7a45;--ng:#b3261e}
+*{box-sizing:border-box}html{touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.55}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #0b62c4;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}.choices button:disabled{opacity:1}.cell:disabled{opacity:1}
+.wrap{max-width:760px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--muted)}
+.home{white-space:nowrap;text-decoration:none;color:var(--ink);padding:8px 12px;border:1px solid var(--line);border-radius:12px;font-weight:750;font-size:13px;background:var(--paper)}
+h1{font-size:clamp(22px,5.5vw,32px);line-height:1.25;margin:6px 0 2px}
+.intro{color:var(--muted);font-size:14px;margin:2px 0 8px}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.toolbar label{font-size:13px;font-weight:700;display:flex;gap:4px;align-items:center}
+select,input[type=text]{min-height:42px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:4px 8px}
+.btn{min-height:46px;border:2px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--paper);font-weight:750}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.small{min-height:40px;padding:6px 10px;font-size:13px}
+.panel{margin:10px 0;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 8px 24px #1f2a3d0d}
+h2{font-size:20px;margin:4px 0 6px}
+.field{margin:10px 0}
+.field>label,.lbl{display:block;font-weight:800;font-size:14px;margin-bottom:4px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:70px}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.names{display:grid;gap:8px}
+.nameRow{display:flex;align-items:center;gap:8px}
+.nameRow input{flex:1;min-width:0;border-left:8px solid var(--pc)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--pc);vertical-align:-2px;margin-right:4px;border:1px solid #0003}
+.best{font-size:13px;color:var(--muted);margin:6px 0}
+.scorebar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{border:2px solid var(--pc);border-radius:12px;padding:2px 8px;font-size:13px;font-weight:800;background:var(--paper);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.turn{background:var(--pc);color:#fff}
+.progress{font-size:13px;font-weight:800;color:var(--muted)}
+.handoff{text-align:center;padding:18px 8px}
+.handoff .who{font-size:clamp(22px,6vw,32px);font-weight:900;margin:10px 0;color:var(--pc)}
+.handoff .game{font-size:18px;font-weight:800}
+.stage{position:relative;min-height:150px;margin:8px 0;border:2px dashed var(--line);border-radius:16px;background:#f8faff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.msg{min-height:30px;font-weight:800;font-size:17px;margin:6px 0;text-align:center}
+.msg.ok{color:var(--ok)}.msg.ng{color:var(--ng)}
+.timer{height:8px;border-radius:6px;background:#e3e8f2;overflow:hidden;margin:4px 0}
+.timer>div{height:100%;width:100%;background:#e08a1e}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.choices button{min-height:58px;border:2px solid var(--line);border-radius:14px;background:var(--paper);font-weight:850;font-size:22px;position:relative;padding:6px}
+.choices button .k{position:absolute;left:6px;top:2px;font-size:11px;color:var(--muted)}
+.choices button.good{border-color:var(--ok);background:#e3f6ea}
+.choices button.bad{border-color:var(--ng);background:#fdecea}
+.choices.nums button{font-size:28px}
+.trainBox{width:100%;height:120px;position:relative;overflow:hidden;background:linear-gradient(#bfe3ff 0 70%,#cfd8c8 70%)}
+.rail{position:absolute;left:0;right:0;bottom:14px;height:5px;background:#6b5a4a}
+.train{position:absolute;bottom:18px;left:0;display:flex;gap:6px;will-change:transform}
+.car{width:92px;height:78px;background:#e2554b;border:3px solid #8e2c25;border-radius:12px 12px 6px 6px;display:flex;align-items:center;justify-content:center;position:relative}
+.car.loco{background:#3d6fd1;border-color:#23427f;border-radius:30px 12px 6px 6px}
+.car .win{width:62px;height:52px;background:#fffbe8;border:3px solid #333;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900}
+.car:after{content:"";position:absolute;bottom:-12px;left:10px;width:16px;height:16px;border-radius:50%;background:#222;box-shadow:54px 0 #222}
+.answer{font-size:40px;font-weight:900;letter-spacing:6px}
+.dots{position:relative;width:100%;height:220px}
+.dots span{position:absolute;font-size:30px;line-height:1;transform:translate(-50%,-50%)}
+.shape{display:block;margin:auto}
+.optShape{width:100%;height:84px}
+.two{display:flex;gap:10px;align-items:center;justify-content:center;width:100%}
+.two .lab{font-size:12px;font-weight:800;color:var(--muted);text-align:center}
+.colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(100%,340px);margin:auto}
+.colors.c6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.colors button{aspect-ratio:1.5;border:3px solid #0004;border-radius:16px;background:var(--cc);font-size:30px;color:#fff;text-shadow:0 1px 2px #0008;opacity:.55;transition:opacity .08s,transform .08s}
+.colors button.lit{opacity:1;transform:scale(1.05);box-shadow:0 0 0 5px #fff,0 0 0 9px #222}
+.colors button:disabled{opacity:.55}
+.grid{display:grid;gap:6px;margin:auto;width:min(100%,420px)}
+.cell{aspect-ratio:1;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:clamp(22px,7vw,38px);display:flex;align-items:center;justify-content:center;padding:0;position:relative}
+.cell.on{background:#ffe08a;border-color:#b8860b}
+.cell.sel{background:#cfe0ff;border-color:var(--accent)}
+.cell.sel:after{content:"✓";position:absolute;right:3px;top:-2px;font-size:16px;color:var(--accent)}
+.cell.good{background:#d6f5e0;border-color:var(--ok)}
+.cell.bad{background:#fbdad7;border-color:var(--ng)}
+.cell.miss{outline:3px dashed var(--ok);outline-offset:-5px}
+.cell.chg{outline:4px solid #e08a1e;outline-offset:-4px}
+.cover{font-size:40px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:5px 4px;text-align:center}
+th{background:#eef2fb;font-size:12px}
+td.name{text-align:left;font-weight:800;white-space:nowrap}
+.rank{font-size:clamp(20px,5vw,26px);font-weight:900;text-align:center;margin:6px 0}
+.tableWrap{overflow-x:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.row .btn{flex:1}
+details{margin:12px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:10px 14px}
+summary{cursor:pointer;font-weight:800}
+details li{font-size:14px}
+footer{text-align:center;font-size:11px;color:var(--muted);margin-top:14px}
+[hidden]{display:none!important}
+.easy{--ink:#000;--muted:#1c1c1c;--line:#333}
+.easy .panel,.easy .btn,.easy .choices button,.easy .cell{border-width:3px}
+.easy .intro,.easy .best,.easy .progress,.easy details li{font-size:17px}
+.easy .btn,.easy select{font-size:18px}
+.easy .msg{font-size:21px}
+.easy .chip{font-size:16px}
+@media (max-height:480px) and (orientation:landscape){
+ .wrap{padding-top:6px}.intro{display:none}h1{font-size:20px;margin:2px 0}
+ .panel{padding:8px 10px;margin:6px 0}.stage{min-height:110px;margin:4px 0}
+ .trainBox{height:96px}.car{height:64px}.dots{height:150px}
+ .handoff{padding:6px}.optShape{height:64px}
+}
+@media (orientation:landscape) and (min-width:600px){
+ .playLayout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span class="brand">SALP BRAIN TRAINING</span><a class="home" href="./index.html#braintrain" data-t="home">⌂ ホームへ</a></header>
+<h1 data-t="title">🧠 右脳パーティ</h1>
+<p class="intro" data-t="intro">列車の文字など右脳系ミニゲーム8種で合計点を競おう。1〜4人で交代プレイ。</p>
+<div class="toolbar">
+<label><span data-t="language">言語</span> <select id="lang"><option value="ja">日本語</option><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="tl">Filipino</option></select></label>
+<button class="btn small" id="easyBtn" type="button" aria-pressed="false"></button>
+<button class="btn small" id="soundBtn" type="button" aria-pressed="true"></button>
+</div>
+
+<section class="panel" id="setup">
+<h2 data-t="setupTitle">ゲームの設定</h2>
+<div class="field"><span class="lbl" id="lblPlayers" data-t="players">人数</span><div class="seg" id="segPlayers" role="group" aria-labelledby="lblPlayers"></div></div>
+<div class="field"><label class="lbl" data-t="names">プレイヤー名</label><div class="names" id="names"></div></div>
+<div class="field"><span class="lbl" id="lblLevel" data-t="level">難易度</span><div class="seg" id="segLevel" role="group" aria-labelledby="lblLevel"></div></div>
+<div class="field"><span class="lbl" id="lblOrder" data-t="order">ミニゲームの順番</span><div class="seg" id="segOrder" role="group" aria-labelledby="lblOrder"></div></div>
+<p class="best" id="bestLine"></p>
+<button class="btn primary" id="startBtn" type="button" style="width:100%" data-t="start">▶ スタート</button>
+<details><summary data-t="how">遊び方</summary><div id="howText"></div></details>
+</section>
+
+<section class="panel" id="play" hidden>
+<div class="progress" id="progress"></div>
+<div class="scorebar" id="scorebar"></div>
+
+<div class="handoff" id="handoff" hidden>
+<div class="game" id="hoGame"></div>
+<div class="who" id="hoWho"></div>
+<p id="hoNote"></p>
+<button class="btn primary" id="hoBtn" type="button"></button>
+</div>
+
+<div id="gameArea" hidden>
+<h2 id="gameTitle"></h2>
+<p class="progress" id="roundInfo"></p>
+<p id="prompt" style="margin:4px 0;font-weight:700"></p>
+<div class="playLayout">
+<div>
+<div class="stage" id="stage"></div>
+<div class="timer" id="timer" hidden><div id="meter"></div></div>
+</div>
+<div>
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+<div class="choices" id="choices"></div>
+<div class="row" id="extraRow"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="result" hidden>
+<h2 data-t="resultTitle">結果発表</h2>
+<div class="rank" id="winner"></div>
+<div id="ranking"></div>
+<h3 data-t="breakdown">各ゲームの得点</h3>
+<div class="tableWrap"><table id="table"></table></div>
+<p class="best" id="resBest"></p>
+<div class="row"><button class="btn primary" id="againBtn" type="button" data-t="again">同じ設定でもう一度</button><button class="btn" id="setupBtn" type="button" data-t="toSetup">設定に戻る</button></div>
+</section>
+<footer>salp · <span data-t="title2">右脳パーティ</span> v1.0 · 2027-01-02</footer>
+</div>
+<script>
+(()=>{'use strict';
+const TEXT={
+ja:{home:'⌂ ホームへ',title:'🧠 右脳パーティ',title2:'右脳パーティ',intro:'列車の文字など右脳系ミニゲーム8種で合計点を競おう。1〜4人で交代プレイ。',language:'言語',easy:'見やすい',sound:'音',on:'ON',off:'OFF',
+setupTitle:'ゲームの設定',players:'人数',names:'プレイヤー名',level:'難易度',order:'ミニゲームの順番',start:'▶ スタート',how:'遊び方',
+lv:['かんたん','ふつう','むずかしい'],ord:['順番どおり','シャッフル'],player:'プレイヤー',defaultName:'プレイヤー{n}',
+bestSolo:'1人用ベスト（{lv}）：{b}',bestNone:'まだ記録がありません',
+howText:['8種類のミニゲームを、各2問ずつ遊びます。各ミニゲームで全員が交代でプレイします。','正解すると100点＋速さボーナス（最大50点）。位置の記憶は部分点もあります。','手番の前に「端末を渡してね」の画面で止まります。準備ができたらボタンを押してください。','キーボード：1〜4で選択、位置の記憶と間違い探しは矢印キーで移動してEnter。スペースかEnterで次へ進めます。'],
+games:['列車の文字','瞬間カウント','図形の回転','鏡合わせ','色の記憶','影当て','間違い探し','位置の記憶'],
+gdesc:['走り抜ける列車の窓の文字を覚えて、同じ並びを選ぼう。','一瞬だけ出た猫の数を当てよう。','上の図形を回したもの（裏返しではない）を選ぼう。','上の図形を左右反転したものを選ぼう。','光った色の順番を、同じ順番でタップしよう。','黒い影と同じ絵を選ぼう。','絵を覚えて、一瞬のあとで変わった1か所をタップしよう。','光ったマスを覚えて、同じマスをタップしよう。'],
+gameN:'ミニゲーム {i}/8',roundN:'第{r}問 / 2問',nextIs:'次は{name}さん',pass:'端末を渡してね',ready:'準備OK！スタート',soloReady:'スタート',yourTurn:'あなたの番です',
+memorize:'よく見て覚えよう',choose:'答えを選ぼう',answerQ:'どの並びだった？',countQ:'猫は何匹？',rotQ:'回すと同じ図形はどれ？',mirQ:'左右反転はどれ？',shadowQ:'影と同じ絵はどれ？',repeatQ:'同じ順番でタップ（{i}/{n}）',spotQ:'変わったところをタップ',posQ:'光ったマスをタップ（{i}/{n}）',
+original:'お手本',sample:'図形',shadow:'影',watch:'順番を見てね',
+correct:'正解！ +{p}点',wrong:'おしい！ 正解は {a}',timeout:'時間切れ！ 正解は {a}',partial:'{c}/{n} 正解 +{p}点',
+next:'次へ',turnScore:'このミニゲームの得点：{p}点',
+resultTitle:'結果発表',breakdown:'各ゲームの得点',again:'同じ設定でもう一度',toSetup:'設定に戻る',total:'合計',rank:'{r}位',tie:'同点',wins:'🏆 {names} の勝ち！',newBest:'🎉 ベスト記録更新！',bestNow:'ベスト：{b}',pts:'点'},
+en:{home:'⌂ Home',title:'🧠 Right Brain Party',title2:'Right Brain Party',intro:'Play 8 right-brain mini games, like reading letters on a passing train, and compete for the total score. 1–4 players take turns.',language:'Language',easy:'Easy to see',sound:'Sound',on:'ON',off:'OFF',
+setupTitle:'Game setup',players:'Players',names:'Player names',level:'Difficulty',order:'Mini game order',start:'▶ Start',how:'How to play',
+lv:['Easy','Normal','Hard'],ord:['In order','Shuffle'],player:'Player',defaultName:'Player {n}',
+bestSolo:'Solo best ({lv}): {b}',bestNone:'No record yet',
+howText:['Play 8 mini games, 2 questions each. In every mini game, all players take turns.','A correct answer earns 100 points plus a speed bonus (up to 50). Position Memory also gives partial points.','Before each turn, the screen stops at “pass the device”. Press the button when ready.','Keyboard: 1–4 to choose; arrow keys and Enter in Position Memory and Spot the Change. Space or Enter continues.'],
+games:['Train Letters','Flash Count','Shape Rotation','Mirror Match','Color Memory','Shadow Match','Spot the Change','Position Memory'],
+gdesc:['Remember the letters in the windows of the passing train and pick the same sequence.','How many cats appeared for a moment?','Pick the shape that is the top one rotated (not flipped).','Pick the left-right mirror image of the top shape.','Tap the colors in the order they lit up.','Pick the picture that matches the black shadow.','Memorize the pictures, then tap the one spot that changed after a moment.','Remember the lit squares and tap the same squares.'],
+gameN:'Mini game {i}/8',roundN:'Question {r} of 2',nextIs:'Next: {name}',pass:'Please pass the device',ready:'Ready! Start',soloReady:'Start',yourTurn:'Your turn',
+memorize:'Look carefully and remember',choose:'Choose your answer',answerQ:'Which sequence was it?',countQ:'How many cats?',rotQ:'Which one is the same shape rotated?',mirQ:'Which one is the mirror image?',shadowQ:'Which picture matches the shadow?',repeatQ:'Tap in the same order ({i}/{n})',spotQ:'Tap the spot that changed',posQ:'Tap the squares that lit up ({i}/{n})',
+original:'Sample',sample:'Shape',shadow:'Shadow',watch:'Watch the order',
+correct:'Correct! +{p} points',wrong:'Almost! The answer was {a}',timeout:'Time up! The answer was {a}',partial:'{c}/{n} correct +{p} points',
+next:'Next',turnScore:'Score for this mini game: {p}',
+resultTitle:'Results',breakdown:'Scores by game',again:'Play again (same setup)',toSetup:'Back to setup',total:'Total',rank:'#{r}',tie:'Tie',wins:'🏆 {names} wins!',newBest:'🎉 New best record!',bestNow:'Best: {b}',pts:' pts'},
+vi:{home:'⌂ Trang chủ',title:'🧠 Tiệc não phải',title2:'Tiệc não phải',intro:'Chơi 8 trò chơi nhỏ cho não phải, như nhớ chữ trên đoàn tàu chạy qua, và thi tổng điểm. 1–4 người chơi lần lượt.',language:'Ngôn ngữ',easy:'Dễ nhìn',sound:'Âm thanh',on:'BẬT',off:'TẮT',
+setupTitle:'Cài đặt trò chơi',players:'Số người',names:'Tên người chơi',level:'Độ khó',order:'Thứ tự trò chơi',start:'▶ Bắt đầu',how:'Cách chơi',
+lv:['Dễ','Vừa','Khó'],ord:['Theo thứ tự','Xáo trộn'],player:'Người chơi',defaultName:'Người chơi {n}',
+bestSolo:'Kỷ lục chơi một mình ({lv}): {b}',bestNone:'Chưa có kỷ lục',
+howText:['Chơi 8 trò nhỏ, mỗi trò 2 câu. Ở mỗi trò, tất cả mọi người chơi lần lượt.','Trả lời đúng được 100 điểm cộng thưởng tốc độ (tối đa 50). Nhớ vị trí cũng có điểm một phần.','Trước mỗi lượt, màn hình dừng ở “hãy chuyển thiết bị”. Sẵn sàng thì nhấn nút.','Bàn phím: phím 1–4 để chọn; phím mũi tên và Enter ở Nhớ vị trí và Tìm điểm khác. Phím cách hoặc Enter để tiếp tục.'],
+games:['Chữ trên tàu','Đếm chớp nhoáng','Xoay hình','Soi gương','Nhớ màu','Đoán bóng','Tìm điểm khác','Nhớ vị trí'],
+gdesc:['Nhớ các chữ trên cửa sổ đoàn tàu chạy qua và chọn dãy giống hệt.','Có bao nhiêu con mèo vừa xuất hiện?','Chọn hình là hình phía trên được xoay (không lật).','Chọn hình đối xứng trái-phải của hình phía trên.','Chạm các màu theo thứ tự chúng sáng lên.','Chọn hình khớp với bóng đen.','Nhớ các hình, rồi chạm vào một chỗ đã thay đổi sau khoảnh khắc che.','Nhớ các ô đã sáng và chạm vào đúng các ô đó.'],
+gameN:'Trò {i}/8',roundN:'Câu {r} / 2',nextIs:'Tiếp theo: {name}',pass:'Hãy chuyển thiết bị nhé',ready:'Sẵn sàng! Bắt đầu',soloReady:'Bắt đầu',yourTurn:'Đến lượt bạn',
+memorize:'Nhìn kỹ và ghi nhớ',choose:'Chọn câu trả lời',answerQ:'Đó là dãy nào?',countQ:'Có bao nhiêu con mèo?',rotQ:'Hình nào giống khi xoay?',mirQ:'Hình nào là ảnh gương?',shadowQ:'Hình nào khớp với bóng?',repeatQ:'Chạm theo đúng thứ tự ({i}/{n})',spotQ:'Chạm vào chỗ đã thay đổi',posQ:'Chạm các ô đã sáng ({i}/{n})',
+original:'Mẫu',sample:'Hình',shadow:'Bóng',watch:'Xem thứ tự nhé',
+correct:'Đúng rồi! +{p} điểm',wrong:'Suýt đúng! Đáp án là {a}',timeout:'Hết giờ! Đáp án là {a}',partial:'Đúng {c}/{n} +{p} điểm',
+next:'Tiếp',turnScore:'Điểm trò này: {p}',
+resultTitle:'Kết quả',breakdown:'Điểm từng trò',again:'Chơi lại (cùng cài đặt)',toSetup:'Về cài đặt',total:'Tổng',rank:'Hạng {r}',tie:'Bằng điểm',wins:'🏆 {names} thắng!',newBest:'🎉 Kỷ lục mới!',bestNow:'Kỷ lục: {b}',pts:' điểm'},
+tl:{home:'⌂ Home',title:'🧠 Right Brain Party',title2:'Right Brain Party',intro:'Maglaro ng 8 right-brain mini games, tulad ng pag-alala sa mga titik sa dumadaang tren, at magpaligsahan sa kabuuang puntos. 1–4 manlalaro, salitan.',language:'Wika',easy:'Madaling makita',sound:'Tunog',on:'ON',off:'OFF',
+setupTitle:'Setup ng laro',players:'Manlalaro',names:'Pangalan',level:'Hirap',order:'Ayos ng mini games',start:'▶ Simulan',how:'Paano laruin',
+lv:['Madali','Katamtaman','Mahirap'],ord:['Sunod-sunod','Balasahin'],player:'Manlalaro',defaultName:'Manlalaro {n}',
+bestSolo:'Best kapag mag-isa ({lv}): {b}',bestNone:'Wala pang record',
+howText:['Maglaro ng 8 mini games, 2 tanong bawat isa. Sa bawat mini game, lahat ay magsasalitan.','Ang tamang sagot ay 100 puntos plus speed bonus (hanggang 50). May partial points din sa Position Memory.','Bago ang bawat turno, hihinto ang screen sa “ipasa ang device”. Pindutin ang button kapag handa na.','Keyboard: 1–4 para pumili; arrow keys at Enter sa Position Memory at Spot the Change. Space o Enter para magpatuloy.'],
+games:['Titik sa Tren','Bilangang Kisap','Pag-ikot ng Hugis','Salamin','Memorya ng Kulay','Hulaan ang Anino','Hanapin ang Pagbabago','Memorya ng Posisyon'],
+gdesc:['Tandaan ang mga titik sa bintana ng dumadaang tren at piliin ang parehong pagkakasunod.','Ilan ang pusang lumabas sandali?','Piliin ang hugis na kapareho ng nasa itaas kapag inikot (hindi binaligtad).','Piliin ang salamin (kaliwa-kanan) ng hugis sa itaas.','I-tap ang mga kulay ayon sa pagkakasunod ng pagkinang.','Piliin ang larawang kapareho ng itim na anino.','Tandaan ang mga larawan, saka i-tap ang isang puwestong nagbago.','Tandaan ang mga kumislap na kahon at i-tap ang parehong kahon.'],
+gameN:'Mini game {i}/8',roundN:'Tanong {r} / 2',nextIs:'Susunod: {name}',pass:'Ipasa ang device',ready:'Handa na! Simulan',soloReady:'Simulan',yourTurn:'Ikaw naman',
+memorize:'Tumingin nang mabuti at tandaan',choose:'Piliin ang sagot',answerQ:'Aling pagkakasunod iyon?',countQ:'Ilan ang pusa?',rotQ:'Alin ang parehong hugis na inikot?',mirQ:'Alin ang salamin?',shadowQ:'Aling larawan ang kapareho ng anino?',repeatQ:'I-tap sa parehong ayos ({i}/{n})',spotQ:'I-tap ang nagbagong puwesto',posQ:'I-tap ang kumislap na kahon ({i}/{n})',
+original:'Halimbawa',sample:'Hugis',shadow:'Anino',watch:'Panoorin ang ayos',
+correct:'Tama! +{p} puntos',wrong:'Sayang! Ang sagot ay {a}',timeout:'Oras na! Ang sagot ay {a}',partial:'{c}/{n} tama +{p} puntos',
+next:'Susunod',turnScore:'Puntos sa mini game na ito: {p}',
+resultTitle:'Resulta',breakdown:'Puntos bawat laro',again:'Ulitin (parehong setup)',toSetup:'Bumalik sa setup',total:'Kabuuan',rank:'#{r}',tie:'Tabla',wins:'🏆 Panalo si {names}!',newBest:'🎉 Bagong best record!',bestNow:'Best: {b}',pts:' pts'}
+};
+const PCOLORS=['#d9433b','#2a6fd6','#2e8b4a','#c98a00'];
+const $=id=>document.getElementById(id);
+const KEY='salpRightBrainParty_v1';
+let prefs={};try{prefs=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+let lang=TEXT[prefs.lang]?prefs.lang:'ja', easy=!!prefs.easy, sound=prefs.sound!==false;
+let nPlayers=Math.min(4,Math.max(1,prefs.n||1)), level=[0,1,2].includes(prefs.level)?prefs.level:0, order=prefs.order==='shuffle'?'shuffle':'seq';
+let savedNames=Array.isArray(prefs.names)?prefs.names:[];
+let best=prefs.best&&typeof prefs.best==='object'?prefs.best:{};
+const t=(k,...a)=>{let s=TEXT[lang][k];if(typeof s!=='string')return s;a.forEach(([x,v])=>{s=s.split('{'+x+'}').join(v)});return s};
+function save(){try{localStorage.setItem(KEY,JSON.stringify({lang,easy,sound,n:nPlayers,level,order,names:savedNames,best}))}catch{}}
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
+ document.title=t('title2')+' | salp Tools';
+ $('easyBtn').textContent=t('easy')+'：'+t(easy?'on':'off');$('easyBtn').setAttribute('aria-pressed',easy);
+ $('soundBtn').textContent='🔊 '+t('sound')+'：'+t(sound?'on':'off');$('soundBtn').setAttribute('aria-pressed',sound);
+ document.body.classList.toggle('easy',easy);
+ $('howText').innerHTML='<ul>'+t('howText').map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+ renderSetupControls();
+ if(G)refreshPlayTexts();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('lang').value=lang;
+$('lang').onchange=()=>{lang=$('lang').value;save();applyLang()};
+$('easyBtn').onclick=()=>{easy=!easy;save();applyLang()};
+$('soundBtn').onclick=()=>{sound=!sound;save();applyLang();unlock()};
+
+let audio=null;
+function unlock(){try{audio??=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch{}}
+function beep(f,d=.12){if(!sound||!audio||audio.state!=='running')return;try{const o=audio.createOscillator(),g=audio.createGain(),n=audio.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.07,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(audio.destination);o.start();o.stop(n+d+.02)}catch{}}
+document.addEventListener('pointerdown',unlock,{passive:true});document.addEventListener('keydown',unlock);
+
+/* ---------- setup ---------- */
+function seg(box,items,cur,cb){box.replaceChildren();items.forEach((lab,i)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=lab;b.setAttribute('aria-pressed',String(i===cur));b.onclick=()=>cb(i);box.appendChild(b)})}
+function renderSetupControls(){
+ seg($('segPlayers'),['1','2','3','4'],nPlayers-1,i=>{readNames();nPlayers=i+1;save();renderSetupControls()});
+ seg($('segLevel'),t('lv'),level,i=>{level=i;save();renderSetupControls()});
+ seg($('segOrder'),t('ord'),order==='shuffle'?1:0,i=>{order=i?'shuffle':'seq';save();renderSetupControls()});
+ const box=$('names');const old=[...box.querySelectorAll('input')].map(x=>x.value);
+ box.replaceChildren();
+ for(let i=0;i<nPlayers;i++){const r=document.createElement('div');r.className='nameRow';r.style.setProperty('--pc',PCOLORS[i]);
+  const inp=document.createElement('input');inp.type='text';inp.maxLength=12;inp.id='name'+i;inp.value=old[i]??savedNames[i]??'';inp.placeholder=t('defaultName',['n',i+1]);inp.setAttribute('aria-label',t('player')+' '+(i+1));
+  r.appendChild(inp);box.appendChild(r)}
+ showBest();
+}
+function readNames(){const v=[...$('names').querySelectorAll('input')].map(x=>x.value.trim());if(v.length)savedNames=v.concat(savedNames.slice(v.length))}
+function showBest(){const b=best[level];$('bestLine').textContent=t('bestSolo',['lv',t('lv')[level]],['b',b!=null?b+t('pts'):t('bestNone')])}
+
+/* ---------- helpers ---------- */
+const rnd=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rnd(a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const LV=[
+ {trainLen:3,trainDur:6500,flashN:[3,6],flashMs:1800,seq:3,seqMs:800,cells:9,cols:3,posN:3,posMs:2000,diffN:6,diffCols:3,viewMs:3000,gapMs:900,ansMs:15000,opts:3},
+ {trainLen:4,trainDur:5200,flashN:[5,9],flashMs:1200,seq:4,seqMs:650,cells:12,cols:4,posN:4,posMs:1500,diffN:9,diffCols:3,viewMs:2500,gapMs:700,ansMs:12000,opts:4},
+ {trainLen:5,trainDur:4200,flashN:[8,13],flashMs:800,seq:5,seqMs:500,cells:16,cols:4,posN:6,posMs:1100,diffN:12,diffCols:4,viewMs:2000,gapMs:550,ansMs:9000,opts:4}
+];
+const KANA='あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわ'.split('');
+const PICS=['🐱','🐶','🐰','🐻','🐼','🐸','🐵','🦊','🐷','🐨','🍎','🍌','🍇','🍓','⚽','🚗','⭐','🌸','🐟','🎁','🌙','🍄'];
+
+/* shapes: asymmetric polyominoes */
+const SHAPES=[
+ [[0,0],[0,1],[0,2],[1,2]],        // L
+ [[0,0],[1,0],[1,1],[1,2],[2,2]],  // Z-ish with tail -> use S
+ [[0,1],[1,0],[1,1],[1,2],[2,1],[2,2]],
+ [[0,0],[0,1],[1,1],[2,0],[2,1]],  // U
+ [[0,0],[0,1],[0,2],[1,0],[2,0]],
+ [[0,1],[1,0],[1,1],[2,1],[2,2]],
+ [[0,0],[1,0],[1,1],[1,2]],
+ [[0,2],[1,0],[1,1],[1,2],[2,0]]
+];
+const norm=c=>{const mx=Math.min(...c.map(p=>p[0])),my=Math.min(...c.map(p=>p[1]));return c.map(([x,y])=>[x-mx,y-my]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])};
+const key=c=>norm(c).map(p=>p.join(',')).join(';');
+const rot=c=>norm(c.map(([x,y])=>[-y,x]));
+const mir=c=>norm(c.map(([x,y])=>[-x,y]));
+function rots(c){const r=[norm(c)];for(let i=0;i<3;i++)r.push(rot(r[i]));return r}
+const rotKeys=c=>new Set(rots(c).map(key));
+function isChiral(c){return !rotKeys(c).has(key(mir(c)))}
+function shapeSVG(c,color,size){c=norm(c);const w=Math.max(...c.map(p=>p[0]))+1,h=Math.max(...c.map(p=>p[1]))+1;const s=20,pad=4;
+ return '<svg class="shape'+(size?' optShape':'')+'" viewBox="0 0 '+(w*s+pad*2)+' '+(h*s+pad*2)+'" style="width:'+(size?Math.min(100,w*26)+'%':(w*30)+'px')+';max-width:100%;max-height:'+(size?84:110)+'px" aria-hidden="true">'+c.map(([x,y])=>'<rect x="'+(pad+x*s)+'" y="'+(pad+y*s)+'" width="'+(s-1.5)+'" height="'+(s-1.5)+'" rx="3" fill="'+color+'"/>').join('')+'</svg>'}
+const FIGS=[
+ {icon:'🚩',color:'#e2554b'},{icon:'🔑',color:'#d9a400'},{icon:'🐟',color:'#3b82c4'},{icon:'☕',color:'#8a5a3b'},{icon:'🐈',color:'#e08a1e'},{icon:'🎺',color:'#c9a227'},{icon:'🪓',color:'#6b7280'},{icon:'🦕',color:'#2e8b57'}
+];
+const FIGSVG=[
+'<path d="M8 40 H55 V22 L92 50 L55 78 V60 H8 Z" fill="#e2554b"/><circle cx="24" cy="22" r="9" fill="#2a6fd6"/>',
+'<path d="M15 20 H70 V8 L95 32 L70 56 V44 H40 V92 H15 Z" fill="#2e8b57"/><circle cx="27" cy="76" r="8" fill="#e0b000"/>',
+'<path d="M10 85 L45 10 L62 48 L90 30 L78 88 Z" fill="#8e44ad"/><rect x="20" y="62" width="14" height="14" fill="#e0b000"/>',
+'<path d="M12 30 H60 L60 12 L92 40 L60 50 L60 70 H30 V90 H12 Z" fill="#e8741e"/><circle cx="72" cy="78" r="9" fill="#2a6fd6"/>',
+'<path d="M20 12 H48 V55 H88 V84 H20 Z" fill="#2a6fd6"/><circle cx="70" cy="28" r="11" fill="#d9363e"/>',
+'<path d="M50 6 L90 40 H74 V92 H56 V62 H30 V92 H12 V40 Z" fill="#c98a00"/><rect x="62" y="66" width="12" height="12" fill="#2e8b57"/>'
+];
+function figHTML(f,opt){const tf=[];if(opt.mirror)tf.push('scaleX(-1)');if(opt.rot)tf.push('rotate('+opt.rot+'deg)');const z=opt.small?76:104;
+ return '<svg viewBox="0 0 100 100" width="'+z+'" height="'+z+'" style="transform:'+(tf.join(' ')||'none')+'" aria-hidden="true">'+FIGSVG[f]+'</svg>'}
+
+/* ---------- game state ---------- */
+let G=null;
+let timers=[];
+function later(fn,ms){const id=setTimeout(fn,ms);timers.push(id);return id}
+function clearTimers(){timers.forEach(clearTimeout);timers=[];stopTicker()}
+let tickId=null;
+function stopTicker(){if(tickId){cancelAnimationFrame(tickId);tickId=null}}
+
+function startGame(){
+ readNames();unlock();
+ const players=[];for(let i=0;i<nPlayers;i++){const v=($('name'+i).value||'').trim();players.push({name:v||t('defaultName',['n',i+1]),color:PCOLORS[i],scores:[]})}
+ savedNames=players.map((p,i)=>($('name'+i).value||'').trim()).concat(savedNames.slice(nPlayers)).slice(0,4);save();
+ let seq=[0,1,2,3,4,5,6,7];if(order==='shuffle')seq=shuffle(seq);
+ const L=LV[level];
+ const qs=seq.map(g=>[makeQ(g,L),makeQ(g,L)]);
+ G={players,seq,qs,gi:0,pi:0,ri:0,turnScore:0,level,n:nPlayers,phase:'handoff'};
+ $('setup').hidden=true;$('result').hidden=true;$('play').hidden=false;
+ showHandoff();
+}
+$('startBtn').onclick=startGame;
+
+function showHandoff(){
+ clearTimers();G.phase='handoff';
+ const p=G.players[G.pi],g=G.seq[G.gi];
+ $('handoff').hidden=false;$('gameArea').hidden=true;
+ $('handoff').style.setProperty('--pc',p.color);
+ $('hoGame').textContent=t('gameN',['i',G.gi+1])+'　'+gameIcon(g)+' '+t('games')[g];
+ if(G.n===1){$('hoWho').textContent=t('yourTurn');$('hoNote').textContent=t('gdesc')[g];$('hoBtn').textContent=t('soloReady')}
+ else{$('hoWho').textContent=t('nextIs',['name',p.name]);$('hoNote').textContent=t('pass');$('hoBtn').textContent=t('ready')}
+ renderBar();
+ $('hoBtn').focus({preventScroll:true});
+ $('play').scrollIntoView({block:'start'});
+}
+const GICON=['🚃','🐱','🔷','🪞','🎨','👤','🔍','▦'];
+function gameIcon(g){return GICON[g]}
+$('hoBtn').onclick=()=>{if(!G||G.phase!=='handoff')return;G.ri=0;G.turnScore=0;startRound()};
+
+function renderBar(){
+ if(!G)return;
+ $('progress').textContent=t('gameN',['i',G.gi+1])+'　'+gameIcon(G.seq[G.gi])+' '+t('games')[G.seq[G.gi]];
+ const sb=$('scorebar');sb.replaceChildren();
+ G.players.forEach((p,i)=>{const total=p.scores.reduce((a,b)=>a+b,0)+(i===G.pi&&G.phase!=='handoff'?G.turnScore:0);const c=document.createElement('span');c.className='chip'+(i===G.pi?' turn':'');c.style.setProperty('--pc',p.color);c.textContent=p.name+' '+total;sb.appendChild(c)});
+}
+function refreshPlayTexts(){ if(!G)return; if(G.phase==='handoff')showHandoff(); else renderBar(); }
+
+function startRound(){
+ clearTimers();
+ G.phase='show';
+ $('handoff').hidden=true;$('gameArea').hidden=false;
+ const g=G.seq[G.gi];
+ $('gameTitle').textContent=gameIcon(g)+' '+t('games')[g];
+ $('roundInfo').textContent=t('roundN',['r',G.ri+1]);
+ $('prompt').textContent=t('gdesc')[g];
+ $('msg').textContent=t('memorize');$('msg').className='msg';
+ $('choices').replaceChildren();$('extraRow').replaceChildren();$('timer').hidden=true;$('stage').replaceChildren();
+ renderBar();
+ GAMES[g].show(G.qs[G.gi][G.ri],LV[G.level]);
+ $('gameArea').scrollIntoView({block:'nearest'});
+}
+
+/* answer timer */
+function beginAnswer(limit,onTimeout){
+ G.phase='answer';G.ansStart=performance.now();G.ansLimit=limit;
+ $('timer').hidden=false;
+ const tick=()=>{const el=performance.now()-G.ansStart,left=Math.max(0,1-el/limit);$('meter').style.width=(left*100)+'%';if(left<=0){tickId=null;onTimeout();return}tickId=requestAnimationFrame(tick)};
+ tickId=requestAnimationFrame(tick);
+}
+function speedBonus(){const el=performance.now()-G.ansStart;return Math.round(50*Math.max(0,1-el/G.ansLimit))}
+
+function endRound(points,text,cls){
+ stopTicker();G.phase='feedback';G.turnScore+=points;
+ $('timer').hidden=true;
+ $('msg').textContent=text;$('msg').className='msg '+(cls||'');
+ beep(cls==='ok'?880:220);
+ renderBar();
+ const b=document.createElement('button');b.type='button';b.className='btn primary';b.textContent=t('next')+' ▶';b.style.flex='1';
+ b.onclick=nextStep;b.id='nextBtn';$('extraRow').replaceChildren(b);
+ b.focus({preventScroll:true});
+}
+function nextStep(){
+ if(!G||G.phase!=='feedback')return;
+ if(G.ri<1){G.ri++;startRound();return}
+ // end of this player's turn for this mini game
+ G.players[G.pi].scores[G.gi]=G.turnScore;
+ if(G.pi<G.n-1){G.pi++;showHandoff();return}
+ if(G.gi<7){G.gi++;G.pi=0;showHandoff();return}
+ finish();
+}
+
+/* choice buttons */
+function choiceButtons(items,correctIdx,render,cls){
+ const box=$('choices');box.replaceChildren();if(cls)box.className='choices '+cls;else box.className='choices';
+ items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span class="k">'+(i+1)+'</span>'+render(it);b.dataset.i=i;if(i===correctIdx)b.dataset.correct='1';
+  b.setAttribute('aria-label',(i+1)+': '+(typeof it==='string'||typeof it==='number'?it:''));
+  b.onclick=()=>answerChoice(i);box.appendChild(b)});
+ G.correctIdx=correctIdx;G.choiceCount=items.length;
+}
+function answerChoice(i){
+ if(!G||G.phase!=='answer'||!G.onChoice)return;
+ G.onChoice(i);
+}
+function markChoices(i){[...$('choices').children].forEach((b,k)=>{b.disabled=true;if(k===G.correctIdx)b.classList.add('good');else if(k===i)b.classList.add('bad')})}
+
+function simpleChoiceGame(opts){
+ return {
+  show(q,L){
+   const st=$('stage');st.innerHTML='';
+   opts.preview(st,q,L);
+   later(()=>{
+    st.innerHTML='';opts.question(st,q,L);
+    $('msg').textContent=t(opts.qkey);
+    choiceButtons(q.opts,q.correct,opts.renderOpt,opts.cls);
+    G.onChoice=(i)=>{stopTicker();markChoices(i);const ok=i===q.correct;const p=ok?100+speedBonus():0;endRound(p,ok?t('correct',['p',p]):t('wrong',['a',opts.label(q.opts[q.correct])]),ok?'ok':'ng')};
+    beginAnswer(L.ansMs,()=>{G.onChoice=null;markChoices(-1);endRound(0,t('timeout',['a',opts.label(q.opts[q.correct])]),'ng')});
+   },opts.previewMs(L));
+  }
+ };
+}
+
+/* question generators: shared by all players */
+function makeQ(g,L){
+ if(g===0){const s=Array.from({length:L.trainLen},()=>pick(KANA));const str=s.join('');const set=new Set([str]);const opts=[str];
+  while(opts.length<L.opts){let c=s.slice();const k=rnd(3);if(k===0){c[rnd(c.length)]=pick(KANA)}else if(k===1&&c.length>1){const i=rnd(c.length-1);[c[i],c[i+1]]=[c[i+1],c[i]]}else c=shuffle(c);const cs=c.join('');if(!set.has(cs)){set.add(cs);opts.push(cs)}}
+  const o=shuffle(opts);return {s,opts:o,correct:o.indexOf(str)}}
+ if(g===1){const n=L.flashN[0]+rnd(L.flashN[1]-L.flashN[0]+1);const pos=[];let tries=0;while(pos.length<n&&tries<3000){tries++;const x=8+Math.random()*84,y=10+Math.random()*80;if(pos.every(p=>Math.hypot((p.x-x)*1.3,p.y-y)>15))pos.push({x,y})}
+  const cnt=pos.length;const set=new Set([cnt]);while(set.size<L.opts){const d=cnt+(rnd(2)?1:-1)*(1+rnd(2));if(d>0)set.add(d)}
+  const o=shuffle([...set]);return {pos,cnt,opts:o,correct:o.indexOf(cnt)}}
+ if(g===2){let base;do{base=pick(SHAPES)}while(!isChiral(base));
+  const target=pick(rots(base));const ans=pick(rots(base).filter(c=>key(c)!==key(target)).concat([target]));
+  const rk=rotKeys(base);const mset=rots(mir(base));const opts=[ans];
+  const cand=shuffle(mset.concat(SHAPES.filter(s=>!rk.has(key(s))&&!rotKeys(mir(base)).has(key(s))).flatMap(s=>rots(s))));
+  for(const c of cand){if(opts.length>=L.opts)break;if(rk.has(key(c)))continue;if(opts.some(o=>key(o)===key(c)))continue;opts.push(c)}
+  const o=shuffle(opts);return {target,opts:o,correct:o.findIndex(c=>rk.has(key(c)))}}
+ if(g===3){const f=rnd(FIGSVG.length);const all=[{mirror:false,rot:0},{mirror:true,rot:0},{mirror:false,rot:180},{mirror:true,rot:180}];
+  let opts=L.opts===3?[all[1],all[0],pick([all[2],all[3]])]:all;opts=shuffle(opts);return {f,opts,correct:opts.findIndex(o=>o.mirror&&o.rot===0)}}
+ if(g===4){const ncol=L.seq>=5?6:4;return {ncol,seq:Array.from({length:L.seq},()=>rnd(ncol))}}
+ if(g===5){const idx=shuffle(FIGS.map((_,i)=>i)).slice(0,L.opts);if(!idx.includes(0)){}const target=idx[rnd(idx.length)];const o=shuffle(idx);return {target,opts:o,correct:o.indexOf(target)}}
+ if(g===6){const pics=shuffle(PICS).slice(0,L.diffN);const at=rnd(L.diffN);let np;do{np=pick(PICS)}while(pics.includes(np));return {pics,at,np}}
+ if(g===7){const all=shuffle([...Array(L.cells).keys()]).slice(0,L.posN);return {cells:all}}
+}
+
+/* grid helpers */
+function makeGrid(n,cols,onTap){const g=document.createElement('div');g.className='grid';g.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';g.style.maxWidth=(cols*84)+'px';
+ for(let i=0;i<n;i++){const b=document.createElement('button');b.type='button';b.className='cell';b.dataset.i=i;if(onTap)b.onclick=()=>onTap(i,b);else b.disabled=true;g.appendChild(b)}
+ return g}
+function gridNav(e,grid){const cells=[...grid.children];let i=cells.indexOf(document.activeElement);if(i<0)return false;const cols=grid.style.gridTemplateColumns.match(/repeat\((\d+)/)[1]|0;
+ let j=i;if(e.key==='ArrowRight')j=Math.min(cells.length-1,i+1);else if(e.key==='ArrowLeft')j=Math.max(0,i-1);else if(e.key==='ArrowDown')j=Math.min(cells.length-1,i+cols);else if(e.key==='ArrowUp')j=Math.max(0,i-cols);else return false;
+ cells[j].focus();return true}
+
+const COLS=[['#d9363e','●'],['#2a6fd6','▲'],['#e0b000','■'],['#2e8b4a','★'],['#8e44ad','◆'],['#e8741e','✚']];
+
+const GAMES=[
+ /* 0 train */
+ simpleChoiceGame({qkey:'answerQ',cls:'',
+  previewMs:L=>L.trainDur+300,
+  preview(st,q,L){const box=document.createElement('div');box.className='trainBox';const tr=document.createElement('div');tr.className='train';
+   const loco=document.createElement('div');loco.className='car loco';loco.innerHTML='<div class="win">🚃</div>';
+   tr.appendChild(loco);q.s.forEach(ch=>{const c=document.createElement('div');c.className='car';const w=document.createElement('div');w.className='win';w.textContent=ch;c.appendChild(w);tr.appendChild(c)});const rail=document.createElement('div');rail.className='rail';box.append(tr,rail);st.appendChild(box);
+   const W=box.clientWidth,tw=tr.offsetWidth;
+   tr.style.transform='translateX('+W+'px)';
+   tr.animate([{transform:'translateX('+W+'px)'},{transform:'translateX('+(-tw)+'px)'}],{duration:L.trainDur,easing:'linear',fill:'forwards'});
+   G.trainAnswer=q.s.join('');
+  },
+  question(st,q){const d=document.createElement('div');d.className='answer';d.textContent='？'.repeat(q.s.length);d.style.fontSize='34px';st.appendChild(d)},
+  renderOpt:s=>'<span style="letter-spacing:3px">'+esc(s)+'</span>',label:s=>s}),
+ /* 1 flash count */
+ simpleChoiceGame({qkey:'countQ',cls:'nums',
+  previewMs:L=>L.flashMs+400,
+  preview(st,q){const d=document.createElement('div');d.className='dots';q.pos.forEach(p=>{const s=document.createElement('span');s.textContent='🐱';s.style.left=p.x+'%';s.style.top=p.y+'%';d.appendChild(s)});st.appendChild(d);G.countAnswer=q.cnt},
+  question(st){st.innerHTML='<div style="font-size:48px">❓</div>'},
+  renderOpt:n=>String(n),label:n=>String(n)}),
+ /* 2 rotation */
+ simpleChoiceGame({qkey:'rotQ',
+  previewMs:()=>1e9,
+  preview(st,q){const d=document.createElement('div');d.innerHTML=shapeSVG(q.target,'#3b4fc4');st.appendChild(d);
+   later(()=>{if(!G||G.phase!=='show')return;st.innerHTML='';const d2=document.createElement('div');d2.innerHTML=shapeSVG(q.target,'#3b4fc4');st.appendChild(d2);
+    $('msg').textContent=t('rotQ');
+    choiceButtons(q.opts,q.correct,c=>shapeSVG(c,'#1f2a3d',true));
+    G.onChoice=(i)=>{stopTicker();markChoices(i);const ok=i===q.correct;const p=ok?100+speedBonus():0;endRound(p,ok?t('correct',['p',p]):t('wrong',['a',(q.correct+1)]),ok?'ok':'ng')};
+    beginAnswer(LV[G.level].ansMs,()=>{G.onChoice=null;markChoices(-1);endRound(0,t('timeout',['a',q.correct+1]),'ng')});
+   },2600);},
+  question(){},renderOpt:()=>'',label:()=>''}),
+ /* 3 mirror */
+ simpleChoiceGame({qkey:'mirQ',previewMs:()=>1e9,
+  preview(st,q){const draw=()=>{st.innerHTML='<div>'+figHTML(q.f,{})+'</div>'};draw();
+   later(()=>{if(!G||G.phase!=='show')return;draw();$('msg').textContent=t('mirQ');
+    choiceButtons(q.opts,q.correct,o=>figHTML(q.f,{...o,small:true}));
+    G.onChoice=(i)=>{stopTicker();markChoices(i);const ok=i===q.correct;const p=ok?100+speedBonus():0;endRound(p,ok?t('correct',['p',p]):t('wrong',['a',q.correct+1]),ok?'ok':'ng')};
+    beginAnswer(LV[G.level].ansMs,()=>{G.onChoice=null;markChoices(-1);endRound(0,t('timeout',['a',q.correct+1]),'ng')});
+   },2600)},
+  question(){},renderOpt:()=>'',label:()=>''}),
+ /* 4 color memory */
+ {show(q,L){
+  const st=$('stage');const box=document.createElement('div');box.className='colors'+(q.ncol===6?' c6':'');
+  for(let i=0;i<q.ncol;i++){const b=document.createElement('button');b.type='button';b.style.setProperty('--cc',COLS[i][0]);b.textContent=COLS[i][1];b.dataset.i=i;b.disabled=true;b.setAttribute('aria-label',String(i+1));b.onclick=()=>colorTap(i);box.appendChild(b)}
+  st.appendChild(box);G.colorIdx=0;
+  let k=0;const step=()=>{[...box.children].forEach(b=>b.classList.remove('lit'));if(k>=q.seq.length){later(input,L.seqMs);return}later(()=>{box.children[q.seq[k]].classList.add('lit');beep(400+q.seq[k]*90,L.seqMs/2000);k++;later(()=>{box.children.forEach?0:0;[...box.children].forEach(b=>b.classList.remove('lit'));later(step,L.seqMs*0.35)},L.seqMs*0.65)},k===0?500:0)};
+  const input=()=>{G.phase='answer';$('msg').textContent=t('repeatQ',['i',1],['n',q.seq.length]);[...box.children].forEach(b=>b.disabled=false);
+   beginAnswer(L.ansMs+q.seq.length*800,()=>{colorFail(true)})};
+  step();
+ }},
+ /* 5 shadow */
+ simpleChoiceGame({qkey:'shadowQ',previewMs:()=>1e9,
+  preview(st,q){st.innerHTML='<div style="filter:brightness(0);font-size:96px;line-height:1.1" aria-label="'+esc(t('shadow'))+'">'+FIGS[q.target].icon+'</div>';
+   later(()=>{if(!G||G.phase!=='show')return;$('msg').textContent=t('shadowQ');
+    choiceButtons(q.opts,q.correct,i=>'<span style="font-size:50px" aria-hidden="true">'+FIGS[i].icon+'</span>');
+    G.onChoice=(i)=>{stopTicker();markChoices(i);const ok=i===q.correct;const p=ok?100+speedBonus():0;endRound(p,ok?t('correct',['p',p]):t('wrong',['a',q.correct+1]),ok?'ok':'ng')};
+    beginAnswer(LV[G.level].ansMs,()=>{G.onChoice=null;markChoices(-1);endRound(0,t('timeout',['a',q.correct+1]),'ng')});
+   },1800)},
+  question(){},renderOpt:()=>'',label:()=>''}),
+ /* 6 spot the change */
+ {show(q,L){
+  const st=$('stage');const draw=(changed,tap)=>{const g=makeGrid(q.pics.length,L.diffCols,tap?(i,b)=>spotTap(i,b):null);[...g.children].forEach((b,i)=>{b.textContent=(changed&&i===q.at)?q.np:q.pics[i];if(!tap)b.disabled=true});return g};
+  st.replaceChildren(draw(false,false));
+  later(()=>{if(!G||G.phase!=='show')return;st.innerHTML='<div class="cover">🙈</div>';
+   later(()=>{if(!G||G.phase!=='show')return;st.replaceChildren(draw(true,true));$('msg').textContent=t('spotQ');G.spotQ=q;
+    [...st.firstChild.children][0].focus({preventScroll:true});
+    beginAnswer(L.ansMs,()=>spotTap(-1));
+   },L.gapMs);
+  },L.viewMs);
+ }},
+ /* 7 position memory */
+ {show(q,L){
+  const st=$('stage');const g=makeGrid(L.cells,L.cols,null);st.replaceChildren(g);G.posSel=new Set();G.posQ=q;G.posL=L;
+  later(()=>{q.cells.forEach(i=>g.children[i].classList.add('on'))},400);
+  later(()=>{if(!G||G.phase!=='show')return;[...g.children].forEach(b=>{b.classList.remove('on');b.disabled=false;b.onclick=()=>posTap(+b.dataset.i)});
+   $('msg').textContent=t('posQ',['i',0],['n',q.cells.length]);g.children[0].focus({preventScroll:true});
+   beginAnswer(L.ansMs+q.cells.length*1000,()=>posFinish(true));
+  },400+L.posMs);
+ }}
+];
+function colorTap(i){if(!G||G.phase!=='answer'||G.seq===undefined&&false)return;const q=G.qs[G.gi][G.ri];const box=$('stage').querySelector('.colors');if(!box)return;
+ const b=box.children[i];b.classList.add('lit');later(()=>b.classList.remove('lit'),200);beep(400+i*90);
+ if(q.seq[G.colorIdx]===i){G.colorIdx++;if(G.colorIdx>=q.seq.length){const p=100+speedBonus();endRound(p,t('correct',['p',p]),'ok');[...box.children].forEach(x=>x.disabled=true)}else $('msg').textContent=t('repeatQ',['i',G.colorIdx+1],['n',q.seq.length])}
+ else colorFail(false);
+}
+function colorFail(to){if(!G||G.phase!=='answer')return;const q=G.qs[G.gi][G.ri];const box=$('stage').querySelector('.colors');const got=G.colorIdx;[...box.children].forEach(x=>x.disabled=true);
+ const p=Math.round(100*got/q.seq.length*0.5);
+ // replay correct sequence highlight: show numbers
+ endRound(p,to?t('timeout',['a',q.seq.map(i=>COLS[i][1]).join(' ')]):t('partial',['c',got],['n',q.seq.length],['p',p])+'　'+q.seq.map(i=>COLS[i][1]).join(' '),'ng');
+}
+function spotTap(i){if(!G||G.phase!=='answer')return;const q=G.spotQ;const g=$('stage').firstChild;[...g.children].forEach(b=>b.disabled=true);
+ if(i>=0)g.children[i].classList.add(i===q.at?'good':'bad');g.children[q.at].classList.add('good');
+ const ok=i===q.at;const p=ok?100+speedBonus():0;endRound(p,ok?t('correct',['p',p]):t(i<0?'timeout':'wrong',['a',q.pics[q.at]+' → '+q.np]),ok?'ok':'ng');
+}
+function posTap(i){if(!G||G.phase!=='answer')return;const g=$('stage').firstChild;const b=g.children[i];if(G.posSel.has(i)){G.posSel.delete(i);b.classList.remove('sel')}else{G.posSel.add(i);b.classList.add('sel')}
+ beep(600,0.06);$('msg').textContent=t('posQ',['i',G.posSel.size],['n',G.posQ.cells.length]);
+ if(G.posSel.size>=G.posQ.cells.length)posFinish(false);
+}
+function posFinish(to){if(!G||G.phase!=='answer')return;const q=G.posQ,g=$('stage').firstChild;let c=0,w=0;G.posSel.forEach(i=>{if(q.cells.includes(i))c++;else w++});
+ [...g.children].forEach((b,i)=>{b.disabled=true;if(q.cells.includes(i))b.classList.add(G.posSel.has(i)?'good':'miss');else if(G.posSel.has(i))b.classList.add('bad')});
+ const n=q.cells.length;let p=Math.round(100*Math.max(0,c-w)/n);const full=c===n&&w===0;if(full)p+=speedBonus();
+ endRound(p,full?t('correct',['p',p]):t('partial',['c',c],['n',n],['p',p]),full?'ok':'ng');
+}
+
+/* pause on hide: freeze by restarting? simple: if hidden during show, restart round */
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&(G.phase==='show'||G.phase==='answer')&&!$('play').hidden){G.restartOnShow=true}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G&&G.restartOnShow){G.restartOnShow=false;G.turnScore=G.turnScore;startRound()}});
+
+function finish(){
+ clearTimers();G.phase='done';
+ $('play').hidden=true;$('result').hidden=false;
+ const totals=G.players.map(p=>p.scores.reduce((a,b)=>a+(b||0),0));
+ const sorted=G.players.map((p,i)=>({p,i,total:totals[i]})).sort((a,b)=>b.total-a.total);
+ let rank=0,prev=null;const ranks=sorted.map((s,k)=>{if(s.total!==prev){rank=k+1;prev=s.total}return rank});
+ const top=sorted.filter((s,k)=>ranks[k]===1).map(s=>s.p.name);
+ $('winner').textContent=t('wins',['names',top.join(' & ')]);
+ $('ranking').innerHTML=sorted.map((s,k)=>'<div class="chip" style="--pc:'+s.p.color+';display:block;margin:4px 0;font-size:17px">'+esc(t('rank',['r',ranks[k]]))+'　'+esc(s.p.name)+'　'+s.total+esc(t('pts'))+'</div>').join('');
+ let h='<tr><th></th>'+G.players.map(p=>'<th style="border-top:5px solid '+p.color+'">'+esc(p.name)+'</th>').join('')+'</tr>';
+ for(let gi=0;gi<8;gi++){h+='<tr><td class="name">'+GICON[G.seq[gi]]+' '+esc(t('games')[G.seq[gi]])+'</td>'+G.players.map(p=>'<td>'+(p.scores[gi]||0)+'</td>').join('')+'</tr>'}
+ h+='<tr><th>'+esc(t('total'))+'</th>'+totals.map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+ $('table').innerHTML=h;
+ let note='';
+ if(G.n===1){const b=best[G.level];if(b==null||totals[0]>b){best[G.level]=totals[0];save();note=t('newBest')+' '}note+=t('bestSolo',['lv',t('lv')[G.level]],['b',best[G.level]+t('pts')])}
+ $('resBest').textContent=note;
+ window.scrollTo(0,0);
+}
+$('againBtn').onclick=()=>{startGame()};
+$('setupBtn').onclick=()=>{G=null;$('result').hidden=true;$('setup').hidden=false;renderSetupControls();window.scrollTo(0,0)};
+
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ const tag=(e.target.tagName||'').toLowerCase();
+ if(tag==='input'||tag==='select')return;
+ if(!G||$('play').hidden)return;
+ if(G.phase==='handoff'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('hoBtn').click();return}
+ if(G.phase==='feedback'&&(e.key==='Enter'||e.key===' ')){if(tag==='button'&&e.key==='Enter')return;e.preventDefault();nextStep();return}
+ if(G.phase==='answer'){
+  const g=G.seq[G.gi];
+  if(g<=3||g===5){const n=+e.key;if(n>=1&&n<=(G.choiceCount||0)){e.preventDefault();answerChoice(n-1)}return}
+  if(g===4&&/^[1-6]$/.test(e.key)){const box=$('stage').querySelector('.colors');if(box&&+e.key<=box.children.length){e.preventDefault();colorTap(+e.key-1)}return}
+  if(g===6||g===7){const grid=$('stage').querySelector('.grid');if(grid&&gridNav(e,grid))e.preventDefault();return}
+ }
+});
+
+applyLang();
+window.__rb={get G(){return G},LV};
+})();
+</script>
+</body>
+</html>
